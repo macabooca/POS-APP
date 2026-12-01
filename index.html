@@ -2862,23 +2862,21 @@
             try { ty = new DOMMatrix(getComputedStyle(panel).transform).m42 || 0; } catch (e) {}
             return { top: r.top - ty, bottom: r.bottom - ty };
         }
-        /* v79: when the keyboard comes up, the panel glides to just above it. Android sends several resize events while the
-           keyboard animates; before, each one started its own smooth scroll from a moving position, so the panel wobbled.
-           Now one small loop re-measures every frame and moves a fraction of the remaining distance, so there is one
-           continuous motion whatever the number of resize events. */
-        let panelDockRaf = 0, panelDockUntil = 0;
+        /* v84: no more gliding. The old version moved a FRACTION of the remaining distance every frame for 700ms, which
+           chased the keyboard while it was still animating and produced the up/down wobble. Now the panel SNAPS straight
+           to its final spot just above the keyboard in one step, and snaps once more after the keyboard height settles.
+           One clean placement, no motion to wobble. */
+        let panelSnapTimer = 0;
+        function panelSnapAboveKeyboard() {
+            const panel = document.getElementById('selected-product-panel');
+            if (!panel || panel.style.display === 'none' || !document.body.classList.contains('kb-open')) return;
+            const delta = panelRectNow(panel).bottom - (window.innerHeight - 12);
+            if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+        }
         function panelDockFollow() {
-            panelDockUntil = performance.now() + 700;
-            if (panelDockRaf) return;
-            const step = () => {
-                panelDockRaf = 0;
-                const panel = document.getElementById('selected-product-panel');
-                if (!panel || panel.style.display === 'none' || !document.body.classList.contains('kb-open')) return;
-                const delta = panelRectNow(panel).bottom - (window.innerHeight - 12);
-                if (Math.abs(delta) > 1) window.scrollBy({ top: Math.abs(delta) < 6 ? delta : delta * 0.35, behavior: 'instant' });
-                if (performance.now() < panelDockUntil) panelDockRaf = requestAnimationFrame(step);
-            };
-            panelDockRaf = requestAnimationFrame(step);
+            panelSnapAboveKeyboard();                 /* land on the correct spot now, in one jump (not a fraction) */
+            clearTimeout(panelSnapTimer);
+            panelSnapTimer = setTimeout(panelSnapAboveKeyboard, 140);   /* final settle once the keyboard stops moving */
         }
         /* v68: the same 'bring it into view' the old delayed scroll did, but done at once (no slide) */
         function panelNearestNow() {
@@ -3246,6 +3244,9 @@
             placeProductPanelAtDefault();
             /* Weight products: open the amount (dinar) box and the keyboard at once, inside the same tap. */
             if (prod.unitType === 'weight') openPanelOnAmountBox(false);
+            /* v84: unit / whole bag / half bag / wholesale panels have no amount box, so nothing is focused and no
+               keyboard should be up. Dismiss the search keyboard so the panel just appears, with no cursor and no jump. */
+            else { try { const a = document.activeElement; if (a && a.id === 'pos-search' && a.blur) a.blur(); } catch (e) {} }
         }
 
         /* Cost of one whole bag = the bag cost entered for the product.
@@ -3884,6 +3885,121 @@
             addToCartChecked();
         }
 
+        /* ===== v84/v85: warehouse (store-room) stock — full bags (weight) or units (unit), kept apart from the shop floor.
+           When the shop runs short the app offers to move stock from the warehouse. v85: the warehouse numbers and every
+           move are shared through the cloud like the rest of the stock. ===== */
+        function whHave(prod, kind) { return Math.max(0, kind === 'bags' ? Number(prod.whBags || 0) : Number(prod.whQty || 0)); }
+        function whUnitWord(kind, n) { return kind === 'bags' ? (Number(n) === 1 ? 'شكارة' : 'شكائر') : 'قطعة'; }
+        function logWarehouseMove(prod, kind, n, via, dir) {
+            if (!prod || !(n > 0)) return;
+            try {
+                const e = { id: cloudUuid(), ts: Date.now(), productId: String(prod.id), name: prod.name || '', action: 'warehouse_move', changes: [], by: activeCashier, count: n, whKind: kind, via: via || '' };
+                if (dir === 'back') e.whDir = 'back';
+                inventoryEdits.unshift(e);
+                safeSave(EDITS_KEY, inventoryEdits);
+                try { renderInventoryEdits(); } catch (er) {}
+                if (typeof queueEditLogForCloud === 'function') queueEditLogForCloud(e);   /* v85: the move shows on the other phones too */
+            } catch (er) {}
+        }
+        /* Moves up to n from the warehouse to the shop (dir 'back': from the shop back to the warehouse).
+           Never moves more than really exists on the giving side. Returns how many really moved. */
+        function moveFromWarehouse(prod, kind, n, via, dir) {
+            if (!prod || !(n > 0)) return 0;
+            const back = dir === 'back';
+            const avail = back ? Math.max(0, Math.floor(Number(kind === 'bags' ? prod.bagsCount : prod.qty) || 0)) : Math.floor(whHave(prod, kind));
+            const m = Math.min(Math.floor(n), avail);
+            if (!(m > 0)) return 0;
+            const before = { qty: Number(prod.qty || 0), bagsCount: Number(prod.bagsCount || 0), openBagKg: Number(prod.openBagKg || 0), whQty: Number(prod.whQty || 0), whBags: Number(prod.whBags || 0) };
+            const sign = back ? -1 : 1;
+            if (kind === 'bags') { prod.whBags = Number(prod.whBags || 0) - sign * m; prod.bagsCount = Number(prod.bagsCount || 0) + sign * m; }
+            else { prod.whQty = Number(prod.whQty || 0) - sign * m; prod.qty = Number(prod.qty || 0) + sign * m; }
+            safeSave(KEYS.PRODUCTS, products);
+            queueInventoryMutation(prod.id, before, prod, {});
+            logWarehouseMove(prod, kind, m, via || 'عند البيع', dir);
+            try { renderInventory(); } catch (e) {}
+            return m;
+        }
+        function warehouseMoveDialog(id) {
+            const p0 = products.find(x => String(x.id) === String(id));
+            if (!p0) return;
+            const isW = p0.unitType === 'weight';
+            const kind = isW ? 'bags' : 'units';
+            const have = Math.floor(whHave(p0, kind));
+            if (have <= 0) { showModal('المخزن فارغ', 'لا يوجد مخزون في المخزن لهذا المنتج.', false, () => {}); return; }
+            const ov = document.createElement('div');
+            ov.className = 'act-ov';
+            ov.innerHTML = '<div class="act-sh"><div class="act-t">نقل من المخزن إلى المحل <small>' + escapeHtml(p0.name) + '</small></div>' +
+                '<div style="font-size:14px; color:var(--muted); margin-bottom:8px;">المتوفر في المخزن: ' + formatNum(have) + ' ' + whUnitWord(kind, have) + '</div>' +
+                '<input type="number" id="wh-move-n" inputmode="numeric" placeholder="الكمية" value="' + have + '" style="margin-bottom:10px;">' +
+                '<button type="button" class="act-b" data-a="go">نقل</button>' +
+                '<button type="button" class="act-b cancel" data-a="x">إلغاء</button></div>';
+            ov.addEventListener('click', e => {
+                const b = e.target.closest('[data-a]');
+                if (e.target !== ov && !b) return;
+                if (!b) { ov.remove(); return; }
+                const a = b.getAttribute('data-a');
+                if (a === 'x') { ov.remove(); return; }
+                const n = Math.floor(parseFloat((document.getElementById('wh-move-n') || {}).value) || 0);
+                ov.remove();
+                if (n <= 0) return;
+                /* the warehouse may have changed (another phone) while this box was open: move what is really there now */
+                const p = products.find(x => String(x.id) === String(id));
+                const moved = p ? moveFromWarehouse(p, kind, n, 'يدوياً') : 0;
+                if (!moved) { showModal('لم يتم النقل', 'لا يوجد الآن مخزون في المخزن لهذا المنتج.', false, () => {}); return; }
+                showModal('تم النقل', 'تم نقل ' + formatNum(moved) + ' ' + whUnitWord(kind, moved) + ' من المخزن إلى المحل.' + (moved < n ? '\nطلبت ' + formatNum(n) + ' لكن الموجود في المخزن كان ' + formatNum(moved) + ' فقط.' : ''), false, () => {});
+            });
+            document.body.appendChild(ov);
+        }
+        /* Single sale. Returns true (and takes over with the question) when the warehouse can cover part/all of the shortfall.
+           v85: "no" carries on to the normal warning (sell in the negative?) instead of cancelling without a word. */
+        function offerWarehousePull(prod, kind, shortBy, onDone) {
+            if (activeSelection && activeSelection.whDeclined) return false;
+            const have = Math.floor(whHave(prod, kind));
+            if (have <= 0 || shortBy <= 0) return false;
+            const take = Math.min(have, Math.ceil(shortBy - 1e-9));
+            const go = () => { moveFromWarehouse(prod, kind, take, 'عند البيع'); onDone(); };
+            go.confirmLabel = 'نعم، انقل من المخزن';
+            go.cancelLabel = 'لا';
+            go.onCancel = () => { if (activeSelection) activeSelection.whDeclined = true; onDone(); };
+            go.noOutsideDismiss = true;
+            showModal('نقل من المخزن', `مخزون المحل لا يكفي. يوجد في المخزن ${formatNum(have)} ${whUnitWord(kind, have)}.\nهل تنقل ${formatNum(take)} ${whUnitWord(kind, take)} من المخزن إلى المحل وتكمل البيع؟` + (take < Math.ceil(shortBy - 1e-9) ? `\n(الناقص ${formatNum(Math.ceil(shortBy - 1e-9))}، والباقي سيُسأل عنه كبيع بالسالب.)` : ''), false, go);
+            return true;
+        }
+        /* bags this panel selection would leave the shop short, by the one rule (counting what the cart already takes
+           from the open weight) */
+        function whSelectionBagShort(prod) {
+            const s = activeSelection;
+            if (!s || !prod) return 0;
+            const clone = { ...prod, openBagKg: Number(prod.openBagKg || 0) - cartOpenKgFor(prod.id) };
+            const before = stockDeficit(prod, clone).amt;
+            const item = { id: prod.id, sellMode: s.sellMode, unitType: s.unitType, qty: s.qty || 1, halfKg: s.halfKg || 0, halfSource: s.halfSource || 'newbag', ...(Number(s.customKg) > 0 ? { customKg: Number(s.customKg) } : {}) };
+            applySaleItemsToInventory([item], [clone]);
+            const d = stockDeficit(prod, clone), caused = d.amt - before;
+            return caused > 1e-9 ? Math.ceil(caused / d.per - 1e-9) : 0;
+        }
+        /* for a whole cart / import: per product, what THESE items leave missing, and how much the warehouse can cover */
+        function whCartShortfalls(items) {
+            return Array.from(stockSimulate(items).products.values()).map(e => ({ prod: e.prod, kind: e.kind, per: e.per, amt: e.amt, need: e.need, short: e.need, take: Math.min(Math.floor(whHave(e.prod, e.kind)), e.need) }));
+        }
+        /* one combined question for several products (bulk import, finishing a cart) */
+        function whOfferCombined(list, via, onDone, onDecline) {
+            const lines = list.map(x => '• ' + escapeHtml(x.prod.name || '') + ': ' + formatNum(x.take) + ' ' + whUnitWord(x.kind, x.take) + (x.take < x.need ? ' (الناقص ' + stockShortText(x) + '، والباقي سيُباع بالسالب)' : '')).join('<br>');
+            const go = () => {
+                const moved = [];
+                list.forEach(x => {
+                    const pr = products.find(p => String(p.id) === String(x.prod.id));
+                    const m = pr ? moveFromWarehouse(pr, x.kind, x.take, via) : 0;
+                    if (m > 0) moved.push({ productId: String(x.prod.id), kind: x.kind, n: m });
+                });
+                onDone(moved);
+            };
+            go.confirmLabel = 'نعم، انقل من المخزن';
+            go.cancelLabel = 'لا';
+            go.onCancel = onDecline;
+            go.noOutsideDismiss = true;
+            showModal('نقل من المخزن', 'مخزون المحل لا يكفي لهذه المنتجات، ويمكن نقلها من المخزن:<br>' + lines + '<br>هل تنقلها إلى المحل؟', false, go);
+        }
+
         function addToCartChecked() {
             if (!activeSelection || !activeProductObj) return;
 
@@ -3926,11 +4042,24 @@
                         showModal('فتح ' + (isKilo ? 'كيس' : 'شكارة') + ' جديد' + (isKilo ? '' : 'ة'), `الوزن المفتوح المتاح من "${prod.name}" هو ${formatNum(Math.max(0, openKg))} كجم${pending > 1e-9 ? ' (بعد ما في السلة)' : ''}، وهذا البيع يحتاج ${formatNum(neededKg)} كجم.\nهل تريد فتح ${what}؟`, false, go);
                         return;
                     }
+                    if (offerWarehousePull(prod, isKilo ? 'units' : 'bags', need - full, () => addToCartChecked())) return;   /* v84/v85: try the warehouse first */
                     showModal('تحذير: لا يوجد مخزون كافٍ!', `الوزن المفتوح ${formatNum(Math.max(0, openKg))} كجم، و${isKilo ? 'القطع' : 'الشكائر'} المتبقية ${formatNum(full)}، وهذا لا يكفي.\nهل تريد إتمام العملية والبيع بالسالب؟`, false, () => { processAddToCartExecution(true); });
                     return;
                 }
             } else if (isBagSelection() && (activeSelection.sellMode === 'halfbag' ? activeSelection.halfSource !== 'open' : Number(activeSelection.customKg) > 0)) {
                 /* half a bag from a new bag, or a whole bag with a custom weight that needs a new bag */
+                /* v85: if the shop has no full bag for this, offer the warehouse first; if the stock would really go below
+                   zero, the normal "sell in the negative?" warning (before, this case went negative without a word) */
+                {
+                    const wantBags = activeSelection.sellMode === 'halfbag' ? Math.max(1, Math.floor(Number(activeSelection.qty) || 1)) : 0;
+                    const simShort = whSelectionBagShort(prod);
+                    const offerShort = Math.max(simShort, wantBags ? Math.max(0, wantBags - Math.max(0, Math.floor(Number(prod.bagsCount || 0)))) : 0);
+                    if (offerShort > 0 && offerWarehousePull(prod, 'bags', offerShort, () => addToCartChecked())) return;
+                    if (simShort > 0) {
+                        showModal('تحذير: الشكائر غير متوفرة بالمخزون!', `لا توجد في المحل شكائر كاملة كافية من "${prod.name}" لهذا البيع (المتاح ${formatNum(Number(prod.bagsCount || 0))}).\nهل تريد إتمام العملية والبيع بالسالب؟`, false, () => { processAddToCartExecution(true); });
+                        return;
+                    }
+                }
                 const n = selectionBagsNeeded(prod);
                 if (n > 0) {
                     if (activeSelection.sellMode === 'halfbag' && activeSelection.halfChosen) activeSelection.bagsOk = n;
@@ -3947,6 +4076,7 @@
             } else if (prod.unitType === 'unit') {
                 const available = prod.qty || 0;
                 if (available < qty) {
+                    if (offerWarehousePull(prod, 'units', qty - available, () => addToCartChecked())) return;   /* v84: try the warehouse first */
                     showModal('تحذير: الكمية غير متوفرة بالمخزون!', `الكمية المتاحة حالياً بالمخزون هي (${available}).\nهل تريد إتمام العملية والبيع بالسالب؟`, false, () => {
                         processAddToCartExecution(true);
                     });
@@ -3968,6 +4098,7 @@
             } else if (activeSelection.sellMode === 'fullbag') {
                 const bagsAvailable = prod.bagsCount || 0;
                 if (bagsAvailable < qty) {
+                    if (offerWarehousePull(prod, 'bags', qty - bagsAvailable, () => addToCartChecked())) return;   /* v84: try the warehouse first */
                     showModal('تحذير: الشكائر غير متوفرة بالمخزون!', `عدد الشكائر الكاملة المتاحة حالياً هو (${bagsAvailable}) والمطلوب (${qty}).\nهل تريد إتمام العملية والبيع بالسالب؟`, false, () => {
                         processAddToCartExecution(true);
                     });
@@ -3986,6 +4117,7 @@
                 } else {
                     const bagsAvailable = prod.bagsCount || 0;
                     if (bagsAvailable < qty) {
+                        if (offerWarehousePull(prod, 'bags', qty - bagsAvailable, () => addToCartChecked())) return;   /* v84: try the warehouse first */
                         showModal('تحذير: الشكائر غير متوفرة بالمخزون!', `عدد الشكائر الكاملة المتاحة لفتحها حالياً هو (${bagsAvailable}) والمطلوب (${qty}).\nهل تريد إتمام العملية والبيع بالسالب؟`, false, () => {
                             processAddToCartExecution(true);
                         });
@@ -4188,6 +4320,7 @@
             let finalTotal = Math.max(0, rawTotal - globalDiscount);
             
             document.getElementById('cart-total').innerText = formatNum(finalTotal);
+            if (typeof window.posResumeSave === 'function') window.posResumeSave();   /* v85 */
         }
 
         function clearCart() {
@@ -4275,58 +4408,7 @@
             const newSaleBreakdown = getSaleBreakdown(saleRecord);
             saleRecord.profit = newSaleBreakdown.cashProfit + newSaleBreakdown.debtProfit;
 
-            cart.forEach(item => {
-                const prod = products.find(p => p.id === item.id);
-                if (prod) {
-                    if (unitKiloDeduct(prod, item)) {
-                        /* v73: unit product sold by the kilo */
-                    } else if (customBagDeduct(prod, item)) {
-                        /* v70: custom-weight bag, deducted by its real weight */
-                    } else if (item.sellMode === 'fullbag') {
-                        prod.bagsCount = (prod.bagsCount || 0) - item.qty;
-                    } else if (item.sellMode === 'halfbag') {
-                        const halfCount = Math.max(1, Math.floor(Number(item.qty) || 1));
-                        if (item.halfSource === 'open') {
-                            prod.openBagKg = (prod.openBagKg || 0) - halfCount * item.halfKg;
-                        } else {
-                            for (let h = 0; h < halfCount; h++) {
-                                if ((prod.bagsCount || 0) > 0) {
-                                    prod.bagsCount -= 1;
-                                    prod.openBagKg = (prod.openBagKg || 0) + item.halfKg;
-                                } else {
-                                    prod.openBagKg = (prod.openBagKg || 0) - item.halfKg;
-                                }
-                            }
-                        }
-                    } else if (prod.unitType === 'weight') {
-                        const kgToDeduct = Number(item.qty || 0) + (Number(item.qty || 0) > 0 ? Number(item.extraKg || 0) : 0);
-                        let currentOpen = prod.openBagKg || 0;
-                        if (currentOpen >= kgToDeduct) {
-                            prod.openBagKg = currentOpen - kgToDeduct;
-                        } else {
-                            let remainingToDeduct = kgToDeduct - currentOpen;
-                            prod.openBagKg = 0;
-                            const bagCapacity = prod.bagWeightKg || 1;
-                            
-                            while (remainingToDeduct > 0 && (prod.bagsCount || 0) > 0) {
-                                prod.bagsCount -= 1;
-                                if (remainingToDeduct <= bagCapacity) {
-                                    prod.openBagKg = bagCapacity - remainingToDeduct;
-                                    remainingToDeduct = 0;
-                                } else {
-                                    remainingToDeduct -= bagCapacity;
-                                }
-                            }
-
-                            if (remainingToDeduct > 0) {
-                                prod.openBagKg = -remainingToDeduct;
-                            }
-                        }
-                    } else {
-                        prod.qty = (prod.qty || 0) - item.qty;
-                    }
-                }
-            });
+            applySaleItemsToInventory(cart, products);   /* v86: the one stock rule */
 
             inventoryBefore.forEach((before, productId) => {
                 const afterProd = products.find(p => String(p.id) === String(productId));
@@ -4516,8 +4598,10 @@
                     <div id="unit-pricing-fields" style="display: ${pType === 'unit' ? 'block' : 'none'};">
                         <div class="pf-card">
                             <div class="pf-ct">المخزون</div>
-                            <label class="form-label">الكمية المتوفرة</label>
+                            <label class="form-label">الكمية المتوفرة في المحل</label>
                             <div class="pf-u" data-u="قطعة"><input type="number" id="p-qty" placeholder="" value="${p.qty !== undefined ? p.qty : ''}"></div>
+                            <label class="form-label">الكمية في المخزن (اختياري)</label>
+                            <div class="pf-u" data-u="قطعة"><input type="number" id="p-wh-qty" placeholder="" value="${p.whQty ? p.whQty : ''}"></div>
                         </div>
                         <div class="pf-card">
                             <div class="pf-ct">الأسعار</div>
@@ -4543,8 +4627,10 @@
                     <div id="weight-pricing-fields" style="display: ${pType === 'weight' ? 'block' : 'none'};">
                         <div class="pf-card">
                             <div class="pf-ct">المخزون</div>
-                            <label class="form-label">عدد الشكائر / الصناديق السليمة</label>
+                            <label class="form-label">عدد الشكائر / الصناديق السليمة في المحل</label>
                             <div class="pf-u" data-u="شكارة"><input type="number" id="p-bags-count" placeholder="" value="${p.bagsCount !== undefined ? p.bagsCount : ''}"></div>
+                            <label class="form-label">عدد الشكائر الكاملة في المخزن (اختياري)</label>
+                            <div class="pf-u" data-u="شكارة"><input type="number" id="p-wh-bags" placeholder="" value="${p.whBags ? p.whBags : ''}"></div>
                             <label class="form-label">وزن الشكارة / الصندوق الواحد</label>
                             <div class="pf-u" data-u="كجم"><input type="number" id="p-bag-weight" placeholder="" oninput="recalcCostFromBag()" value="${p.bagWeightKg !== undefined ? p.bagWeightKg : ''}"></div>
                             <label class="form-label">الوزن المفتوح المتاح للبيع</label>
@@ -4619,6 +4705,8 @@
                             bagCost: unitType === 'weight' ? (parseFloat(document.getElementById('p-bag-cost')?.value) || 0) : 0,
                             qty: parseFloat(document.getElementById('p-qty')?.value) || 0,
                             bagsCount: parseFloat(document.getElementById('p-bags-count')?.value) || 0,
+                            whQty: parseFloat(document.getElementById('p-wh-qty')?.value) || 0,     /* v84: warehouse (store-room) stock */
+                            whBags: parseFloat(document.getElementById('p-wh-bags')?.value) || 0,
                             bagWeightKg: parseFloat(document.getElementById('p-bag-weight')?.value) || 0,
                             openBagKg: parseFloat(document.getElementById('p-open-bag-kg')?.value) || 0,
                             expiryDate: document.getElementById('p-expiry').value || '',
@@ -5577,7 +5665,9 @@
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             /* v69: the sales list is normally already drawn in the background, so the page just appears complete (no delay, no flash);
                only if something changed a moment ago (not drawn yet) it is drawn here, before the page appears */
-            if (tab === 'sales' && (!salesListFresh || salesListDay !== new Date().toDateString())) { try { renderSalesNow(); } catch (e) { console.warn(e); } }
+            /* v84: always draw the sales list synchronously before the page appears, so today's sales are in the
+               first paint every time (no more header-first-then-sales flash from the background pre-draw timing) */
+            if (tab === 'sales') { try { renderSalesNow(); } catch (e) { console.warn(e); } }
             document.getElementById(`view-${tab}`).style.display = 'block';
             
             const checkoutBar = document.querySelector('.fixed-checkout-bar');
@@ -6447,10 +6537,7 @@
             const sale = sales.find(s => String(s.id) === String(saleId));
             if (!sale || sale.returnedAt) return;
             showModal('إرجاع البيع', 'سيتم إرجاع جميع منتجات هذه الفاتورة إلى المخزون. هل تريد المتابعة؟', false, () => {
-                const adjustment = (sale.inventoryDeltas || []).map(entry => ({
-                    productId: entry.productId,
-                    inventoryDelta: Object.fromEntries(Object.entries(entry.inventoryDelta || {}).map(([field, value]) => [field, -Number(value || 0)]))
-                }));
+                const adjustment = shelfReturnAdjustment(sale.items || []);   /* v86: as the shelf really is */
                 applyInventoryDeltas(products, adjustment);
                 sale.returnedAt = new Date().toISOString();
                 sale.returnedBy = activeCashier;
@@ -6463,14 +6550,17 @@
             });
         }
 
+        /* v86: THE one stock rule. Finishing a sale, bulk text, every check and warning, and editing a sale all subtract
+           through this single function, so they can never disagree. (An item with no quantity takes nothing.) */
         function applySaleItemsToInventory(items, targetProducts) {
-            items.forEach(item => {
+            (items || []).forEach(item => {
+                if (!item || !(Number(item.qty) > 0)) return;
                 const prod = targetProducts.find(p => String(p.id) === String(item.id));
                 if (!prod) return;
                 if (unitKiloDeduct(prod, item) || customBagDeduct(prod, item)) return;
                 if (item.sellMode === 'fullbag') prod.bagsCount = Number(prod.bagsCount || 0) - Number(item.qty || 0);
                 else if (item.sellMode === 'halfbag') {
-                    const halfCount = Math.max(0, Math.floor(Number(item.qty) || 0));
+                    const halfCount = Math.max(1, Math.floor(Number(item.qty) || 0));
                     if (item.halfSource === 'open') {
                         prod.openBagKg = Number(prod.openBagKg || 0) - halfCount * Number(item.halfKg || 0);
                     } else {
@@ -6497,30 +6587,161 @@
             });
         }
 
+        /* v86: how far below zero a product copy is, in real units: kilos for weight products (open weight below zero plus
+           missing whole bags), pieces for unit products (a unit sold by the kilo counts its missing kilos as pieces) */
+        function stockDeficit(p, c) {
+            if (p.unitType === 'weight') {
+                const cap = Number(p.bagWeightKg) > 0 ? Number(p.bagWeightKg) : 1;
+                return { kind: 'bags', per: cap, amt: Math.max(0, -Number(c.openBagKg || 0)) + Math.max(0, -Number(c.bagsCount || 0)) * cap };
+            }
+            const w = Number(p.unitKgWeight) > 0 ? Number(p.unitKgWeight) : 0;
+            const openNeg = Math.max(0, -Number(c.openBagKg || 0));
+            return { kind: 'units', per: 1, amt: Math.max(0, -Number(c.qty || 0)) + (openNeg > 1e-9 ? (w > 0 ? openNeg / w : 1) : 0) };
+        }
+        /* v86: the one "is this sale negative?" rule. Items are applied one after another on copies; an item is negative
+           when IT takes stock further below zero. An older negative number is never counted again. Per product: how much
+           is missing (kilos / pieces) and how many whole bags / pieces would cover it. */
+        function stockSimulate(items, base) {
+            const src = base || products;
+            const clones = new Map(), out = { items: [], products: new Map() };
+            (items || []).forEach(it => {
+                if (!it) return;
+                const id = String(it.id);
+                const p = src.find(x => String(x.id) === id);
+                if (!p) return;
+                let c = clones.get(id);
+                if (!c) { c = { ...p }; clones.set(id, c); }
+                const before = stockDeficit(p, c).amt;
+                applySaleItemsToInventory([it], [c]);
+                const d = stockDeficit(p, c);
+                const caused = d.amt - before;
+                if (caused > 1e-9) {
+                    out.items.push({ item: it, prod: p, caused });
+                    const e = out.products.get(id) || { prod: p, kind: d.kind, per: d.per, amt: 0 };
+                    e.amt += caused;
+                    out.products.set(id, e);
+                }
+            });
+            out.products.forEach(e => { e.need = Math.max(1, Math.ceil(e.amt / e.per - 1e-9)); });
+            return out;
+        }
+        function stockShortText(x) {
+            return x.kind === 'bags' ? formatNum(Math.round(x.amt * 1000) / 1000) + ' كجم' : formatNum(x.need) + ' قطعة';
+        }
+
+        /* v86: what each kind of sold item is, for returns and edits */
+        function stockItemIsKg(it, prod) {
+            const isW = prod ? prod.unitType === 'weight' : it.unitType === 'weight';
+            if (it.kiloOfUnit && !isW) return true;                                    /* a unit sold by the kilo */
+            if (it.sellMode === 'fullbag' || it.sellMode === 'halfbag') return false;   /* bags (also custom-weight bags) */
+            return isW;                                                                 /* weight sold by the kilo */
+        }
+        function stockItemAmount(it, prod) {
+            const q = Number(it && it.qty) || 0;
+            if (!(q > 0)) return 0;
+            if (stockItemIsKg(it, prod)) return q + Number(it.extraKg || 0);
+            if (it.sellMode === 'halfbag' || (Number(it.customKg) > 0 && it.sellMode === 'fullbag')) return Math.max(1, Math.floor(q));
+            return q;
+        }
+        function stockItemKey(it, prod) {
+            if (stockItemIsKg(it, prod)) return String(it.id) + '|kg';
+            if (Number(it.customKg) > 0 && (it.sellMode === 'fullbag' || it.sellMode === 'halfbag')) return String(it.id) + '|c|' + it.sellMode + '|' + (it.halfSource === 'open' ? 'o' : 'n') + '|' + Number(it.customKg);
+            if (it.sellMode === 'halfbag') return String(it.id) + '|h|' + (it.halfSource === 'open' ? 'o' : 'n') + '|' + Number(it.halfKg || 0);
+            if (it.sellMode === 'fullbag') return String(it.id) + '|b';
+            return String(it.id) + '|u';
+        }
+        function stockItemWithAmount(rep, amount, prod) {
+            return Object.assign({}, rep, stockItemIsKg(rep, prod) ? { qty: amount, extraKg: 0 } : { qty: amount });
+        }
+        /* v86: what really comes back to the shelf when items are returned: whole units and sealed whole bags come back as
+           they were; anything sold by weight (kilos, half bags, custom-weight bags, a unit sold by the kilo) comes back as
+           kilos into the open weight, because the bag it came from stays opened. Total kilos are exactly what was sold. */
+        function shelfReturnItems(items, target) {
+            const r6 = v => { v = Math.round(v * 1e6) / 1e6; return Math.abs(v) < 1e-9 ? 0 : v; };
+            (items || []).forEach(it => {
+                if (!it) return;
+                const prod = target.find(p => String(p.id) === String(it.id));
+                if (!prod) return;
+                const amt = stockItemAmount(it, prod);
+                if (!(amt > 0)) return;
+                const open = Number(prod.openBagKg || 0);
+                if (stockItemIsKg(it, prod)) prod.openBagKg = r6(open + amt);
+                else if (Number(it.customKg) > 0 && (it.sellMode === 'fullbag' || it.sellMode === 'halfbag')) prod.openBagKg = r6(open + amt * Number(it.customKg));
+                else if (it.sellMode === 'halfbag') prod.openBagKg = r6(open + amt * Number(it.halfKg || 0));
+                else if (it.sellMode === 'fullbag') prod.bagsCount = Number(prod.bagsCount || 0) + amt;
+                else prod.qty = r6(Number(prod.qty || 0) + amt);
+            });
+        }
+        function stockDeltasBetween(beforeArr, afterArr) {
+            const out = [];
+            afterArr.forEach(a => {
+                const b = beforeArr.find(x => String(x.id) === String(a.id));
+                if (!b) return;
+                const d = {};
+                ['qty', 'bagsCount', 'openBagKg'].forEach(f => { const v = Number(a[f] || 0) - Number(b[f] || 0); if (Math.abs(v) > 1e-9) d[f] = Math.round(v * 1e6) / 1e6; });
+                if (Object.keys(d).length) out.push({ productId: a.id, inventoryDelta: d });
+            });
+            return out;
+        }
+        /* the stock change for returning these items (one or many sales) */
+        function shelfReturnAdjustment(items) {
+            const ids = new Set((items || []).filter(Boolean).map(i => String(i.id)));
+            const before = products.filter(p => ids.has(String(p.id))).map(p => ({ ...p }));
+            const after = before.map(p => ({ ...p }));
+            shelfReturnItems(items, after);
+            return stockDeltasBetween(before, after);
+        }
+        /* v86: editing a sale changes stock only by the DIFFERENCE: what was removed or reduced comes back to the shelf
+           (as above), what was added or increased is taken now. An edit that changes no quantity touches no stock. */
         function calculateEditedSaleDeltas(sale, editedItems) {
-            const restored = products.map(p => ({ ...p }));
-            const inverse = (sale.inventoryDeltas || []).map(entry => ({ productId: entry.productId, inventoryDelta: Object.fromEntries(Object.entries(entry.inventoryDelta || {}).map(([field, value]) => [field, -Number(value || 0)])) }));
-            applyInventoryDeltas(restored, inverse);
-            const beforeNewSale = restored.map(p => ({ ...p }));
-            applySaleItemsToInventory(editedItems, restored);
-            const newDeltas = [];
-            restored.forEach(after => {
-                const before = beforeNewSale.find(p => String(p.id) === String(after.id));
-                if (!before) return;
-                const inventoryDelta = {};
-                ['qty', 'bagsCount', 'openBagKg'].forEach(field => {
-                    const difference = Number(after[field] || 0) - Number(before[field] || 0);
-                    if (Math.abs(difference) > 1e-12) inventoryDelta[field] = difference;
+            const prodOf = it => products.find(p => String(p.id) === String(it.id));
+            const sum = list => {
+                const m = new Map();
+                (list || []).forEach(it => {
+                    if (!it) return;
+                    const p = prodOf(it), k = stockItemKey(it, p);
+                    const e = m.get(k) || { rep: it, amt: 0 };
+                    e.amt += stockItemAmount(it, p);
+                    m.set(k, e);
                 });
-                if (Object.keys(inventoryDelta).length) newDeltas.push({ productId: after.id, inventoryDelta });
+                return m;
+            };
+            const oldM = sum(sale.items), newM = sum(editedItems);
+            const back = [], take = [];
+            new Set([...oldM.keys(), ...newM.keys()]).forEach(k => {
+                const o = oldM.get(k), n = newM.get(k);
+                const d = Math.round(((n ? n.amt : 0) - (o ? o.amt : 0)) * 1e6) / 1e6;
+                if (d < 0) { const r = (o || n).rep; back.push(stockItemWithAmount(r, -d, prodOf(r))); }
+                else if (d > 0) { const r = (n || o).rep; take.push(stockItemWithAmount(r, d, prodOf(r))); }
             });
+            const current = products.map(p => ({ ...p }));
+            const afterReturn = products.map(p => ({ ...p }));
+            shelfReturnItems(back, afterReturn);
+            const after = afterReturn.map(p => ({ ...p }));
+            applySaleItemsToInventory(take, after);
+            const adjustment = stockDeltasBetween(current, after);
+            /* what the sale has taken from stock in total = what it took before + this edit */
             const combined = new Map();
-            [...newDeltas, ...(sale.inventoryDeltas || []).map(entry => ({ productId: entry.productId, inventoryDelta: Object.fromEntries(Object.entries(entry.inventoryDelta || {}).map(([field, value]) => [field, -Number(value || 0)])) }))].forEach(entry => {
-                const delta = combined.get(String(entry.productId)) || {};
-                Object.entries(entry.inventoryDelta || {}).forEach(([field, value]) => { delta[field] = Number(delta[field] || 0) + Number(value || 0); });
-                combined.set(String(entry.productId), delta);
+            (sale.inventoryDeltas || []).concat(adjustment).forEach(e => {
+                const acc = combined.get(String(e.productId)) || { productId: e.productId, inventoryDelta: {} };
+                Object.entries(e.inventoryDelta || {}).forEach(([f, v]) => { acc.inventoryDelta[f] = Math.round((Number(acc.inventoryDelta[f] || 0) + Number(v || 0)) * 1e6) / 1e6; });
+                combined.set(String(e.productId), acc);
             });
-            return { newDeltas, adjustment: Array.from(combined.entries()).map(([productId, inventoryDelta]) => ({ productId, inventoryDelta })).filter(entry => Object.values(entry.inventoryDelta).some(value => Math.abs(value) > 1e-12)) };
+            const newDeltas = Array.from(combined.values()).map(e => ({ productId: e.productId, inventoryDelta: Object.fromEntries(Object.entries(e.inventoryDelta).filter(([, v]) => Math.abs(v) > 1e-9)) })).filter(e => Object.keys(e.inventoryDelta).length);
+            return { newDeltas, adjustment, back, take, afterReturn };
+        }
+        /* the shortage an edit causes (same rule as finishing a sale) */
+        function editShortfalls(calc) {
+            const out = [];
+            const after = products.map(p => ({ ...p }));
+            applyInventoryDeltas(after, calc.adjustment);
+            after.forEach(a => {
+                const p = products.find(x => String(x.id) === String(a.id));
+                if (!p) return;
+                const d = stockDeficit(p, a), amt = d.amt - stockDeficit(p, p).amt;
+                if (amt > 1e-9) { const need = Math.max(1, Math.ceil(amt / d.per - 1e-9)); out.push({ prod: p, kind: d.kind, per: d.per, amt, need, short: need, take: Math.min(Math.floor(whHave(p, d.kind)), need) }); }
+            });
+            return out;
         }
 
         function isMoneyReturnItem(item) {
@@ -6739,11 +6960,32 @@
                 return;
             }
 
+            /* v86: one rule for edits too — only the difference counts (see calculateEditedSaleDeltas). If the edit takes more
+               than the shop has: the warehouse first, then the same red double warning as finishing a sale (and the item is
+               recorded as "بيع بالسالب"), then the usual question about opening bags. */
+            const calculation = calculateEditedSaleDeltas(sale, editedItems);
+            const editSig = JSON.stringify([String(sale.id), editedItems.map(i => [String(i.id), i.sellMode || '', Number(i.qty) || 0, i.halfSource || '', Number(i.customKg) || 0, Number(i.extraKg) || 0])]);
+            const shortList = editShortfalls(calculation);
+            if (saveEditedSale._whSig !== editSig) {
+                const canPull = shortList.filter(x => x.take > 0);
+                if (canPull.length) {
+                    const again = () => { saveEditedSale._whSig = editSig; saveEditedSale(); };
+                    whOfferCombined(canPull, 'عند تعديل فاتورة', again, again);
+                    return;
+                }
+            }
+            if (shortList.length && saveEditedSale._negSig !== editSig) {
+                confirmNegativeSaleTwice(shortList.map(x => (x.prod.name || '') + ' — ينقص ' + stockShortText(x)), () => {
+                    const ids = new Set(shortList.map(x => String(x.prod.id)));
+                    const takeKeys = new Set(calculation.take.map(t => stockItemKey(t, products.find(p => String(p.id) === String(t.id)))));
+                    cart.forEach(i => { if (ids.has(String(i.id)) && takeKeys.has(stockItemKey(i, products.find(p => String(p.id) === String(i.id))))) i.isNegativeSale = true; });
+                    saveEditedSale._negSig = editSig;
+                    saveEditedSale();
+                });
+                return;
+            }
             if (!saveEditedSale._bagOk) {
-                const restored = products.map(p => ({ ...p }));
-                applyInventoryDeltas(restored, (sale.inventoryDeltas || []).map(e => ({ productId: e.productId, inventoryDelta: Object.fromEntries(Object.entries(e.inventoryDelta || {}).map(([f, v]) => [f, -Number(v || 0)])) })));
-                const oldN = new Map(bagsNeededFor(sale.items || [], restored).map(x => [x.id, x.n]));
-                const need = bagsNeededFor(editedItems, restored).map(x => Object.assign({}, x, { n: x.n - (oldN.get(x.id) || 0) })).filter(x => x.n > 0);
+                const need = bagsNeededFor(calculation.take, calculation.afterReturn);
                 if (need.length) {
                     const go = () => { saveEditedSale._bagOk = true; try { saveEditedSale(); } finally { saveEditedSale._bagOk = false; } };
                     go.confirmLabel = 'نعم، افتح واحفظ';
@@ -6752,32 +6994,15 @@
                     return;
                 }
             }
-            const calculation = calculateEditedSaleDeltas(sale, editedItems);
             const changes = summarizeSaleChanges(sale.items || [], editedItems);
-
-            const simulated = products.map(p => ({ ...p }));
-            applyInventoryDeltas(simulated, calculation.adjustment);
-            const fieldNames = { qty: 'الكمية', bagsCount: 'الشكائر', openBagKg: 'الوزن المفتوح (كجم)' };
-            const warnings = [];
-            simulated.forEach(after => {
-                const current = products.find(p => String(p.id) === String(after.id));
-                if (!current) return;
-                ['qty', 'bagsCount', 'openBagKg'].forEach(field => {
-                    const newValue = Number(after[field] || 0), oldValue = Number(current[field] || 0);
-                    if (newValue < -1e-9 && newValue < oldValue - 1e-9) warnings.push(`• ${current.name}: ${fieldNames[field]} ${formatNum(oldValue)} ← ${formatNum(newValue)}`);
-                });
-            });
 
             const lines = changes.map(c => `• ${c.name}: ${formatNum(c.fromAmt)} ← ${formatNum(c.toAmt)} د.ل`);
             lines.push(`الإجمالي: ${formatNum(sale.total)} ← ${formatNum(total)} د.ل`);
-            let message = lines.join('\n') + '\n\nسيتم تحديث الفاتورة وتعديل المخزون تلقائياً. هل تريد المتابعة؟';
-            let heading = 'تأكيد تعديل الفاتورة';
-            if (warnings.length) {
-                heading = 'تحذير: المخزون سيصبح بالسالب';
-                message = lines.join('\n') + '\n\nبعد هذا التعديل سيصبح المخزون بالسالب:\n' + warnings.join('\n') + '\n\nهل تريد المتابعة؟';
-            }
+            const message = lines.join('\n') + '\n\nسيتم تحديث الفاتورة وتعديل المخزون تلقائياً. هل تريد المتابعة؟';
+            const heading = shortList.length ? 'تأكيد تعديل الفاتورة (بيع بالسالب)' : 'تأكيد تعديل الفاتورة';
 
             showModal(heading, message, false, () => {
+                saveEditedSale._whSig = null; saveEditedSale._negSig = null;
                 applyInventoryDeltas(products, calculation.adjustment);
                 const amendedAt = new Date().toISOString();
                 const breakdown = getSaleBreakdown({ items: editedItems, globalDiscount });
@@ -6785,6 +7010,7 @@
                 const itemNotes = editedItems.map(item => String(item.note || '').trim()).filter(Boolean).join(' | ');
                 const note = itemNotes || sale.note || '';
                 const amendment = { at: amendedAt, by: activeCashier, changes };
+                try { const opened = bagsNeededFor(calculation.take, calculation.afterReturn); opened.forEach(x => { const pr = products.find(p => String(p.id) === String(x.id)); if (pr) logBagsOpened(pr, x.n, 'عند تعديل فاتورة'); }); } catch (e) {}
                 Object.assign(sale, {
                     items: editedItems, globalDiscount, total, profit, cartDebt, customerName, cartNote, debtorName, note,
                     inventoryDeltas: calculation.newDeltas, amendedAt, amendedBy: activeCashier,
@@ -7452,10 +7678,10 @@
                 targets.forEach(sale => {
                     const byProduct = {};
                     if (returnStock && !sale.returnedAt) {
-                        (sale.inventoryDeltas || []).forEach(entry => {
+                        shelfReturnAdjustment(sale.items || []).forEach(entry => {   /* v86: as the shelf really is */
                             const key = String(entry.productId);
                             const acc = byProduct[key] || (byProduct[key] = {});
-                            Object.entries(entry.inventoryDelta || {}).forEach(([field, value]) => { acc[field] = (acc[field] || 0) - Number(value || 0); });
+                            Object.entries(entry.inventoryDelta || {}).forEach(([field, value]) => { acc[field] = (acc[field] || 0) + Number(value || 0); });
                         });
                     }
                     adjustById.set(String(sale.id), byProduct);
@@ -7513,9 +7739,10 @@
             ['name', 'الاسم'], ['price', 'سعر البيع'], ['wholesaleUnitPrice', 'سعر الجملة'], ['cost', 'سعر التكلفة'],
             ['kgPrice', 'سعر الكيلو'], ['fullBagPrice', 'سعر الشكارة الكاملة'], ['halfBagPrice', 'سعر نصف الشكارة'], ['bagCost', 'تكلفة الشكارة'],
             ['bagWeightKg', 'وزن الشكارة (كجم)'], ['qty', 'الكمية'], ['bagsCount', 'عدد الشكائر'], ['openBagKg', 'الوزن المفتوح (كجم)'],
+            ['whQty', 'الكمية في المخزن'], ['whBags', 'شكائر المخزن'],
             ['expiryDate', 'تاريخ الانتهاء'], ['notes', 'ملاحظات']
         ];
-        const EDIT_ACTIONS = { edit: 'تعديل', create: 'إضافة منتج', delete: 'حذف منتج', open_bag: 'فتح شكارة', partial: 'إضافة جزء مفتوح' };
+        const EDIT_ACTIONS = { edit: 'تعديل', create: 'إضافة منتج', delete: 'حذف منتج', open_bag: 'فتح شكارة', partial: 'إضافة جزء مفتوح', warehouse_move: 'نقل من المخزن' };
         function editValueText(v) {
             if (v === undefined || v === null || v === '') return 'فارغ';
             if (typeof v === 'number' || (v !== '' && !isNaN(Number(v)) && String(v).trim() !== '')) return formatNum(Number(v));
@@ -7580,6 +7807,7 @@
                     const t = new Date(e.ts).toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' });
                     let lines = (e.changes || []).map(c => `<div class="edit-line"><span>${escapeHtml(c.f)}</span><b>${escapeHtml(c.from)} ← ${escapeHtml(c.to)}</b></div>`).join('');
                     if (e.action === 'open_bag' && e.count) lines = `<div class="edit-line"><span>العدد</span><b>${e.count}${e.via ? ' — ' + escapeHtml(e.via) : ''}</b></div>` + (e.via ? '' : lines);
+                    if (e.action === 'warehouse_move' && e.count) lines = `<div class="edit-line"><span>${e.whDir === 'back' ? 'أُعيد إلى المخزن' : 'نُقل إلى المحل'}</span><b>${e.count} ${e.whKind === 'bags' ? 'شكارة' : 'قطعة'}${e.via ? ' — ' + escapeHtml(e.via) : ''}</b></div>` + lines;
                     return `<div class="edit-entry"><div class="edit-head"><strong>${escapeHtml(e.name)}</strong> <span class="edit-tag">${EDIT_ACTIONS[e.action] || 'تعديل'}</span> <small>${t}${e.by ? ' — ' + escapeHtml(cashierDisplay(e.by)) : ''}</small></div>${lines}</div>`;
                 }).join('') : '');
                 return `<div class="day-group-header" onclick="toggleEditsDay('${k}')"><span>${editsSelectMode ? `<label class="sel-day" onclick="event.stopPropagation()"><input type="checkbox" ${checked ? 'checked' : ''} ${dis ? 'disabled' : ''} onchange="toggleEditDaySel('${k}', this.checked)"></label>` : ''}${title} <small style="opacity:.7;">(${list.length})</small></span><span class="day-arrow">${open ? '▴' : '▾'}</span></div><div style="display:${open ? 'block' : 'none'};">${body}</div>`;
@@ -7753,17 +7981,7 @@
                 const returnStock = mode === 'return';
                 let adjustment = [];
                 if (returnStock) {
-                    const byProduct = new Map();
-                    all.forEach(sale => {
-                        if (sale.returnedAt) return;
-                        (sale.inventoryDeltas || []).forEach(entry => {
-                            const key = String(entry.productId);
-                            const acc = byProduct.get(key) || {};
-                            Object.entries(entry.inventoryDelta || {}).forEach(([field, value]) => { acc[field] = (acc[field] || 0) - Number(value || 0); });
-                            byProduct.set(key, acc);
-                        });
-                    });
-                    adjustment = Array.from(byProduct.entries()).map(([productId, inventoryDelta]) => ({ productId, inventoryDelta }));
+                    adjustment = shelfReturnAdjustment(all.filter(sale => !sale.returnedAt).reduce((acc, sale) => acc.concat(sale.items || []), []));   /* v86: as the shelf really is */
                     applyInventoryDeltas(products, adjustment);
                     safeSave(KEYS.PRODUCTS, products);
                 }
@@ -7959,6 +8177,8 @@
                     const commitProduct = () => {
                     if (existing) {
                         const before = { ...existing };
+                        if (!Object.prototype.hasOwnProperty.call(before, 'whQty')) before.whQty = 0;
+                        if (!Object.prototype.hasOwnProperty.call(before, 'whBags')) before.whBags = 0;
                         const editBefore = { ...existing };
                         const oldTotalWeight = ((existing.bagsCount || 0) * (existing.bagWeightKg || 0)) + (existing.openBagKg || 0) + (existing.qty || 0);
                         const newTotalWeight = ((data.bagsCount || 0) * (data.bagWeightKg || 0)) + (data.openBagKg || 0) + (data.qty || 0);
@@ -7974,6 +8194,7 @@
                         }
                         const metadata = { ...existing };
                         delete metadata.qty; delete metadata.bagsCount; delete metadata.openBagKg; delete metadata.id; delete metadata.supplyNote;
+                        delete metadata.whQty; delete metadata.whBags;   /* v85: warehouse numbers travel as added/subtracted amounts (above), never as a replaced value */
                         queueInventoryMutation(existing.id, before, existing, metadata);
                     } else {
                         const newProd = { id: cloudUuid(), ...data };
@@ -8418,8 +8639,31 @@
             }
             if (!requestFinishSale._negOk && !editingSaleId) {
                 const negItems = cart.filter(i => i.isNegativeSale);
-                if (negItems.length) {
-                    confirmNegativeSaleTwice(negItems.map(i => (i.name || '') + ' × ' + formatNum(i.qty)), () => {
+                /* v85: the whole cart is checked against the shop stock once more. This catches what the add-to-cart check
+                   cannot see: a quick note turned into a cart, or the same product added twice that together is more than
+                   the shop has. Products already accepted "in the negative" are not asked again. If the warehouse has the
+                   missing stock, one question for all of them; whatever is still missing gets the normal double warning. */
+                const negIds = new Set(negItems.map(i => String(i.id)));
+                let shortList = [];
+                try { shortList = whCartShortfalls(cart).filter(x => !negIds.has(String(x.prod.id))); } catch (e) { console.error('cart stock check', e); shortList = []; }
+                if (!requestFinishSale._whOk) {
+                    const canPull = shortList.filter(x => x.take > 0);
+                    if (canPull.length) {
+                        const rerun = () => { requestFinishSale._whOk = true; try { requestFinishSale(); } finally { requestFinishSale._whOk = false; } };
+                        whOfferCombined(canPull, convertingNote ? 'عند تحويل ملاحظة سريعة' : 'عند إتمام البيع', rerun, rerun);
+                        return;
+                    }
+                }
+                const negLines = negItems.map(i => (i.name || '') + ' × ' + formatNum(i.qty))
+                    .concat(shortList.map(x => (x.prod.name || '') + ' — ينقص ' + stockShortText(x)));
+                if (negLines.length) {
+                    const shortIds = new Set(shortList.map(x => String(x.prod.id)));
+                    confirmNegativeSaleTwice(negLines, () => {
+                        /* v86: recorded in the sales history ("بيع بالسالب") like every other accepted negative sale */
+                        if (shortIds.size) {
+                            const flagged = new Set(stockSimulate(cart.filter(i => shortIds.has(String(i.id)))).items.map(x => x.item));
+                            cart.forEach(i => { if (flagged.has(i)) i.isNegativeSale = true; });
+                        }
                         requestFinishSale._negOk = true;
                         try { requestFinishSale(); } finally { requestFinishSale._negOk = false; }
                     });
@@ -8585,6 +8829,7 @@
         async function downloadBackupFile(data, opts) {
             if (data && typeof data === 'object' && !('productPics' in data)) { const all = await picAllForBackup(); data.productPics = all || productPics; }
             if (data && typeof data === 'object' && !('quickNotes' in data)) data.quickNotes = quickNotes;
+            if (data && typeof data === 'object' && !('notebook' in data)) { try { data.notebook = (typeof nbAll === 'function') ? nbAll() : {}; } catch (e) { data.notebook = {}; } }
             const silent = !!(opts && opts.silent);
             let pw = getBackupPassword();
             if (!pw) {
@@ -8979,12 +9224,16 @@
             const isW = p.unitType === 'weight';
             const sid = JSON.stringify(String(p.id));
             const priceLine = isW ? `الكيلو: ${formatNum(p.kgPrice)} د.ل | الشكارة: ${formatNum(p.fullBagPrice)} د.ل` : `السعر: ${formatNum(p.price)} د.ل | الجملة: ${formatNum(p.wholesaleUnitPrice)} د.ل`;
-            const stock = isW ? `الشكائر: ${p.bagsCount || 0} | المفتوح: ${formatNum(p.openBagKg || 0)} كجم` : (canSellUnitByKg(p) ? `الكمية: ${formatNum(p.qty)} | المفتوح: ${formatNum(p.openBagKg || 0)} كجم` : `الكمية: ${formatNum(p.qty)}`);
+            let stock = isW ? `الشكائر: ${p.bagsCount || 0} | المفتوح: ${formatNum(p.openBagKg || 0)} كجم` : (canSellUnitByKg(p) ? `الكمية: ${formatNum(p.qty)} | المفتوح: ${formatNum(p.openBagKg || 0)} كجم` : `الكمية: ${formatNum(p.qty)}`);
+            if (isW && Number(p.whBags || 0) > 0) stock += ` | المخزن: ${formatNum(p.whBags)} شكارة`;       /* v84: warehouse */
+            if (!isW && Number(p.whQty || 0) > 0) stock += ` | المخزن: ${formatNum(p.whQty)} قطعة`;
             const d = productPics[String(p.id)];
             const pic = d ? '<img src="' + d + '" alt="">' : pgPicHtml(p);
             /* v70: the other three buttons in the app's teal; Delete stays red */
+            const whN = isW ? Number(p.whBags || 0) : Number(p.whQty || 0);
             const btns = `<button class="btn btn-teal" onclick='prodSheetAct("edit", ${sid})'>تعديل</button>` +
                 (isW ? `<button class="btn btn-teal" onclick='prodSheetAct("open", ${sid})'>فتح شكارة</button><button class="btn btn-teal" onclick='prodSheetAct("part", ${sid})'>إضافة جزء</button>` : (canSellUnitByKg(p) ? `<button class="btn btn-teal" onclick='prodSheetAct("uopen", ${sid})'>فتح كيس</button>` : '')) +
+                (whN > 0 ? `<button class="btn btn-teal" onclick='prodSheetAct("whmove", ${sid})'>نقل من المخزن</button>` : '') +
                 `<button class="btn btn-red" onclick='prodSheetAct("del", ${sid})'>حذف</button>`;
             /* v70: every detail the product has, and all of its pictures */
             const det = [];
@@ -9094,6 +9343,7 @@
             else if (kind === 'open') openBagProduct(id);
             else if (kind === 'uopen') openUnitBag(id);
             else if (kind === 'part') requireManagerPass(() => addPartialBagProduct(id));
+            else if (kind === 'whmove') warehouseMoveDialog(id);   /* v84: move stock from warehouse to the shop floor */
             else if (kind === 'del') requireManagerPass(() => deleteProduct(id));
         }
         (function () {
@@ -9278,6 +9528,14 @@
                 const delta = newVal - oldVal;
                 if (Math.abs(delta) > 1e-12) inventoryDelta[field] = delta;
             });
+            /* v85: warehouse numbers travel only when the caller really took a "before" copy of them (a new product, a
+               warehouse move, a product edit). Many callers pass a short "before" with only the shop stock; counting a
+               missing field as 0 there would add the whole warehouse again on every bag opening. */
+            ['whQty', 'whBags'].forEach(field => {
+                if (!options.createProduct && !Object.prototype.hasOwnProperty.call(before, field)) return;
+                const delta = Number(after[field] || 0) - Number(before[field] || 0);
+                if (Math.abs(delta) > 1e-12) inventoryDelta[field] = delta;
+            });
 
             /* v70: send only the details that really changed, with the versions this device saw */
             const metadata = {};
@@ -9290,6 +9548,7 @@
             const baseSV = before._sv !== undefined ? (Number(before._sv) || 0) : (local ? Number(local._sv) || 0 : 0);
             /* v72: the new product is copied, so the product on this device is never changed by the upload */
             const createCopy = options.createProduct ? cloudClone(options.createProduct) : null;
+            if (createCopy) { createCopy.whQty = Number(createCopy.whQty) || 0; createCopy.whBags = Number(createCopy.whBags) || 0; }   /* v85: a new product always has warehouse numbers in the cloud */
             const payload = {
                 productId,
                 inventoryDelta,
@@ -9363,7 +9622,7 @@
 
         function applyInventoryDeltaToProduct(product, delta) {
             if (!product || !delta) return;
-            ['qty', 'bagsCount', 'openBagKg'].forEach(field => {
+            ['qty', 'bagsCount', 'openBagKg', 'whQty', 'whBags'].forEach(field => {
                 if (delta[field] !== undefined) {
                     product[field] = Number(product[field] || 0) + Number(delta[field] || 0);
                     if (Math.abs(product[field]) < 1e-10) product[field] = 0;
@@ -9391,7 +9650,7 @@
         function cloudFV() { return firebase.firestore.FieldValue; }
         function cloudTs() { return firebase.firestore.FieldValue.serverTimestamp(); }
         function cloudProdRef(id) { return cloudProductsCol.doc(String(id)); }
-        const CLOUD_STOCK_FIELDS = ['qty', 'bagsCount', 'openBagKg'];
+        const CLOUD_STOCK_FIELDS = ['qty', 'bagsCount', 'openBagKg', 'whQty', 'whBags'];   /* v85: warehouse numbers are shared like stock (added/subtracted, never overwritten) */
         function cloudGroupDeltas(deltas) {
             const m = new Map();
             (deltas || []).forEach(d => {
@@ -9696,6 +9955,79 @@
                 return true;
             }
 
+            /* v85: one-time upload of the warehouse numbers this phone had before they were shared (v84 kept them on the
+               phone). A number is written only where the cloud has none yet. If the cloud already has one (another phone
+               was first), the cloud's number is kept for every phone and the difference is shown — never replaced silently. */
+            if (op.type === 'whBaseline') {
+                const items = (((op.payload || {}).items) || []).filter(it => it && it.productId !== undefined && it.productId !== null);
+                if (!items.length) return true;
+                const diffs = [];
+                await cloudDb.runTransaction(async transaction => {
+                    diffs.length = 0;
+                    const snaps = await Promise.all(items.map(it => transaction.get(cloudProdRef(it.productId))));
+                    snaps.forEach((snap, i) => {
+                        const it = items[i];
+                        const r = cloudLiveProduct(snap);
+                        if (!r) return;
+                        const upd = {};
+                        ['whQty', 'whBags'].forEach(f => {
+                            const mine = Number(it[f]) || 0;
+                            if (r[f] === undefined || r[f] === null) { if (mine) upd[f] = mine; }
+                            else if (Math.abs((Number(r[f]) || 0) - mine) > 1e-9) diffs.push('«' + (r.name || it.name || '') + '» ' + (f === 'whBags' ? 'شكائر المخزن' : 'الكمية في المخزن') + ': هذا الجهاز ' + formatNum(mine) + '، السحابة ' + formatNum(Number(r[f]) || 0));
+                        });
+                        if (Object.keys(upd).length) transaction.set(cloudProdRef(it.productId), Object.assign(upd, { _dev: SYNC_DEVICE_ID, updatedAt: cloudTs() }), { merge: true });
+                    });
+                });
+                if (diffs.length) reportSyncConflict('warn', 'أرقام المخزن مختلفة بين الأجهزة', 'كانت أرقام المخزن محفوظة على هذا الجهاز فقط قبل هذا التحديث، ووُجدت في السحابة أرقام أخرى من جهاز آخر، فاعتُمد رقم السحابة لكل الأجهزة:\n' + diffs.slice(0, 15).join('\n') + (diffs.length > 15 ? '\n… و' + (diffs.length - 15) + ' آخر' : '') + '\nإن كان رقم هذا الجهاز هو الصحيح فعدّله من «تعديل المنتج».');
+                return true;
+            }
+
+            /* v85: the per-cashier notebook. Stored with the quick notes (marked kind:'notebook' and closed:true, so the quick
+               notes never read it). A change based on an older version never overwrites: the cloud's text stays and this
+               phone's text is saved as its own separate note, so no writing is ever lost. */
+            if (op.type === 'notebook' || op.type === 'notebookBatch') {
+                if (!cloudNotesCol) return false;
+                const list = op.type === 'notebook' ? [op.payload || {}] : ((op.payload || {}).items || []);
+                const opKey = String(op.id).replace(/[^A-Za-z0-9_-]/g, '_');
+                const toApply = [];
+                let copies = 0;
+                await cloudDb.runTransaction(async transaction => {
+                    toApply.length = 0; copies = 0;
+                    const refs = list.map(p => cloudNotesCol.doc(p.kind === 'draft' ? nbCloudDraftId(p.cashier) : String(p.id)));
+                    const snaps = await Promise.all(refs.map(r => transaction.get(r)));
+                    snaps.forEach((snap, i) => {
+                        const p = list[i], ref = refs[i];
+                        const isDraft = p.kind === 'draft';
+                        const text = String(p.text || '');
+                        const base = { kind: 'notebook', nbKind: isDraft ? 'draft' : 'note', cashier: String(p.cashier || ''), closed: true, _dev: SYNC_DEVICE_ID, updatedAt: cloudTs() };
+                        if (!snap.exists) {
+                            transaction.set(ref, Object.assign({}, base, { id: ref.id, text, ts: Number(p.ts) || Date.now(), editedAt: Date.now(), _v: 1 }));
+                            return;
+                        }
+                        const cur = snap.data() || {};
+                        /* already the same text (also a retried upload): only the cloud's version number is taken over */
+                        if (String(cur.text || '') === text) { toApply.push(Object.assign({}, cur, { id: cur.id || ref.id })); return; }
+                        if (!p.restore && (Number(cur._v) || 0) === (Number(p.baseV) || 0)) {
+                            transaction.set(ref, Object.assign({}, base, { text, editedAt: Date.now(), _v: (Number(cur._v) || 0) + 1 }), { merge: true });
+                            return;
+                        }
+                        /* changed elsewhere in the meantime (or an older copy from a backup): the cloud's text stays */
+                        toApply.push(Object.assign({}, cur, { id: cur.id || ref.id }));
+                        /* an older backup copy of a saved note is not copied again (the backup file still has it);
+                           anything else this phone wrote is kept as its own note */
+                        if (text.trim() && !(p.restore && !isDraft)) {
+                            const copyId = 'nbc-' + opKey + '-' + i;
+                            transaction.set(cloudNotesCol.doc(copyId), Object.assign({}, base, { nbKind: 'note', id: copyId, text, ts: Date.now(), editedAt: Date.now(), _v: 1, conflictOf: ref.id }));
+                            copies++;
+                        }
+                    });
+                });
+                /* this upload is finished: show the cloud's copy here (unless a newer change of the same note is still waiting) */
+                toApply.forEach(d => { if (typeof nbApplyCloudDoc === 'function') nbApplyCloudDoc(d, true, op.id); });
+                if (copies) reportSyncConflict('warn', 'دفتر الملاحظات: نفس الملاحظة عُدّلت على جهازين', 'عُدّلت نفس الملاحظة في الدفتر على جهاز آخر قبل أن تصل نسخة هذا الجهاز. بقيت نسخة الجهاز الآخر كما هي، وحُفظت نسخة هذا الجهاز كملاحظة منفصلة في «الملاحظات المحفوظة» (' + copies + '). لم يضع أي شيء.');
+                return true;
+            }
+
             if (op.type === 'stockLog') {
                 const log = op.payload;
                 await cloudLogsCol.doc(String(log.id)).set({ ...log, updatedAt: cloudTs(), _dev: SYNC_DEVICE_ID }, { merge: true });
@@ -9752,7 +10084,7 @@
                     cloudDropOp(op);
                     if (!cloudAllPendingOps().some(o => o !== op && o.type === 'settings')) setCloudSettingsV(Number(cf._setV) || 0);
                     reportSyncConflict('reject', 'لم يُحفظ تغيير كلمات السر أو حسابات الكاشيرين', 'غيّر جهاز آخر كلمات السر أو حسابات الكاشيرين قبل أن يصل تغييرك' + (cf._setInfo ? ' (' + syncByText(cf._setInfo) + ')' : '') + '.\nلذلك لم يُطبَّق تغييرك، وتظهر الحسابات الآن كما هي على السحابة. إذا كان تغييرك ما زال مطلوباً أعده.');
-                    await cloudRefreshState();
+                    await cloudRefreshState(new Set());   /* v86: settings only */
                 }
                 return true;
             }
@@ -9817,7 +10149,7 @@
                 keep.forEach((x, id) => {
                     const v = oldV.get(id) || {};
                     const c = cloudClone(x);
-                    writes.push(b => b.set(cloudProdRef(id), { ...c, deleted: false, _v: Math.max(Number(v._v) || 0, Number(c._v) || 0) + 1, _sv: Math.max(Number(v._sv) || 0, Number(c._sv) || 0) + 1, _dev: SYNC_DEVICE_ID, updatedAt: cloudTs() }));
+                    writes.push(b => b.set(cloudProdRef(id), { ...c, whQty: Number(c.whQty) || 0, whBags: Number(c.whBags) || 0, /* v85: always written, so every phone gets the restored warehouse numbers */ deleted: false, _v: Math.max(Number(v._v) || 0, Number(c._v) || 0) + 1, _sv: Math.max(Number(v._sv) || 0, Number(c._sv) || 0) + 1, _dev: SYNC_DEVICE_ID, updatedAt: cloudTs() }));
                 });
                 const existingSales = await cloudSalesCol.get();
                 existingSales.forEach(doc => writes.push(b => b.delete(doc.ref)));
@@ -9883,6 +10215,8 @@
                 case 'noteCreate': case 'noteEdit': case 'noteDelete': return 'ملاحظة سريعة';
                 case 'priceNotice': case 'priceNoticeDismiss': return 'تنبيه تغيير سعر';
                 case 'fullRestore': return 'استعادة نسخة احتياطية';
+                case 'whBaseline': return 'رفع أرقام المخزن لأول مرة';
+                case 'notebook': case 'notebookBatch': return 'دفتر الملاحظات';
                 default: return 'تغيير';
             }
         }
@@ -9899,11 +10233,13 @@
             if (op.type === 'sale') add(p.inventoryDeltas);
             else if (op.type === 'saleReturn' || op.type === 'saleAmendment' || op.type === 'salesDeleteMany' || op.type === 'salesClearAll') add(p.adjustment);
             else if (op.type === 'productMutation' && p.productId !== undefined) ids.add(String(p.productId));
+            else if (op.type === 'whBaseline') (p.items || []).forEach(it => { if (it && it.productId !== undefined) ids.add(String(it.productId)); });
             return ids;
         }
         /* abandon: true = a user/connection event (the internet came back, 'retry now'): a try stuck for a few seconds is
            given up and a fresh one starts immediately; 'hard' = give up any try that is running right now */
         async function processCloudOutbox(force, abandon) {
+            if (window.__cloudNetOff) { renderCloudSyncStatus(); return; }   /* v85: paused in the background; resumes the moment the app is back */
             if (!cloudReady || !cloudOutbox.length) { renderCloudSyncStatus(); return; }
             if (cloudSyncBusy) {
                 const busyFor = Date.now() - cloudBusySince;
@@ -10021,7 +10357,7 @@
         const cloudLastProductDocs = new Map();
         function cloudPendingProductInfo() {
             const m = new Map();
-            const get = id => { id = String(id); if (!m.has(id)) m.set(id, { delta: { qty: 0, bagsCount: 0, openBagKg: 0 }, meta: {}, create: false, del: false, hasMeta: false, hasStock: false }); return m.get(id); };
+            const get = id => { id = String(id); if (!m.has(id)) m.set(id, { delta: { qty: 0, bagsCount: 0, openBagKg: 0, whQty: 0, whBags: 0 }, meta: {}, create: false, del: false, hasMeta: false, hasStock: false }); return m.get(id); };
             const addD = arr => (arr || []).forEach(d => {
                 if (!d || d.productId === undefined || d.productId === null) return;
                 const x = get(d.productId);
@@ -10079,7 +10415,12 @@
                     if (pi) {
                         if (pi.hasMeta) { Object.assign(r, pi.meta); if (local) r._v = Math.max(Number(r._v) || 0, Number(local._v) || 0); }
                         if (pi.hasStock) {
-                            CLOUD_STOCK_FIELDS.forEach(f => { if (pi.delta[f]) r[f] = (Number(r[f]) || 0) + pi.delta[f]; });
+                            CLOUD_STOCK_FIELDS.forEach(f => {
+                                if (!pi.delta[f]) return;
+                                /* v85: a cloud copy that has no warehouse number yet (before this phone's numbers were uploaded once) never replaces the number shown here */
+                                if ((f === 'whQty' || f === 'whBags') && r[f] === undefined) return;
+                                r[f] = (Number(r[f]) || 0) + pi.delta[f];
+                            });
                             if (local) r._sv = Math.max(Number(r._sv) || 0, Number(local._sv) || 0);
                         }
                     }
@@ -10143,12 +10484,25 @@
         }
 
         /* ===== v70: what happens on this device when a change was refused ===== */
-        async function cloudRefreshState() {
+        /* v86: after a refused change, read back only what it touched (productIds = a Set; an empty Set = settings only).
+           Without a list, the whole product list is read as before. */
+        async function cloudRefreshState(productIds) {
             if (!cloudStateRef) return;
             try {
-                const [snap, ps] = await Promise.all([cloudStateRef.get(), cloudProductsCol ? cloudProductsCol.get() : Promise.resolve(null)]);
+                const ids = productIds instanceof Set ? Array.from(productIds) : null;
+                const [snap, ps] = await Promise.all([cloudStateRef.get(), (!ids && cloudProductsCol) ? cloudProductsCol.get() : Promise.resolve(null)]);
                 if (snap.exists) cloudApplyState(snap.data() || {});
                 if (ps) cloudApplyProductDocs(ps.docs.map(d => ({ id: d.id, data: d.data() })), true);
+                if (ids && ids.length && cloudProductsCol) {
+                    const docs = [];
+                    for (let i = 0; i < ids.length; i += 20) {
+                        const part = ids.slice(i, i + 20);
+                        const snaps = await Promise.all(part.map(id => cloudProdRef(id).get()));
+                        /* a product that is not in the cloud at all is treated like a removed one (same as the full read did) */
+                        snaps.forEach((sn, k) => docs.push(sn.exists ? { id: sn.id, data: sn.data() } : { id: part[k], data: { id: part[k], deleted: true } }));
+                    }
+                    if (docs.length) cloudApplyProductDocs(docs, false);
+                }
                 renderInventory();
             } catch (e) { console.error('Could not refresh from the cloud', e); }
         }
@@ -10184,7 +10538,7 @@
             }
             if (remote && !remote.deleted) cloudReplaceLocalSale(remote);
             else if (remote && remote.deleted) cloudRemoveLocalSale(id);
-            await cloudRefreshState();
+            await cloudRefreshState(cloudOpProductIds(op));   /* v86: only the products it touched */
             renderSales();
             const label = op.saleLabel || (remote ? saleLabel(remote) : 'فاتورة');
             reportSyncConflict('reject', 'لم يتم ' + actionLabel + ': ' + label, describeSaleState(remote) + '.\nلذلك لم يُطبَّق تغييرك، وتظهر الفاتورة الآن كما هي على السحابة. إذا كان تغييرك ما زال مطلوباً، راجع الفاتورة وأعده.');
@@ -10200,7 +10554,7 @@
                     snaps.forEach(s => { if (s.exists) { const d = s.data() || {}; if (!d.deleted) cloudReplaceLocalSale(d); } });
                 }
             } catch (e) { console.error('Could not restore the sales', e); }
-            await cloudRefreshState();
+            await cloudRefreshState(cloudOpProductIds(op));   /* v86: only the products it touched */
             renderSales();
             reportSyncConflict('reject', 'لم يتم حذف ' + ids.length + ' فاتورة', 'غيّر جهاز آخر ' + changed.length + ' من هذه الفواتير قبل وصول الحذف (مثلاً: ' + saleLabel(changed[0]) + (changed[0]._vInfo ? ' — ' + syncByText(changed[0]._vInfo) : '') + ').\nلذلك لم يُحذف أي منها ولم يتغير المخزون، وأُعيدت كلها إلى سجل المبيعات. راجعها ثم احذف من جديد إذا لزم.');
         }
@@ -10212,7 +10566,7 @@
                 return;
             }
             cloudDropOp(op);
-            await cloudRefreshState();
+            await cloudRefreshState(new Set([String(p.productId)]));   /* v86: only this product */
             if (pc.kind === 'gone') {
                 reportSyncConflict('reject', 'لم يُحفظ تغييرك على «' + name + '»', 'حُذف هذا المنتج من جهاز آخر قبل وصول تغييرك، فلم يُطبَّق.');
                 return;
@@ -10226,7 +10580,7 @@
             cloudOutbox.filter(o => SALE_VERSIONED_OPS[o.type] && o.payload && String(o.payload.id) === String(sale.id)).forEach(o => cloudDropOp(o));
             cloudRemoveLocalSale(sale.id);
             if (!nd.closed && typeof qnApplyRemoteNote === 'function') qnApplyRemoteNote(nd);
-            await cloudRefreshState();
+            await cloudRefreshState(cloudOpProductIds(op));   /* v86: only the products it touched */
             renderSales();
             if (typeof refreshNotesUI === 'function') refreshNotesUI();
             const why = nd.closed ? (nd.closedReason === 'converted' ? 'حوّلها جهاز آخر إلى بيع' : 'حذفها جهاز آخر') : 'عدّل جهاز آخر نصها';
@@ -10590,6 +10944,18 @@
                 cloudNoteReceived(snap);
             });
 
+            /* v85: the per-cashier notebook (only its changes are applied; a snapshot without changes does nothing) */
+            cloudListen('notebook', cloudNotesCol.where('kind', '==', 'notebook'), snap => {
+                const ch = snap.docChanges();
+                if (!ch.length) return;
+                ch.forEach(c => {
+                    if (c.type === 'removed') return;
+                    const d = c.doc.data() || {};
+                    if (typeof nbApplyCloudDoc === 'function') nbApplyCloudDoc(Object.assign({}, d, { id: d.id || c.doc.id }), false);
+                });
+                cloudNoteReceived(snap);
+            });
+
             /* v70: quick notes are shared between the devices (only the ones not converted or deleted are read) */
             cloudListen('notes', cloudNotesCol.where('closed', '==', false), snap => {
                 if (snap.metadata.fromCache && !snap.docChanges().length) return;
@@ -10879,8 +11245,8 @@
            Always shows what it will do first; a safety copy of this phone is downloaded automatically before any change;
            two ways: REPLACE everything, or MERGE (add only what this phone does not have, nothing is overwritten).
            ===================================================================================================== */
-        const RS_FIELDS = ['qty', 'bagsCount', 'openBagKg', 'price', 'kgPrice', 'fullBagPrice', 'halfBagPrice', 'cost', 'bagCost', 'wholesaleUnitPrice'];
-        const RS_FIELD_TEXT = { qty: 'الكمية', bagsCount: 'عدد الشكائر', openBagKg: 'الوزن المفتوح', price: 'سعر البيع', kgPrice: 'سعر الكيلو', fullBagPrice: 'سعر الشكارة', halfBagPrice: 'سعر نصف الشكارة', cost: 'التكلفة', bagCost: 'تكلفة الشكارة', wholesaleUnitPrice: 'سعر الجملة' };
+        const RS_FIELDS = ['qty', 'bagsCount', 'openBagKg', 'whQty', 'whBags', 'price', 'kgPrice', 'fullBagPrice', 'halfBagPrice', 'cost', 'bagCost', 'wholesaleUnitPrice'];
+        const RS_FIELD_TEXT = { qty: 'الكمية', bagsCount: 'عدد الشكائر', openBagKg: 'الوزن المفتوح', whQty: 'الكمية في المخزن', whBags: 'شكائر المخزن', price: 'سعر البيع', kgPrice: 'سعر الكيلو', fullBagPrice: 'سعر الشكارة', halfBagPrice: 'سعر نصف الشكارة', cost: 'التكلفة', bagCost: 'تكلفة الشكارة', wholesaleUnitPrice: 'سعر الجملة' };
         async function allLocalSales() {
             if (salesMode !== 'idb') return sales.slice();
             let all = [];
@@ -11015,6 +11381,8 @@
                 stockLogs = imp.stockLogs || [];
                 if (Array.isArray(imp.inventoryEdits)) { inventoryEdits = imp.inventoryEdits; safeSave(EDITS_KEY, inventoryEdits); renderInventoryEdits(); }
                 if (Array.isArray(imp.quickNotes)) { quickNotes = imp.quickNotes.map(n => Object.assign({}, n, { _up: false })); safeSave('pos_quick_notes', quickNotes); if (typeof refreshNotesUI === 'function') refreshNotesUI(); }
+                if (imp.notebook && typeof imp.notebook === 'object' && typeof nbSaveAll === 'function') nbSaveAll(imp.notebook);   /* v84: notebook (per-cashier notes) */
+                if (typeof nbAfterRestore === 'function') nbAfterRestore();   /* v85: cloud notes come back, restored notes go up (nothing is deleted) */
                 cashiers = imp.cashiers || cashiers;
                 managerPin = imp.managerPin || managerPin;
                 safeSave(KEYS.PRODUCTS, products);
@@ -11165,6 +11533,24 @@
                 rep.notes = notesToAdd.length;
                 rep.notesList = notesToAdd.map(n => String(n.text || '').replace(/\s+/g, ' ').trim().slice(0, 60));
                 rep.notesSkipped = notesSkipped;
+                /* v84: notebook (per-cashier notes) merge — add each cashier's saved notes that aren't here yet, keep the local draft */
+                if (imp.notebook && typeof imp.notebook === 'object' && typeof nbAll === 'function') {
+                    try {
+                        const nbLocal = nbAll();
+                        Object.keys(imp.notebook).forEach(ck => {
+                            const fe = imp.notebook[ck] || {};
+                            const fileList = Array.isArray(fe.list) ? fe.list : [];
+                            if (!nbLocal[ck] || typeof nbLocal[ck] !== 'object') nbLocal[ck] = { cur: '', list: [] };
+                            if (!Array.isArray(nbLocal[ck].list)) nbLocal[ck].list = [];
+                            if (typeof nbLocal[ck].cur !== 'string') nbLocal[ck].cur = '';
+                            const have = new Set(nbLocal[ck].list.map(x => String(x.id)));
+                            fileList.forEach(it => { if (it && it.id !== undefined && !have.has(String(it.id))) { nbLocal[ck].list.push({ id: it.id, text: it.text || '', ts: it.ts || Date.now() }); have.add(String(it.id)); } });
+                            nbLocal[ck].list.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+                        });
+                        nbSaveAll(nbLocal);
+                    } catch (e) {}
+                }
+                if (typeof nbAfterRestore === 'function') nbAfterRestore();   /* v85 */
                 /* the cloud: everything goes up through the normal, safe upload (new products first, then the sales) */
                 if (cloudOn) {
                     newProds.forEach(np => {
@@ -11587,6 +11973,7 @@
             function hideQsHint() { clearTimeout(qsHintTimer); qsHint.classList.remove('show'); }
             /* v57: a long press (about 1.5 seconds, finger not moving) opens the bulk-sales box */
             var qsHoldTimer = null, qsHoldFired = false;
+            var qsLastTap = 0;   /* v84: for double-tap detection (opens the notebook) */
             function qsHoldCancel() {
                 if (qsHoldTimer) { clearTimeout(qsHoldTimer); qsHoldTimer = null; }
                 qs.classList.remove('qs-holding');
@@ -11626,8 +12013,16 @@
                     qsHoldCancel();
                     if (qsHoldFired) { qsHoldFired = false; return; }
                     if (!cancelled && moved && -dx >= 56 && Math.abs(dx) > Math.abs(dy) * 1.2) { hideQsHint(); qsReset(true); vib(); if (window.openNoteBox) window.openNoteBox(); return; }
-                    if (!cancelled && moved && -dy >= QS_COMMIT) { hideQsHint(); flyQuickSale(); }
-                    else qsReset(true);
+                    if (!cancelled && moved && -dy >= QS_COMMIT) { hideQsHint(); flyQuickSale(); return; }
+                    /* v84: a plain double-tap (two quick taps, no swipe) opens the per-cashier notebook */
+                    if (!cancelled && !moved) {
+                        var nowT = Date.now();
+                        if (nowT - qsLastTap < 320) { qsLastTap = 0; hideQsHint(); qsReset(true); vib(); if (window.openNotebook) window.openNotebook(); return; }
+                        qsLastTap = nowT;
+                        qsReset(true);
+                        return;
+                    }
+                    qsReset(true);
                 }
             });
 
@@ -12236,42 +12631,9 @@
         }
 
         /* Stock use, in the same order and with the same rules as completing a sale. Returns what is short. */
+        /* v86: the one "is this sale negative?" rule (kilo-accurate; an older negative number is not counted again) */
         function qnSimStock(items) {
-            const sim = new Map(), short = [];
-            items.forEach(it => {
-                const p = products.find(x => String(x.id) === String(it.id));
-                if (!p) return;
-                if (!sim.has(String(p.id))) sim.set(String(p.id), { qty: Number(p.qty || 0), bags: Number(p.bagsCount || 0), open: Number(p.openBagKg || 0) });
-                const st = sim.get(String(p.id));
-                let bad = false;
-                if (it.kiloOfUnit && p.unitType !== 'weight') {
-                    const tmp = { qty: st.qty, openBagKg: st.open, unitKgWeight: p.unitKgWeight, unitType: p.unitType };
-                    unitKiloDeduct(tmp, it);
-                    st.qty = tmp.qty; st.open = tmp.openBagKg; bad = st.open < -1e-9;
-                }
-                else if (Number(it.customKg) > 0 && (it.sellMode === 'fullbag' || it.sellMode === 'halfbag')) {
-                    const tmp = { bagsCount: st.bags, openBagKg: st.open, bagWeightKg: p.bagWeightKg };
-                    customBagDeduct(tmp, it);
-                    st.bags = tmp.bagsCount; st.open = tmp.openBagKg; bad = st.open < -1e-9;
-                }
-                else if (it.sellMode === 'fullbag') { st.bags -= it.qty; bad = st.bags < 0; }
-                else if (it.sellMode === 'halfbag') {
-                    const n = Math.max(1, Math.floor(Number(it.qty) || 1));
-                    if (it.halfSource === 'open') { st.open -= n * it.halfKg; bad = st.open < -1e-9; }
-                    else for (let h = 0; h < n; h++) { if (st.bags > 0) { st.bags -= 1; st.open += it.halfKg; } else { st.open -= it.halfKg; bad = bad || st.open < -1e-9; } }
-                } else if (p.unitType === 'weight') {
-                    const kg = Number(it.qty || 0) + (Number(it.qty || 0) > 0 ? Number(it.extraKg || 0) : 0);
-                    if (st.open >= kg) st.open -= kg;
-                    else {
-                        let rem = kg - st.open; st.open = 0;
-                        const cap = p.bagWeightKg || 1;
-                        while (rem > 1e-9 && st.bags > 0) { st.bags -= 1; if (rem <= cap) { st.open = cap - rem; rem = 0; } else rem -= cap; }
-                        if (rem > 1e-9) { st.open = -rem; bad = true; }
-                    }
-                } else { st.qty -= it.qty; bad = st.qty < 0; }
-                if (bad) short.push({ item: it, p });
-            });
-            return short;
+            return stockSimulate(items).items.map(x => ({ item: x.item, p: x.prod }));
         }
         function qnStockMessages(items) {
             const seen = new Set(), msgs = [];
@@ -12589,6 +12951,7 @@
         }
         let bkOpenedAt = null;   /* imported sales get the day this box was opened, never another day */
         let bkState = null, bkView = null, bkText = '', bkFilter = 'all', bkIgnOpen = false, bkReviewed = false;
+        let bkWhAsked = false, bkWhPulls = [];   /* v85: warehouse question for this import already answered / what it moved */
 
         /* ---------- reading one line ---------- */
         function bkIsNum(w) { return /^\d+(\.\d+)?$/.test(w || ''); }
@@ -13320,6 +13683,7 @@
             if (!document.querySelector('.qn-overlay, .bk-review')) document.body.classList.remove('bk-open');
         }
         function bkCloseReview() {
+            bkWhAsked = false;   /* v85: reopening the review asks about the warehouse again if something is still missing */
             try { localStorage.removeItem(BK_RESUME_KEY); } catch (e) {}
             const rv = document.getElementById('bk-review');
             if (rv) rv.remove();
@@ -13609,6 +13973,18 @@
             if (v.bad > 0) { showModal('أسطر تحتاج تصحيحاً', 'يوجد ' + v.bad + ' سطر باللون الأحمر. صحّحه أو احذف السطر أو اقبل سعر المخزون (حيث يظهر الزر) ثم أكّد.', false, () => {}); return; }
             const repOk = (v.repays || []).filter(r => r.chosen && r.status !== 'bad');
             if (!v.invoices && !repOk.length && !v.noteCount) { showModal('تنبيه', 'لا توجد فواتير لإنشائها.', false, () => {}); return; }
+            /* v85: one combined question for the whole import: move from the warehouse what the shop is missing */
+            if (!bkWhAsked) {
+                const allItems = v.carts.reduce((acc, cv) => cv.wholeNote ? acc : acc.concat(cv.items || []), []);
+                let canPull = [];
+                try { canPull = whCartShortfalls(allItems).filter(x => x.take > 0); } catch (e) { console.error('bulk stock check', e); }
+                if (canPull.length) {
+                    whOfferCombined(canPull, 'من مبيعات النص الملصوق',
+                        moved => { bkWhAsked = true; bkWhPulls = bkWhPulls.concat(moved); try { bkRender(); } catch (e) { console.error(e); } bkConfirm(); },
+                        () => { bkWhAsked = true; bkConfirm(); });
+                    return;
+                }
+            }
             if (v.warn > 0 && !bkReviewed) { bkShowWarnReview(v); return; }
             bkReviewed = false;
             let msg = v.invoices ? 'سيتم إنشاء ' + v.invoices + ' فاتورة بإجمالي ' + formatNum(v.total) + ' د.ل' + (v.debt > 0 ? ' (منها دين ' + formatNum(v.debt) + ' د.ل)' : '') + '.\nسيُسجَّل كل شيء بتاريخ اليوم.' : '';
@@ -13629,43 +14005,12 @@
             if (bagNeeds.length) { go.cancelLabel = 'لا، رجوع للمراجعة'; go.onCancel = () => { bkNeedBagIds = new Set(bagNeeds.map(x => x.id)); bkReviewed = false; bkRender(); }; }
             go.noOutsideDismiss = true;
             go.tint = true;
+            { const prevCancel = go.onCancel; go.onCancel = () => { bkWhAsked = false; if (prevCancel) prevCancel(); }; }
             showModal('تأكيد إنشاء المبيعات', msg, false, go);
         }
         /* same stock rules as finishing a normal sale */
         function bkDeductStock(item) {
-            const prod = products.find(p => p.id === item.id);
-            if (!prod) return;
-            if (unitKiloDeduct(prod, item) || customBagDeduct(prod, item)) return;
-            if (item.sellMode === 'fullbag') {
-                prod.bagsCount = (prod.bagsCount || 0) - item.qty;
-            } else if (item.sellMode === 'halfbag') {
-                const halfCount = Math.max(1, Math.floor(Number(item.qty) || 1));
-                if (item.halfSource === 'open') {
-                    prod.openBagKg = (prod.openBagKg || 0) - halfCount * item.halfKg;
-                } else {
-                    for (let h = 0; h < halfCount; h++) {
-                        if ((prod.bagsCount || 0) > 0) { prod.bagsCount -= 1; prod.openBagKg = (prod.openBagKg || 0) + item.halfKg; }
-                        else prod.openBagKg = (prod.openBagKg || 0) - item.halfKg;
-                    }
-                }
-            } else if (prod.unitType === 'weight') {
-                const kgToDeduct = Number(item.qty || 0) + (Number(item.qty || 0) > 0 ? Number(item.extraKg || 0) : 0);
-                const currentOpen = prod.openBagKg || 0;
-                if (currentOpen >= kgToDeduct) prod.openBagKg = currentOpen - kgToDeduct;
-                else {
-                    let remaining = kgToDeduct - currentOpen;
-                    prod.openBagKg = 0;
-                    const cap = prod.bagWeightKg || 1;
-                    while (remaining > 0 && (prod.bagsCount || 0) > 0) {
-                        prod.bagsCount -= 1;
-                        if (remaining <= cap) { prod.openBagKg = cap - remaining; remaining = 0; }
-                        else remaining -= cap;
-                    }
-                    if (remaining > 0) prod.openBagKg = -remaining;
-                }
-            } else {
-                prod.qty = (prod.qty || 0) - item.qty;
-            }
+            applySaleItemsToInventory([item], products);   /* v86: the one stock rule (same as finishing a normal sale) */
         }
         function bkExecute() {
             const v = bkView;
@@ -13734,7 +14079,7 @@
             const paidRecs = bkMarkRepaysPaid(v);
             const paidNow = paidRecs.length;
             try {
-                if (created.length || paidRecs.length || notesMade.length) localStorage.setItem(BK_LAST_KEY, JSON.stringify({ batchId: (created.length || notesMade.length) ? batchId : '', at: importedAt, count: created.length, total: v.total, paid: paidRecs, noteIds: notesMade.map(n => n.id) }));
+                if (created.length || paidRecs.length || notesMade.length) localStorage.setItem(BK_LAST_KEY, JSON.stringify({ batchId: (created.length || notesMade.length) ? batchId : '', at: importedAt, count: created.length, total: v.total, paid: paidRecs, noteIds: notesMade.map(n => n.id), whPulls: created.length ? bkWhPulls : [] }));
                 const hs = bkHashList(); hs.push(bkHash(bkText));
                 localStorage.setItem(BK_HASH_KEY, JSON.stringify({ day: new Date().toDateString(), list: hs }));
                 localStorage.removeItem(BK_DRAFT_KEY);
@@ -13742,6 +14087,7 @@
                 localStorage.removeItem(BK_EDITS_KEY);
             } catch (e) {}
             const total = v.total, count = created.length;
+            bkWhPulls = []; bkWhAsked = false;
             bkCloseReview();
             const ovT = document.getElementById('bk-overlay');
             if (ovT && ovT._bkClose) ovT._bkClose();
@@ -13785,6 +14131,7 @@
                 const nLeft = (rec.noteIds || []).filter(id => quickNotes.some(n => String(n.id) === String(id))).length;
                 if (nLeft) parts.push('وسيتم حذف ' + nLeft + ' ملاحظة سريعة حُفظت في هذا الاستيراد.');
                 if (rec.paid && rec.paid.length) parts.push('وسيتم إرجاع ' + rec.paid.length + ' دين سُجّل كمسدد في هذا الاستيراد إلى حالة «غير مسدد».');
+                if (rec.whPulls && rec.whPulls.length) parts.push('وسيُعاد إلى المخزن ما نُقل منه إلى المحل لهذا الاستيراد: ' + rec.whPulls.map(w => { const pr = products.find(p => String(p.id) === String(w.productId)); return (pr ? pr.name : 'منتج محذوف') + ' (' + formatNum(w.n) + ' ' + whUnitWord(w.kind, w.n) + ')'; }).join('، ') + '.');
                 showModal(rec.count ? 'إلغاء آخر استيراد' : 'إلغاء السداد', parts.join('\n') + '\nهل أنت متأكد؟', false, go);
             });
         }
@@ -13815,12 +14162,7 @@
                 persistSales(undone);
                 undone.forEach(s => queueCloudOperation({ id: 'sale-debt-unpaid:' + s.id + ':' + Date.now(), type: 'saleDebtUnpaid', payload: { id: String(s.id) }, createdAt: Date.now() }));
             }
-            const total = {};
-            targets.forEach(s => (s.inventoryDeltas || []).forEach(e => {
-                const acc = total[e.productId] || (total[e.productId] = {});
-                Object.entries(e.inventoryDelta || {}).forEach(([f, val]) => { acc[f] = (acc[f] || 0) - Number(val || 0); });
-            }));
-            const adjustment = Object.entries(total).map(([productId, inventoryDelta]) => ({ productId, inventoryDelta }));
+            const adjustment = shelfReturnAdjustment(targets.reduce((acc, s) => acc.concat(s.items || []), []));   /* v86: as the shelf really is */
             if (adjustment.length) { applyInventoryDeltas(products, adjustment); safeSave(KEYS.PRODUCTS, products); }
             const ids = new Set(targets.map(s => String(s.id)));
             if (editingSaleId && ids.has(String(editingSaleId))) clearCart();
@@ -13831,6 +14173,17 @@
                 idbWriteChain = idbWriteChain.then(() => SalesStore.removeMany(Array.from(ids))).catch(err => { console.error('Error removing sales', err); showStorageErrorBanner(); });
             } else safeSave(KEYS.SALES, sales);
             if (ids.size) queueCloudOperation({ id: 'sales-del-many:' + cloudUuid(), type: 'salesDeleteMany', payload: { ids: Array.from(ids), returnStock: true, adjustment }, baseVs: Object.fromEntries(targets.map(x => [String(x.id), Number(x._v) || 0])), createdAt: Date.now() });
+            /* v85: what this import moved from the warehouse goes back to the warehouse (never more than the shop has now) */
+            const whBack = [], whNotBack = [];
+            (rec.whPulls || []).forEach(w => {
+                const pr = products.find(p => String(p.id) === String(w.productId));
+                const n = Math.floor(Number(w.n) || 0);
+                if (!(n > 0)) return;
+                if (!pr) { whNotBack.push('منتج محذوف: ' + formatNum(n) + ' ' + whUnitWord(w.kind, n)); return; }
+                const m = moveFromWarehouse(pr, w.kind, n, 'إلغاء الاستيراد', 'back');
+                if (m > 0) whBack.push(pr.name + ' (' + formatNum(m) + ' ' + whUnitWord(w.kind, m) + ')');
+                if (m < n) whNotBack.push(pr.name + ': ' + formatNum(n - m) + ' ' + whUnitWord(w.kind, n - m));
+            });
             if (noteIdsLeft.length) removeNotes(noteIdsLeft);
             const notesGone = noteIdsAll.length - noteIdsLeft.length;
             try { localStorage.removeItem(BK_LAST_KEY); } catch (e) {}
@@ -13842,6 +14195,8 @@
             if (skippedPaid) msgs.push('ولم يُلغَ سداد ' + skippedPaid + ' دين لأنه تغيّر بعد الاستيراد (أُرجع أو عُدّل).');
             if (noteIdsLeft.length) msgs.push('وتم حذف ' + noteIdsLeft.length + ' ملاحظة سريعة من هذا الاستيراد.');
             if (notesGone > 0) msgs.push(notesGone + ' ملاحظة من هذا الاستيراد كانت قد حُوّلت إلى بيع أو حُذفت من قبل، فلم تتغير.');
+            if (whBack.length) msgs.push('وأُعيد إلى المخزن: ' + whBack.join('، ') + '.');
+            if (whNotBack.length) msgs.push('لم يُعَد إلى المخزن (لأن المحل لم يعد فيه ما يكفي، صحّحه يدوياً من تعديل المنتج): ' + whNotBack.join('، ') + '.');
             showModal((targets.length || noteIdsLeft.length) ? 'تم إلغاء الاستيراد' : 'تم إلغاء السداد', msgs.join('\n'), false, () => {});
         }
     </script>
@@ -14142,6 +14497,402 @@
             setTimeout(compute, 80);
             return refresh;
         }
+    </script>
+    <script>
+        /* v84/v85: per-cashier NOTEBOOK — a free-text notepad, opened by double-tapping the quick-sale pill.
+           v85: shared through the cloud (each cashier sees only their own notes in the app). Every Close / Save uploads
+           only what really changed, together with the version the editing started from, so a note changed on two phones
+           at once never overwrites the other: the other text is kept as its own saved note. */
+        (function () {
+            const NB_KEY = 'pos_notebook';
+            function nbAll() {
+                try { const o = JSON.parse(localStorage.getItem(NB_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }
+                catch (e) { return {}; }
+            }
+            function nbSaveAll(o) { try { localStorage.setItem(NB_KEY, JSON.stringify(o || {})); } catch (e) {} }
+            window.nbAll = nbAll; window.nbSaveAll = nbSaveAll;
+            function nbWho() { return (typeof activeCashier === 'string' && activeCashier) ? activeCashier : 'غير محدد'; }
+            function nbFix(all, k) {
+                if (!all[k] || typeof all[k] !== 'object') all[k] = { cur: '', curV: 0, list: [] };
+                if (typeof all[k].cur !== 'string') all[k].cur = '';
+                if (!(Number(all[k].curV) >= 0)) all[k].curV = 0;
+                if (!Array.isArray(all[k].list)) all[k].list = [];
+                return all[k];
+            }
+            function nbEntry(who) { const all = nbAll(); const k = who || nbWho(); return { all, k, e: nbFix(all, k) }; }
+            function nbNewId() { return 'nb-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+            function nbEsc(s) { return String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+            function nbCloudDraftId(cashier) { return 'nbd_' + encodeURIComponent(String(cashier || '')); }
+            window.nbCloudDraftId = nbCloudDraftId;
+
+            /* ---- cloud ---- */
+            function nbQueue(payload) {
+                if (typeof queueCloudOperation !== 'function') return;
+                queueCloudOperation({ id: 'nb:' + (typeof cloudUuid === 'function' ? cloudUuid() : nbNewId()), type: 'notebook', payload, createdAt: Date.now() });
+            }
+            function nbQueueBatch(items) {
+                if (typeof queueCloudOperation !== 'function' || !items.length) return;
+                for (let i = 0; i < items.length; i += 40) queueCloudOperation({ id: 'nbb:' + (typeof cloudUuid === 'function' ? cloudUuid() : nbNewId()), type: 'notebookBatch', payload: { items: items.slice(i, i + 40) }, createdAt: Date.now() });
+            }
+            /* things this phone changed and has not uploaded yet: a cloud copy never replaces them */
+            function nbPendingKeys(exceptOpId) {
+                const keys = new Set();
+                const add = p => { if (!p) return; keys.add(p.kind === 'draft' ? 'draft:' + String(p.cashier || '') : 'note:' + String(p.id)); };
+                const ops = (typeof cloudOutbox !== 'undefined' && Array.isArray(cloudOutbox)) ? cloudOutbox : [];
+                const failed = (typeof cloudFailedOps !== 'undefined' && Array.isArray(cloudFailedOps)) ? cloudFailedOps.map(f => f && f.op).filter(Boolean) : [];
+                ops.concat(failed).forEach(o => {
+                    if (!o || (exceptOpId && o.id === exceptOpId)) return;
+                    if (o.type === 'notebook') add(o.payload);
+                    else if (o.type === 'notebookBatch') ((o.payload || {}).items || []).forEach(add);
+                });
+                return keys;
+            }
+            const nbCloudCache = new Map();
+            /* a notebook copy from the cloud. force + exceptOpId = right after this phone's own upload of it finished:
+               applied unless another, newer change of the same note is still waiting to upload */
+            function nbApplyCloudDoc(d, force, exceptOpId) {
+                if (!d || d.kind !== 'notebook') return false;
+                const ck = String(d.cashier || '') || 'غير محدد';
+                const isDraft = d.nbKind === 'draft';
+                const docId = String(d.id || '');
+                nbCloudCache.set(isDraft ? nbCloudDraftId(ck) : docId, d);
+                if ((!force || exceptOpId) && nbPendingKeys(exceptOpId || null).has(isDraft ? 'draft:' + ck : 'note:' + docId)) return false;
+                const all = nbAll(); const e = nbFix(all, ck);
+                const text = String(d.text || ''), v = Number(d._v) || 0;
+                let changed = false;
+                if (isDraft) {
+                    if (e.cur !== text || Number(e.curV || 0) !== v) { e.cur = text; e.curV = v; changed = true; }
+                } else {
+                    let it = e.list.find(x => String(x.id) === docId);
+                    if (!it) { it = { id: docId, text, ts: Number(d.ts) || Date.now(), _v: v }; if (d.conflictOf) it.conflictOf = String(d.conflictOf); e.list.push(it); changed = true; }
+                    else if (it.text !== text || Number(it._v || 0) !== v) { it.text = text; it._v = v; changed = true; }
+                    if (changed) e.list.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+                }
+                if (!changed) return false;
+                nbSaveAll(all);
+                nbRemoteArrived(ck, isDraft ? null : docId, text, v);
+                return true;
+            }
+            window.nbApplyCloudDoc = nbApplyCloudDoc;
+            /* after a backup restore: bring back what the cloud has, and upload what the backup added (never deletes anything) */
+            window.nbAfterRestore = function () {
+                try {
+                    nbCloudCache.forEach(d => nbApplyCloudDoc(d, false));
+                    const all = nbAll(), items = [];
+                    Object.keys(all).forEach(ck => {
+                        const e = nbFix(all, ck);
+                        if (e.cur.trim()) { items.push({ kind: 'draft', cashier: ck, text: e.cur, restore: true }); if (!Number(e.curV)) e.curV = 1; }
+                        e.list.forEach(it => { if (it && it.id !== undefined) { items.push({ kind: 'note', id: String(it.id), cashier: ck, text: String(it.text || ''), ts: Number(it.ts) || Date.now(), restore: true }); if (!Number(it._v)) it._v = 1; } });
+                    });
+                    nbSaveAll(all);
+                    nbQueueBatch(items);
+                    if (nbOv && nbOv.style.display === 'flex' && nbListEl.style.display === 'block') nbRenderList();
+                } catch (e) { console.error('notebook after restore', e); }
+            };
+            /* v85: one time — the notes written in v84 lived only on this phone: upload them (only where the cloud has nothing) */
+            (function nbFirstUpload() {
+                try {
+                    if (localStorage.getItem('pos_nb_cloud_v85') === '1') return;
+                    if (typeof queueCloudOperation !== 'function') return;   /* cloud code not available: try again next start */
+                    const all = nbAll(), items = [];
+                    Object.keys(all).forEach(ck => {
+                        const e = nbFix(all, ck);
+                        if (e.cur.trim() && !Number(e.curV)) { items.push({ kind: 'draft', cashier: ck, text: e.cur, restore: true }); e.curV = 1; }
+                        e.list.forEach(it => { if (it && it.id !== undefined && !Number(it._v)) { items.push({ kind: 'note', id: String(it.id), cashier: ck, text: String(it.text || ''), ts: Number(it.ts) || Date.now(), restore: true }); it._v = 1; } });
+                    });
+                    nbSaveAll(all);
+                    nbQueueBatch(items);
+                    localStorage.setItem('pos_nb_cloud_v85', '1');
+                } catch (e) { console.error('notebook first upload', e); }
+            })();
+
+            /* ---- editor ---- */
+            let nbMode = 'draft', nbEditId = null, nbWhoOpen = null, nbBaseV = 0, nbOpenedText = '';
+            let nbOv = null, nbTa = null, nbListEl = null, nbTitleEl = null, nbFt = null;
+
+            function nbBuild() {
+                if (nbOv) return;
+                const st = document.createElement('style');
+                st.textContent =
+                    '#nb-ov{position:fixed;inset:0;z-index:2147483100;background:#eef2f5;display:none;flex-direction:column;}' +
+                    'html[data-theme="dark"] #nb-ov{background:#10171c;}' +
+                    '#nb-ov .nb-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;background:linear-gradient(135deg,#137e84,#0f6b70);color:#fff;}' +
+                    '#nb-ov .nb-hd b{flex:1;text-align:center;font-size:17px;font-weight:700;}' +
+                    '#nb-ov .nb-ic{width:40px;height:40px;border-radius:12px;border:none;background:rgba(255,255,255,0.16);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;}' +
+                    '#nb-ov textarea{flex:1;width:100%;border:none;outline:none;resize:none;padding:16px;font-family:inherit;font-size:17px;line-height:1.9;background:#fff;color:#12283a;}' +
+                    'html[data-theme="dark"] #nb-ov textarea{background:#17222a;color:#e9eef2;}' +
+                    '#nb-ov .nb-ft{display:flex;gap:10px;padding:12px 14px;}' +
+                    '#nb-ov .nb-ft button{flex:1;padding:14px;border:none;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;color:#fff;}' +
+                    '#nb-ov .nb-close{background:#d7483f;} #nb-ov .nb-save{background:#137e84;}' +
+                    '#nb-ov #nb-list{flex:1;overflow:auto;padding:10px 12px;display:none;}' +
+                    '#nb-ov #nb-list .nb-item{background:#fff;border:1px solid #d9e2e8;border-radius:14px;padding:12px 14px;margin-bottom:10px;}' +
+                    'html[data-theme="dark"] #nb-ov #nb-list .nb-item{background:#17222a;border-color:#263640;}' +
+                    '#nb-ov #nb-list .nb-when{font-size:12.5px;color:#7b8b98;margin-bottom:5px;}' +
+                    '#nb-ov #nb-list .nb-prev{font-size:15px;color:#12283a;white-space:pre-wrap;word-break:break-word;}' +
+                    'html[data-theme="dark"] #nb-ov #nb-list .nb-prev{color:#dbe3e9;}' +
+                    '#nb-ov #nb-list .nb-empty{color:#8a98a4;text-align:center;margin-top:40px;}';
+                document.head.appendChild(st);
+                nbOv = document.createElement('div');
+                nbOv.id = 'nb-ov';
+                nbOv.innerHTML =
+                    '<div class="nb-hd">' +
+                      '<button type="button" class="nb-ic" id="nb-list-btn" aria-label="الملاحظات المحفوظة">☰</button>' +
+                      '<b id="nb-title">دفتر الملاحظات</b>' +
+                      '<button type="button" class="nb-ic" id="nb-new-btn" aria-label="ملاحظة جديدة">＋</button>' +
+                    '</div>' +
+                    '<textarea id="nb-ta" dir="rtl" placeholder="اكتب هنا..."></textarea>' +
+                    '<div id="nb-list"></div>' +
+                    '<div class="nb-ft">' +
+                      '<button type="button" class="nb-close" id="nb-close-btn">إغلاق</button>' +
+                      '<button type="button" class="nb-save" id="nb-save-btn">حفظ</button>' +
+                    '</div>';
+                document.body.appendChild(nbOv);
+                nbTa = nbOv.querySelector('#nb-ta');
+                nbListEl = nbOv.querySelector('#nb-list');
+                nbTitleEl = nbOv.querySelector('#nb-title');
+                nbFt = nbOv.querySelector('.nb-ft');
+                nbOv.querySelector('#nb-close-btn').addEventListener('click', nbCloseBtn);
+                nbOv.querySelector('#nb-save-btn').addEventListener('click', nbSaveBtn);
+                nbOv.querySelector('#nb-list-btn').addEventListener('click', nbToggleList);
+                nbOv.querySelector('#nb-new-btn').addEventListener('click', nbNewNote);
+            }
+            function nbIsOpen() { return !!(nbOv && nbOv.style.display === 'flex'); }
+            function nbShowEditor() { nbListEl.style.display = 'none'; nbTa.style.display = ''; nbFt.style.display = 'flex'; }
+            function nbScrollEnd() { try { nbTa.focus(); nbTa.setSelectionRange(nbTa.value.length, nbTa.value.length); nbTa.scrollTop = nbTa.scrollHeight; } catch (e) {} }
+            function nbLoadDraft() {
+                const { e } = nbEntry(nbWhoOpen);
+                nbMode = 'draft'; nbEditId = null;
+                nbOpenedText = e.cur || ''; nbBaseV = Number(e.curV) || 0;
+                nbTa.value = nbOpenedText;
+                nbTitleEl.textContent = 'دفتر الملاحظات';
+            }
+
+            function openNotebook() {
+                nbBuild();
+                nbWhoOpen = nbWho();
+                nbLoadDraft();
+                nbShowEditor();
+                nbOv.style.display = 'flex';
+                setTimeout(nbScrollEnd, 60);
+            }
+            window.openNotebook = openNotebook;
+
+            /* keeps what is in the editor (only if it changed since it was opened) and uploads it */
+            function nbPersistOpen() {
+                if (!nbTa) return;
+                const text = nbTa.value;
+                if (text === nbOpenedText) return;
+                const { all, k, e } = nbEntry(nbWhoOpen);
+                if (nbMode === 'saved' && nbEditId) {
+                    const it = e.list.find(x => String(x.id) === String(nbEditId));
+                    if (it) {
+                        it.text = text; it._v = nbBaseV + 1; it.editedAt = Date.now();
+                        nbSaveAll(all);
+                        nbQueue({ kind: 'note', id: String(it.id), cashier: k, text, ts: Number(it.ts) || Date.now(), baseV: nbBaseV });
+                    } else {
+                        /* the note is gone from this phone (should not happen): keep the text as a new note */
+                        const id = nbNewId(), ts = Date.now();
+                        e.list.unshift({ id, text, ts, _v: 1 }); nbSaveAll(all);
+                        nbQueue({ kind: 'note', id, cashier: k, text, ts, baseV: 0 });
+                        nbMode = 'saved'; nbEditId = id;
+                    }
+                } else {
+                    e.cur = text; e.curV = nbBaseV + 1;
+                    nbSaveAll(all);
+                    nbQueue({ kind: 'draft', cashier: k, text, baseV: nbBaseV });
+                }
+                nbBaseV = nbBaseV + 1; nbOpenedText = text;
+            }
+            window.nbPersistOpen = function () { try { if (nbIsOpen() && nbTa.style.display !== 'none') nbPersistOpen(); } catch (e) {} };
+            /* files a draft text as a saved note and empties the draft */
+            function nbFileDraftText(text, draftBaseV, draftWasEmpty) {
+                const { all, k, e } = nbEntry(nbWhoOpen);
+                if (String(text || '').trim()) {
+                    const id = nbNewId(), ts = Date.now();
+                    e.list.unshift({ id, text, ts, _v: 1 });
+                    nbQueue({ kind: 'note', id, cashier: k, text, ts, baseV: 0 });
+                }
+                if (!draftWasEmpty) {
+                    e.cur = ''; e.curV = draftBaseV + 1;
+                    nbQueue({ kind: 'draft', cashier: k, text: '', baseV: draftBaseV });
+                }
+                nbSaveAll(all);
+            }
+
+            function nbCloseBtn() { nbPersistOpen(); nbOv.style.display = 'none'; }
+            function nbSaveBtn() {
+                if (nbMode === 'saved' && nbEditId) { nbPersistOpen(); nbOv.style.display = 'none'; return; }
+                /* draft -> filed to the saved list; the next open is a fresh blank note */
+                nbFileDraftText(nbTa.value, nbBaseV, nbOpenedText === '');
+                nbOpenedText = ''; nbTa.value = '';
+                nbOv.style.display = 'none';
+            }
+            function nbNewNote() {
+                if (nbMode === 'saved' && nbEditId) {
+                    nbPersistOpen();   /* v85: the open saved note keeps its edits (v84 dropped them here) */
+                    const { e } = nbEntry(nbWhoOpen);   /* the current draft is filed too, never wiped (v84 wiped it) */
+                    if ((e.cur || '').trim()) nbFileDraftText(e.cur, Number(e.curV) || 0, false);
+                } else {
+                    nbFileDraftText(nbTa.value, nbBaseV, nbOpenedText === '');
+                }
+                nbLoadDraft();
+                nbShowEditor();
+                setTimeout(nbScrollEnd, 40);
+            }
+            function nbToggleList() {
+                if (nbListEl.style.display === 'block') { nbShowEditor(); nbScrollEnd(); return; }
+                nbPersistOpen();
+                nbRenderList();
+                nbTa.style.display = 'none'; nbFt.style.display = 'none'; nbListEl.style.display = 'block';
+            }
+            function nbRenderList() {
+                const { e } = nbEntry(nbWhoOpen);
+                if (!e.list.length) { nbListEl.innerHTML = '<div class="nb-empty">لا توجد ملاحظات محفوظة</div>'; return; }
+                const fmt = (ts) => { try { const d = new Date(ts); return d.toLocaleDateString('ar-LY', { weekday: 'long', day: 'numeric', month: 'numeric' }) + ' — ' + d.toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }); } catch (x) { return ''; } };
+                nbListEl.innerHTML = e.list.map(it => {
+                    const prev = (it.text || '').slice(0, 160);
+                    return '<div class="nb-item" onclick=\'window.__nbOpenSaved(' + JSON.stringify(String(it.id)) + ')\'>' +
+                        '<div class="nb-when">' + fmt(it.ts) + (it.conflictOf ? ' — نسخة حُفظت لأن الملاحظة عُدّلت على جهازين' : '') + '</div>' +
+                        '<div class="nb-prev">' + (prev ? nbEsc(prev) : '—') + '</div></div>';
+                }).join('');
+            }
+            window.__nbOpenSaved = function (id) {
+                const { e } = nbEntry(nbWhoOpen);
+                const it = e.list.find(x => String(x.id) === String(id));
+                if (!it) return;
+                nbMode = 'saved'; nbEditId = String(id);
+                nbOpenedText = it.text || ''; nbBaseV = Number(it._v) || 0;
+                nbTa.value = nbOpenedText;
+                nbTitleEl.textContent = 'ملاحظة محفوظة';
+                nbShowEditor();
+                setTimeout(nbScrollEnd, 40);
+            };
+            /* a cloud change for what is open right now: shown at once if nothing was typed yet; if something was typed,
+               the typing stays and, on Close, the older version it started from makes the cloud keep both texts */
+            function nbRemoteArrived(ck, noteId, text, v) {
+                if (!nbIsOpen() || ck !== nbWhoOpen) return;
+                if (nbListEl.style.display === 'block') { nbRenderList(); return; }
+                const same = noteId === null ? nbMode === 'draft' : (nbMode === 'saved' && String(nbEditId) === String(noteId));
+                if (!same) return;
+                if (nbTa.value === nbOpenedText) { nbTa.value = text; nbOpenedText = text; nbBaseV = v; }
+            }
+        })();
+    </script>
+    <script>
+        /* ===== v85: coming back to the app =====
+           1) Android sometimes closes an app in the background to save memory; coming back then started the app from
+              scratch (main page, empty cart). Now the page you were on and the cart you were building come back, with a
+              short message saying so. Only a normal sale in progress is restored (never an edited sale or a quick-note
+              conversion), and only if it is less than 3 hours old.
+           2) While the app is in the background, the live cloud connection is paused once everything has been uploaded,
+              and resumed the moment the app is back (anything new uploads at once). Less background work means Android
+              closes the app less often, and no reconnect activity happens while you are in another app. */
+        (function () {
+            const KEY = 'pos_resume_v85', MAX_AGE = 3 * 3600000;
+            function miniToast(text) {
+                try {
+                    const d = document.createElement('div');
+                    d.dir = 'rtl';
+                    d.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:88vw;z-index:2147483200;background:rgba(20,30,32,0.94);color:#fff;padding:10px 16px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:700;line-height:1.6;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;transition:opacity .3s;';
+                    d.textContent = text;
+                    document.body.appendChild(d);
+                    setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 400); }, 3200);
+                } catch (e) {}
+            }
+            function currentTab() {
+                const t = ['pos', 'sales', 'inventory', 'stats', 'more'].find(x => { const el = document.getElementById('view-' + x); return el && el.style.display === 'block'; });
+                return t || 'pos';
+            }
+            window.posResumeSave = function () {
+                try {
+                    const plain = !editingSaleId && !convertingNote && !bkCartEdit;
+                    const el = id => document.getElementById(id) || {};
+                    const st = { ts: Date.now(), tab: currentTab(), y: Math.round(window.scrollY || 0), cart: null };
+                    if (plain && Array.isArray(cart) && cart.length) st.cart = {
+                        items: cart, discount: el('cart-discount').value || '', debt: !!el('cart-debt').checked,
+                        customer: el('cart-customer').value || '', note: el('cart-note').value || '',
+                        transfer: cartTransfer || null, debtorName: cartDebtorName || ''
+                    };
+                    localStorage.setItem(KEY, JSON.stringify(st));
+                } catch (e) {}
+            };
+            (function restore() {
+                let st = null;
+                try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
+                if (!st || !(Date.now() - (Number(st.ts) || 0) < MAX_AGE)) return;
+                let cartBack = 0;
+                try {
+                    if (st.cart && Array.isArray(st.cart.items) && st.cart.items.length && Array.isArray(cart) && !cart.length && !editingSaleId && !convertingNote && !bkCartEdit) {
+                        cart = st.cart.items;
+                        const set = (id, prop, v) => { const x = document.getElementById(id); if (x) x[prop] = v; };
+                        set('cart-discount', 'value', st.cart.discount || '');
+                        set('cart-debt', 'checked', !!st.cart.debt);
+                        set('cart-customer', 'value', st.cart.customer || '');
+                        set('cart-note', 'value', st.cart.note || '');
+                        cartTransfer = st.cart.transfer || null;
+                        cartDebtorName = st.cart.debtorName || '';
+                        if (typeof syncCartFieldChecks === 'function') syncCartFieldChecks();
+                        if (typeof syncCartTransferUI === 'function') syncCartTransferUI();
+                        renderCart();
+                        cartBack = cart.length;
+                    }
+                } catch (e) { console.error('cart restore', e); }
+                try {
+                    if (st.tab === 'sales' || st.tab === 'inventory') {
+                        showTab(st.tab, document.querySelector('.nav-item[onclick*="\'' + st.tab + '\'"]'));
+                        const y = Number(st.y) || 0;
+                        if (y > 0) setTimeout(() => window.scrollTo(0, y), 80);
+                    }
+                } catch (e) { console.error('page restore', e); }
+                if (cartBack) setTimeout(() => miniToast('تمت استعادة السلة كما تركتها (' + cartBack + ' منتج) — راجعها قبل إتمام البيع'), 400);
+            })();
+            /* saved whenever the app goes to the background (an open notebook page is kept and uploaded too) */
+            function onHide() { try { if (typeof window.nbPersistOpen === 'function') window.nbPersistOpen(); } catch (e) {} window.posResumeSave(); }
+            document.addEventListener('visibilitychange', () => { if (document.hidden) onHide(); });
+            window.addEventListener('pagehide', onHide);
+
+            /* the cloud connection rests in the background */
+            let netOff = false, offTimer = 0, offTries = 0;
+            function db() { return (typeof cloudDb !== 'undefined' && cloudDb) ? cloudDb : null; }
+            function pauseWhenIdle() {
+                offTimer = 0;
+                if (!document.hidden || netOff) return;
+                const d = db();
+                if (!d || typeof d.disableNetwork !== 'function') return;
+                if (cloudSyncBusy || (Array.isArray(cloudOutbox) && cloudOutbox.length)) {   /* everything uploads first */
+                    if (++offTries <= 30) offTimer = setTimeout(pauseWhenIdle, 1000);
+                    return;
+                }
+                netOff = true; window.__cloudNetOff = true;
+                d.disableNetwork().catch(() => { netOff = false; window.__cloudNetOff = false; });
+            }
+            function resumeNet() {
+                clearTimeout(offTimer); offTimer = 0; offTries = 0;
+                if (!netOff) return;
+                netOff = false;
+                const d = db();
+                const done = () => { window.__cloudNetOff = false; try { cloudKick(true); renderCloudSyncStatus(); } catch (e) {} };
+                if (d && typeof d.enableNetwork === 'function') d.enableNetwork().then(done, done); else done();
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { clearTimeout(offTimer); offTries = 0; offTimer = setTimeout(pauseWhenIdle, 2000); }
+                else resumeNet();
+            });
+            window.addEventListener('pageshow', resumeNet);
+            setInterval(() => { if (!document.hidden && netOff) resumeNet(); }, 3000);   /* safety: never stays paused while the app is in use */
+
+            /* v85: one time — the warehouse numbers entered in v84 lived only on this phone: upload them once, before any
+               warehouse change from this phone (the upload queue keeps its order, so this always goes first) */
+            (function whBaselineOnce() {
+                try {
+                    if (localStorage.getItem('pos_wh_baseline_v85') === '1') return;
+                    const items = (Array.isArray(products) ? products : []).filter(p => p && p.id !== undefined && p.id !== null && (Number(p.whQty || 0) !== 0 || Number(p.whBags || 0) !== 0))
+                        .map(p => ({ productId: String(p.id), name: p.name || '', whQty: Number(p.whQty || 0) || 0, whBags: Number(p.whBags || 0) || 0 }));
+                    for (let i = 0; i < items.length; i += 100) queueCloudOperation({ id: 'wh-baseline:' + cloudUuid(), type: 'whBaseline', payload: { items: items.slice(i, i + 100) }, createdAt: Date.now() });
+                    localStorage.setItem('pos_wh_baseline_v85', '1');
+                } catch (e) { console.error('warehouse first upload', e); }
+            })();
+        })();
     </script>
 </body>
 </html>
