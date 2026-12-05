@@ -1794,6 +1794,20 @@
         .more-sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 800; color: var(--navy); font-size: 16px; }
         .more-back { display: flex; align-items: center; gap: 2px; border: none; background: var(--red-alert); color: #ffffff; font-family: inherit; font-weight: 800; font-size: 14px; border-radius: 10px; padding: 6px 10px; cursor: pointer; }
         .more-back svg { width: 16px; height: 16px; }
+        /* v87 */
+        .day-group-header.day-empty { opacity: .55; cursor: default; }
+        .sb2-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .sb2-count { font-weight: 800; font-size: 15px; color: var(--navy); }
+        .sb2-links { display: flex; gap: 6px; flex-wrap: wrap; }
+        .sb2-link { border: 1px solid var(--border-color, #d9e2e8); background: transparent; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; }
+        .sb2-link.sb2-cancel { color: #ffffff; background: var(--red-alert); border-color: var(--red-alert); }
+        .sb2-actions { display: flex; gap: 8px; }
+        .sb2-actions .btn { flex: 1 1 0; min-width: 0; margin: 0 !important; padding: 11px 6px !important; font-size: 14px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sb2-actions .btn[disabled] { opacity: .45; }
+        .wh-step { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .wh-step .qty-btn { width: 48px; height: 46px; flex: none; border-radius: 12px; border: 1px solid var(--border-color, #d9e2e8); background: transparent; font-size: 24px; font-weight: 800; color: var(--navy); cursor: pointer; }
+        .wh-step input { flex: 1; text-align: center; font-size: 20px; font-weight: 800; margin: 0 !important; }
+        .mp-note { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 2px 12px; }
         html[data-theme="dark"] .more-back { background: var(--red-alert); color: #ffffff; }
     </style>
 </head>
@@ -2076,15 +2090,8 @@
             <button class="btn btn-teal" id="sales-load-older" style="display:none; width:100%; margin-top:10px;" onclick="loadOlderSales()">تحميل أيام أقدم</button>
             <button class="btn btn-red" id="sales-delete-all" style="display:none; width:100%; margin-top:14px;" onclick="startDeleteAllSales()">🗑️ حذف كل سجل المبيعات (للمدير)</button>
         </div>
-        <div id="sales-select-bar" class="card select-bar select-bar-bottom">
-                <button class="chip-btn" id="sales-select-toggle" onclick="toggleSalesSelectMode()">تحديد للحذف</button>
-                <div id="sales-select-tools" class="select-tools" style="display:none;">
-                    <button class="chip-btn" onclick="openSalesMonthPicker()">اختيار شهر</button>
-                    <button class="chip-btn" onclick="selectShownSales()">تحديد المعروض</button>
-                    <button class="btn btn-red select-del-btn" onclick="startDeleteSelectedSales()">حذف المحدد (<span id="sales-sel-count">0</span>)</button>
-                </div>
-            </div>
-        <div id="quick-notes-box" style="display:none;"></div>
+        <div id="sales-select-bar" class="card select-bar-bottom"></div>
+        <div id="quick-notes-box" class="card select-bar-bottom" style="display:none;"></div>
     </div>
 
     <!-- INVENTORY VIEW -->
@@ -2116,14 +2123,7 @@
                 <div id="edits-list"></div>
             </div>
         </div>
-        <div class="card select-bar select-bar-bottom" id="inv-select-bar">
-                <button class="chip-btn" id="inv-select-toggle" onclick="toggleInvSelectMode()">تحديد للحذف</button>
-                <div id="inv-select-tools" class="select-tools" style="display:none;">
-                    <button class="chip-btn" onclick="selectShownProducts()">تحديد الكل</button>
-                    <button class="btn btn-teal" onclick="openSelectedForEdit()">فتح للتعديل (<span id="inv-sel-count2">0</span>)</button>
-                    <button class="btn btn-red select-del-btn" onclick="deleteSelectedProducts()">حذف المحدد (<span id="inv-sel-count">0</span>)</button>
-                </div>
-            </div>
+        <div class="card select-bar-bottom" id="inv-select-bar"></div>
     </div>
 
     <!-- STATISTICS & SETTINGS -->
@@ -2207,6 +2207,7 @@
                 <div class="ml-group">
                     <button type="button" class="ml-row" onclick="openMoreSec('bio')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v4M8.5 7.5a5 5 0 0 1 8.5 3.5v2.5M7 12v1.5a5 5 0 0 0 2 4M12 21a9 9 0 0 1-6-2.5M17 16.5a9 9 0 0 1-1.5 3"/><path d="M5 9.5a7.5 7.5 0 0 1 13.5-3"/></svg></span><span class="ml-t">البصمة لكلمة سر المدير</span><span class="ml-val" id="ml-v-bio"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('pw')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 20 3M16 7l2.5 2.5M13.5 9.5 16 12"/></svg></span><span class="ml-t">كلمات السر وحسابات الكاشيرين</span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="ml-row" onclick="openMgrPassSec()"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 20 3M16 7l2.5 2.5M13.5 9.5 16 12"/></svg></span><span class="ml-t">كلمة سر المدير للصفحات والأعمال</span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                 </div>
                 <div class="ml-group-t">البيانات</div>
                 <div class="ml-group">
@@ -2268,6 +2269,11 @@
 
             
             </div>
+            <div class="more-sec" id="more-sec-mp" style="display:none;">
+                <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>كلمة سر المدير للصفحات والأعمال</span></div>
+                <div class="mp-note">مفعّل: يُطلب الرقم السري من المدير في كل مرة. متوقف: لا يُطلب من المدير حتى تشغّله مرة أخرى.<br>الكاشير يُطلب منه الرقم السري دائماً. الإعداد للحساب كله ويصل لكل الأجهزة.</div>
+                <div id="mp-list"></div>
+            </div>
             <div class="more-sec" id="more-sec-storage" style="display:none;">
                 <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>مساحة التخزين</span></div>
                 <p style="margin:0 0 4px;">مساحة التخزين المستخدمة: <strong id="stat-storage">0%</strong></p>
@@ -2280,15 +2286,15 @@
                 <button class="btn btn-teal" style="width: 100%; margin-bottom: 8px;" onclick="exportBackup()">تحميل نسخة احتياطية (.json)</button>
             
             <input type="file" id="restore-file" accept=".json, application/json, text/plain" style="display:none" onchange="importBackup(event)">
-            <button class="btn btn-teal" style="width: 100%;" onclick="requireManagerPass(() => document.getElementById('restore-file').click())">استعادة نسخة احتياطية (.json)</button>
-            <button class="btn btn-teal" style="width: 100%; margin-top: 8px;" onclick="requireManagerPass(() => openBackupPasswordManager())">كلمة سر تشفير النسخ الاحتياطي</button>
+            <button class="btn btn-teal" style="width: 100%;" onclick="managerGate('restore', () => document.getElementById('restore-file').click())">استعادة نسخة احتياطية (.json)</button>
+            <button class="btn btn-teal" style="width: 100%; margin-top: 8px;" onclick="managerGate('backupPass', () => openBackupPasswordManager())">كلمة سر تشفير النسخ الاحتياطي</button>
 
             
             </div>
             <div class="more-sec" id="more-sec-cloud" style="display:none;">
                 <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>المزامنة السحابية</span></div>
                 <div id="cloud-sync-status" style="margin-bottom: 10px; font-size: 14px;"></div>
-            <button class="btn btn-teal" style="width: 100%;" onclick="requireManagerPass(() => openCloudSyncManager())">إعداد / إدارة المزامنة السحابية</button>
+            <button class="btn btn-teal" style="width: 100%;" onclick="managerGate('cloud', () => openCloudSyncManager())">إعداد / إدارة المزامنة السحابية</button>
         
             </div>
             
@@ -3928,20 +3934,30 @@
             if (have <= 0) { showModal('المخزن فارغ', 'لا يوجد مخزون في المخزن لهذا المنتج.', false, () => {}); return; }
             const ov = document.createElement('div');
             ov.className = 'act-ov';
+            /* v87: choose how many to move (starts at 1, never more than the warehouse has) */
             ov.innerHTML = '<div class="act-sh"><div class="act-t">نقل من المخزن إلى المحل <small>' + escapeHtml(p0.name) + '</small></div>' +
-                '<div style="font-size:14px; color:var(--muted); margin-bottom:8px;">المتوفر في المخزن: ' + formatNum(have) + ' ' + whUnitWord(kind, have) + '</div>' +
-                '<input type="number" id="wh-move-n" inputmode="numeric" placeholder="الكمية" value="' + have + '" style="margin-bottom:10px;">' +
-                '<button type="button" class="act-b" data-a="go">نقل</button>' +
+                '<div style="font-size:14px; color:var(--muted); margin-bottom:8px;">في المخزن: ' + formatNum(have) + ' ' + whUnitWord(kind, have) + ' — اختر الكمية:</div>' +
+                '<div class="wh-step"><button type="button" class="qty-btn" data-s="-1" aria-label="أقل">−</button>' +
+                '<input type="number" id="wh-move-n" inputmode="numeric" min="1" max="' + have + '" value="1">' +
+                '<button type="button" class="qty-btn" data-s="1" aria-label="أكثر">+</button></div>' +
+                '<button type="button" class="act-b" data-a="go" id="wh-move-go"></button>' +
                 '<button type="button" class="act-b cancel" data-a="x">إلغاء</button></div>';
+            const inp = ov.querySelector('#wh-move-n'), goBtn = ov.querySelector('#wh-move-go');
+            const clamp = () => { let v = Math.floor(parseFloat(inp.value) || 0); if (v > have) v = have; return v; };
+            const paint = () => { const v = clamp(); goBtn.textContent = v > 0 ? 'نقل ' + formatNum(v) + ' ' + whUnitWord(kind, v) : 'اختر الكمية'; };
+            inp.addEventListener('input', () => { if (Math.floor(parseFloat(inp.value) || 0) > have) inp.value = have; paint(); });
+            paint();
             ov.addEventListener('click', e => {
+                const st = e.target.closest('[data-s]');
+                if (st) { const v = Math.min(have, Math.max(1, clamp() + Number(st.getAttribute('data-s')))); inp.value = v; paint(); return; }
                 const b = e.target.closest('[data-a]');
                 if (e.target !== ov && !b) return;
                 if (!b) { ov.remove(); return; }
                 const a = b.getAttribute('data-a');
                 if (a === 'x') { ov.remove(); return; }
-                const n = Math.floor(parseFloat((document.getElementById('wh-move-n') || {}).value) || 0);
+                const n = clamp();
+                if (n <= 0) { try { inp.focus(); } catch (er) {} return; }   /* v87: nothing chosen yet: keep the box open */
                 ov.remove();
-                if (n <= 0) return;
                 /* the warehouse may have changed (another phone) while this box was open: move what is really there now */
                 const p = products.find(x => String(x.id) === String(id));
                 const moved = p ? moveFromWarehouse(p, kind, n, 'يدوياً') : 0;
@@ -5391,6 +5407,71 @@
             promptManagerPassword(action);
         }
 
+        /* ===== v87: manager password switches (More → «كلمة سر المدير للصفحات والأعمال») =====
+           Each protected item has its own switch, saved for the whole account (synced to every phone).
+           ON  = the manager is asked for the password every time.
+           OFF = the manager is never asked (until the switch is turned back on).
+           Cashiers are ALWAYS asked, whatever the switches say. Opening the switches page always asks. */
+        const MGR_PASS_ITEMS = [
+            { g: 'الصفحات', items: [
+                ['stats', 'صفحة الإحصائيات', true],
+                ['more', 'صفحة المزيد', true] ] },
+            { g: 'المنتجات والمخزون', items: [
+                ['prodAdd', 'إضافة منتج (واحد أو عدة منتجات من نص)', false],
+                ['prodEdit', 'تعديل منتج (وفتح المحدد للتعديل)', false],
+                ['prodPart', 'إضافة كيس مفتوح جزئياً', false],
+                ['prodActive', 'إيقاف / تفعيل منتج', false],
+                ['prodDel', 'حذف منتج', false],
+                ['editsDel', 'حذف سجل تعديلات المخزون', false] ] },
+            { g: 'المبيعات', items: [
+                ['saleDel', 'حذف فاتورة مرجعة', false],
+                ['salesDelSel', 'حذف المبيعات المحددة', true],
+                ['salesDelAll', 'حذف كل المبيعات', true] ] },
+            { g: 'الملاحظات', items: [
+                ['noteDel', 'حذف الملاحظات السريعة', true] ] },
+            { g: 'البيانات', items: [
+                ['restore', 'استعادة نسخة احتياطية', false],
+                ['backupPass', 'كلمة سر تشفير النسخ الاحتياطي', false],
+                ['cloud', 'إعداد / إدارة المزامنة السحابية', false],
+                ['bkCancel', 'إلغاء آخر استيراد', true] ] }
+        ];
+        const MGR_PASS_KEY = 'pos_mgr_pass';
+        function mgrPassDefaults() { const o = {}; MGR_PASS_ITEMS.forEach(g => g.items.forEach(it => { o[it[0]] = it[2]; })); return o; }
+        function mgrPassNormalize(src) {
+            const o = mgrPassDefaults();
+            if (src && typeof src === 'object') Object.keys(o).forEach(k => { if (typeof src[k] === 'boolean') o[k] = src[k]; });
+            return o;
+        }
+        var mgrPass = (function () { try { return mgrPassNormalize(JSON.parse(localStorage.getItem(MGR_PASS_KEY) || 'null')); } catch (e) { return mgrPassDefaults(); } })();
+        function mgrPassOn(key) { return mgrPass[key] !== false; }
+        function managerGate(key, action) {
+            if (isManagerRole && !mgrPassOn(key)) { action(); return; }
+            promptManagerPassword(action);
+        }
+        function saveMgrPassLocal() { try { localStorage.setItem(MGR_PASS_KEY, JSON.stringify(mgrPass)); } catch (e) {} }
+        function setMgrPass(key, on) {
+            if (!(key in mgrPass)) return;
+            mgrPass[key] = !!on;
+            saveMgrPassLocal();
+            if (typeof queueSettingsSync === 'function') queueSettingsSync();
+        }
+        function applyRemoteMgrPass(src) {
+            if (!src || typeof src !== 'object') return;
+            const n = mgrPassNormalize(src);
+            if (JSON.stringify(n) === JSON.stringify(mgrPass)) return;
+            mgrPass = n; saveMgrPassLocal(); renderMgrPassSec();
+        }
+        function renderMgrPassSec() {
+            const box = document.getElementById('mp-list');
+            if (!box) return;
+            box.innerHTML = MGR_PASS_ITEMS.map(g => '<div class="ml-group-t">' + g.g + '</div><div class="ml-group">' +
+                g.items.map(it => '<label class="ml-row ml-switch-row"><span class="ml-t">' + it[1] + '</span><span class="ml-switch"><input type="checkbox"' +
+                    (mgrPassOn(it[0]) ? ' checked' : '') + ' onchange="setMgrPass(\'' + it[0] + '\', this.checked)"><i></i></span></label>').join('') + '</div>').join('');
+        }
+        function openMgrPassSec() {
+            promptManagerPassword(() => { renderMgrPassSec(); openMoreSec('mp'); });
+        }
+
         /* v79: no two accounts (cashiers or the manager) may use the same password */
         function pinKey(p) { return String(p === undefined || p === null ? '' : p).trim(); }
         function pinTakenBy(pin, exceptIdx, exceptManager) {
@@ -5647,11 +5728,11 @@
 
         function switchTab(tab, element) {
             if (tab === 'stats') {
-                promptManagerPassword(() => renderStatsAndShow(tab, element));
+                managerGate('stats', () => renderStatsAndShow(tab, element));
                 return;
             }
             if (tab === 'more') {
-                promptManagerPassword(() => renderMoreAndShow(tab, element));
+                managerGate('more', () => renderMoreAndShow(tab, element));
                 return;
             }
             showTab(tab, element);
@@ -5936,11 +6017,11 @@
                 }
             });
         }
-        const PC_WD = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+        const PC_WD = ['الجمعة', 'السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];   /* v87: weeks run Friday to Thursday */
         /* v79: the performance charts use the same period choices as the main statistics page
            (today, a chosen day, a chosen week, last 7 days, last 30 days, a chosen month, everything) and 12-hour labels */
         let pcState = { tab: 'hours', metric: 'sales', period: 'today', dayMs: 0, weekMs: 0, monthMs: 0 }, pcTok = 0, pcData = null;
-        function pcWeekStart(ms) { const d0 = dayStartMs(ms); return addDaysMs(d0, -((new Date(d0).getDay() + 1) % 7)); }
+        function pcWeekStart(ms) { const d0 = dayStartMs(ms); return addDaysMs(d0, -((new Date(d0).getDay() + 2) % 7)); }   /* v87: a week starts on Friday */
         function pcMonthStart(ms) { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); }
         function pc12(h) { return (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? ' ص' : ' م'); }
         function pcRange() {
@@ -6048,7 +6129,7 @@
             if (st.tab === 'hours') {
                 n = 24; key = t => new Date(t).getHours(); label = i => pc12(i); pickLabel = i => 'الساعة ' + pc12(i) + ' – ' + pc12((i + 1) % 24);
             } else if (st.tab === 'weekday') {
-                n = 7; key = t => (new Date(t).getDay() + 1) % 7; label = i => PC_WD[i].replace('ال', ''); pickLabel = i => 'يوم ' + PC_WD[i] + ' (متوسط اليوم)';
+                n = 7; key = t => (new Date(t).getDay() + 2) % 7; label = i => PC_WD[i].replace('ال', ''); pickLabel = i => 'يوم ' + PC_WD[i] + ' (متوسط اليوم)';
             } else if (st.tab === 'days') {
                 n = nDays; key = t => Math.round((dayStartMs(t) - from) / 86400000);
                 label = i => String(new Date(addDaysMs(from, i)).getDate());
@@ -6076,7 +6157,7 @@
             let idx = Array.from({ length: n }, (_, i) => i);
             if (st.tab === 'weekday') {
                 const cnt = new Array(7).fill(0);
-                for (let d = from; d < end; d = addDaysMs(d, 1)) cnt[(new Date(d).getDay() + 1) % 7]++;
+                for (let d = from; d < end; d = addDaysMs(d, 1)) cnt[(new Date(d).getDay() + 2) % 7]++;
                 for (let i = 0; i < 7; i++) { if (cnt[i]) { sales0[i] /= cnt[i]; profit0[i] /= cnt[i]; } }
                 sub = 'متوسط اليوم الواحد من كل يوم في الأسبوع — ' + rangeText;
             } else if (st.tab === 'hours') {
@@ -7378,6 +7459,22 @@
             const meta = (tt) => '<span class="bk-meta">' + tt.c + ' فاتورة — ' + formatNum(tt.sum) + ' د.ل</span>';
             const openOf = (key) => salesDayToggled.get(key) === true;
             const hdr = (cls, key, label, tt, open) => '<div class="day-group-header bucket-hdr ' + cls + '" onclick=\'toggleSalesBucket(this, ' + JSON.stringify(key) + ')\'><span>' + label + ' ' + meta(tt) + '</span><span class="day-arrow">' + (open ? '▴' : '▾') + '</span></div>';
+            /* v87: a past week lists its days Friday to Thursday (only the days inside its month); a day without sales says
+               so — but only when that day's sales are loaded on this phone (an older, not-loaded day is never called empty) */
+            const DN = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const weekDaysHtml = (w) => {
+                const byDay = new Map(w.days.map(i => [dayStartMs(groups[i].rows[0].ms), i]));
+                const a0 = new Date(w.ws), end = Math.min(w.we, new Date(a0.getFullYear(), a0.getMonth() + 1, 0).getTime());
+                let h = '';
+                for (let d = w.ws; d <= end; d = addDaysMs(d, 1)) {
+                    const i = byDay.get(d);
+                    if (i !== undefined) { h += dayHtml(groups[i], i); continue; }
+                    if (historyLoadedFromMs > 0 && d < historyLoadedFromMs) continue;
+                    const dt = new Date(d);
+                    h += '<div class="day-group-header day-empty"><span>' + DN[dt.getDay()] + ' - ' + dt.toLocaleDateString('ar-LY') + '</span><span class="bk-meta">لا توجد مبيعات</span></div>';
+                }
+                return h;
+            };
             const weekHtml = (w) => {
                 const key = 'W|' + w.ws;
                 const open = openOf(key);
@@ -7385,7 +7482,7 @@
                 const monthEnd = new Date(a.getFullYear(), a.getMonth() + 1, 0).getTime();
                 const b = new Date(Math.min(w.we, monthEnd));
                 const label = 'أسبوع ' + a.getDate() + '/' + (a.getMonth() + 1) + ' – ' + b.getDate() + '/' + (b.getMonth() + 1);
-                return hdr('wk-hdr', key, label, tot(w.days), open) + '<div class="bucket-body" style="display:' + (open ? 'block' : 'none') + ';">' + w.days.map(i => dayHtml(groups[i], i)).join('') + '</div>';
+                return hdr('wk-hdr', key, label, tot(w.days), open) + '<div class="bucket-body" style="display:' + (open ? 'block' : 'none') + ';">' + weekDaysHtml(w) + '</div>';
             };
             return items.map(it => {
                 if (it.t === 'd') return dayHtml(groups[it.idx], it.idx);
@@ -7499,7 +7596,7 @@
         /* Deleting a returned sale only erases its entry from the sales history.
            It never touches inventory, totals or any other data. */
         function deleteSale(saleId) {
-            requireManagerPass(() => {
+            managerGate('saleDel', () => {
                 const sale = sales.find(s => String(s.id) === String(saleId));
                 if (!sale || !sale.returnedAt) return;
                 showModal('تأكيد حذف البيع', 'سيتم حذف هذه الفاتورة نهائياً من سجل المبيعات. لن يتغير المخزون ولا أي بيانات أخرى. هل تريد المتابعة؟', false, () => {
@@ -7530,14 +7627,27 @@
             updateSalesSelectUI();
             renderSalesNow();
         }
-        function updateSalesSelectUI() {
-            const btn = document.getElementById('sales-select-toggle');
-            const tools = document.getElementById('sales-select-tools');
-            const monthsBox = document.getElementById('sales-sel-months');
-            if (btn) { btn.textContent = salesSelectMode ? 'إنهاء التحديد' : 'تحديد للحذف'; btn.classList.toggle('active', salesSelectMode); }
-            if (tools) tools.style.display = salesSelectMode ? 'flex' : 'none';
+        /* v87: one tidy selection bar on every page: how many are selected + "select all" + "cancel" on top,
+           equal action buttons underneath */
+        function selBarHtml(o) {
+            const links = (o.links || []).map(l => '<button type="button" class="sb2-link" onclick="' + l.fn + '">' + l.t + '</button>').join('');
+            const acts = (o.actions || []).map(a => '<button type="button" class="btn ' + (a.cls || 'btn-teal') + '"' + (a.disabled ? ' disabled' : '') + ' onclick="' + a.fn + '">' + a.t + '</button>').join('');
+            return '<div class="sb2-top"><span class="sb2-count">' + o.count + ' محدد</span><div class="sb2-links">' + links +
+                '<button type="button" class="sb2-link" onclick="' + o.selectAll + '">تحديد الكل</button>' +
+                '<button type="button" class="sb2-link sb2-cancel" onclick="' + o.cancel + '">إلغاء</button></div></div>' +
+                (acts ? '<div class="sb2-actions">' + acts + '</div>' : '');
+        }
+        function renderSalesSelBar() {
             const sbar = document.getElementById('sales-select-bar');
-            if (sbar) sbar.classList.toggle('on', salesSelectMode);
+            if (!sbar) return;
+            sbar.classList.toggle('on', salesSelectMode);
+            const n = salesSelectMode ? selectedSalesCount() : 0;
+            sbar.innerHTML = salesSelectMode ? selBarHtml({ count: n, links: [{ t: 'اختيار شهر', fn: 'openSalesMonthPicker()' }], selectAll: 'selectShownSales()', cancel: 'toggleSalesSelectMode()',
+                actions: [{ t: 'حذف المحدد (' + n + ')', cls: 'btn-red', fn: 'startDeleteSelectedSales()', disabled: !n }] }) : '';
+        }
+        function updateSalesSelectUI() {
+            const monthsBox = document.getElementById('sales-sel-months');
+            renderSalesSelBar();
             if (monthsBox) {
                 monthsBox.style.display = (salesSelectMode && selMonths.size) ? 'flex' : 'none';
                 monthsBox.innerHTML = Array.from(selMonths.entries()).map(([k, m]) => `<span class="sel-month-chip">${m.label} (${m.count})<button type="button" onclick="removeSelMonth('${k}')" aria-label="إزالة">✕</button></span>`).join('');
@@ -7553,11 +7663,7 @@
             } else n += selSaleIds.size;
             return n;
         }
-        function updateSalesSelCount() {
-            const el = document.getElementById('sales-sel-count');
-            if (!el) return;
-            el.textContent = selectedSalesCount();
-        }
+        function updateSalesSelCount() { renderSalesSelBar(); }
         function toggleSaleSel(id, on) {
             if (on) selSaleIds.add(String(id)); else selSaleIds.delete(String(id));
             updateSalesSelCount();
@@ -7638,7 +7744,7 @@
         function startDeleteSelectedSales() {
             const n = selectedSalesCount();
             if (n === 0) { showModal('تنبيه', 'لم يتم تحديد أي فاتورة أو يوم أو شهر للحذف.', false, () => {}); return; }
-            promptManagerPassword(() => showDeleteSelectedChoice());
+            managerGate('salesDelSel', () => showDeleteSelectedChoice());
         }
         function showDeleteSelectedChoice() {
             deleteAllMode = null;
@@ -7857,7 +7963,7 @@
         function deleteSelectedEdits() {
             const n = editsMatchCount();
             if (!n) { showModal('تنبيه', 'لم يتم تحديد أي يوم أو شهر للحذف.', false, () => {}); return; }
-            requireManagerPass(() => {
+            managerGate('editsDel', () => {
                 showModal('تأكيد الحذف', `سيتم حذف ${n} تعديل من سجل تعديلات المخزون نهائياً. لا يتغير أي منتج ولا أي مبيعات. هل تريد المتابعة؟`, false, () => {
                     inventoryEdits = inventoryEdits.filter(e => !(selEditDays.has(editDayKey(e.ts)) || selEditMonths.has(monthKeyOf(e.ts))));
                     safeSave(EDITS_KEY, inventoryEdits);
@@ -7878,22 +7984,40 @@
             renderInventory();
         }
         function updateInvSelectUI() {
-            const t = document.getElementById('inv-select-toggle');
-            const tools = document.getElementById('inv-select-tools');
-            if (t) { t.textContent = invSelectMode ? 'إنهاء التحديد' : 'تحديد'; t.classList.toggle('active', invSelectMode); }
-            if (tools) tools.style.display = invSelectMode ? 'flex' : 'none';
-            const c = document.getElementById('inv-sel-count');
-            if (c) c.textContent = selProductIds.size;
-            const c2 = document.getElementById('inv-sel-count2');
-            if (c2) c2.textContent = selProductIds.size;
             const bar = document.getElementById('inv-select-bar');
-            if (bar) bar.classList.toggle('on', invSelectMode);
+            if (!bar) return;
+            bar.classList.toggle('on', invSelectMode);
+            if (!invSelectMode) { bar.innerHTML = ''; return; }
+            const sel = products.filter(p => selProductIds.has(String(p.id)));
+            const n = sel.length, nIn = sel.filter(p => p.inactive).length, nAct = n - nIn;
+            const actions = [{ t: 'تعديل (' + n + ')', fn: 'openSelectedForEdit()', disabled: !n }];
+            /* v87: several products made inactive / active again at once */
+            if (nAct || !n) actions.push({ t: 'إيقاف (' + nAct + ')', cls: 'btn-orange', fn: 'bulkSetActive(false)', disabled: !nAct });
+            if (nIn) actions.push({ t: 'تفعيل (' + nIn + ')', cls: 'btn-green', fn: 'bulkSetActive(true)' });
+            actions.push({ t: 'حذف (' + n + ')', cls: 'btn-red', fn: 'deleteSelectedProducts()', disabled: !n });
+            bar.innerHTML = selBarHtml({ count: n, selectAll: 'selectShownProducts()', cancel: 'toggleInvSelectMode()', actions });
+        }
+        function bulkSetActive(makeActive) {
+            const list = products.filter(p => selProductIds.has(String(p.id)) && (makeActive ? p.inactive : !p.inactive));
+            if (!list.length) return;
+            managerGate('prodActive', () => {
+                const withStock = makeActive ? [] : list.filter(p => p.unitType === 'weight' ? (Number(p.bagsCount || 0) > 0 || Number(p.openBagKg || 0) > 0) : Number(p.qty || 0) > 0);
+                const msg = makeActive
+                    ? 'ستعود ' + list.length + ' منتجات نشطة: ترجع إلى مكانها في المخزون وتظهر في البحث في الصفحة الرئيسية.'
+                    : 'ستصبح ' + list.length + ' منتجات غير نشطة: تنتقل إلى أسفل المخزون ولا تظهر في البحث في الصفحة الرئيسية. يمكن تفعيلها لاحقاً.' +
+                      (withStock.length ? '\n\nتنبيه: ما زال في المخزون من ' + withStock.length + ' منها: ' + withStock.slice(0, 8).map(p => p.name).join('، ') + (withStock.length > 8 ? '…' : '') + '.' : '');
+                showModal(makeActive ? 'تفعيل المنتجات المحددة' : 'إيقاف المنتجات المحددة', msg, false, () => {
+                    list.forEach(p => setProductActive(p.id, makeActive));
+                    updateInvSelectUI();
+                    showModal('تم', (makeActive ? 'تم تفعيل ' : 'تم إيقاف ') + list.length + ' منتجات.', false, () => {});
+                });
+            });
         }
         function toggleProductSel(id, on) { if (on) selProductIds.add(String(id)); else selProductIds.delete(String(id)); updateInvSelectUI(); }
         function selectShownProducts() { shownProductIds.forEach(id => selProductIds.add(id)); updateInvSelectUI(); renderInventory(); }
         function deleteSelectedProducts() {
             if (!selProductIds.size) { showModal('تنبيه', 'لم يتم تحديد أي منتج للحذف.', false, () => {}); return; }
-            requireManagerPass(() => {
+            managerGate('prodDel', () => {
                 const list = products.filter(p => selProductIds.has(String(p.id)));
                 const names = list.slice(0, 8).map(p => '• ' + p.name).join('\n') + (list.length > 8 ? '\n... و' + (list.length - 8) + ' منتج آخر' : '');
                 const go = () => {
@@ -7934,7 +8058,7 @@
            or delete the history only (inventory stays as it is). The cloud is updated too (also later, if offline now). */
         let deleteAllMode = null;
         function startDeleteAllSales() {
-            promptManagerPassword(() => showDeleteAllChoice());
+            managerGate('salesDelAll', () => showDeleteAllChoice());
         }
         function showDeleteAllChoice() {
             {
@@ -8247,7 +8371,7 @@
         let addPressAt = 0;
         function addProductTap() {
             if (Date.now() - addPressAt < 800) return;
-            requireManagerPass(() => showProductFormModal());
+            managerGate('prodAdd', () => showProductFormModal());
         }
         (function () {
             let timer = 0, sx = 0, sy = 0, btn = null;
@@ -8262,7 +8386,7 @@
                     cancel();
                     addPressAt = Date.now();
                     try { if (navigator.vibrate && getVibrationLevel() > 0) navigator.vibrate(VIBRATION_MS[getVibrationLevel()] || 30); } catch (er) {}
-                    requireManagerPass(() => openBulkProducts());
+                    managerGate('prodAdd', () => openBulkProducts());
                 }, 1500);
             }, true);
             document.addEventListener('pointermove', e => { if (timer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel(); }, true);
@@ -8509,7 +8633,7 @@
         function openInvMenu(btn) {
             openKebabMenu(btn, [
                 { label: invSelectMode ? 'إنهاء التحديد' : 'تحديد منتجات', fn: () => toggleInvSelectMode() },
-                { label: 'إضافة عدة منتجات من نص', fn: () => requireManagerPass(() => openBulkProducts()) }
+                { label: 'إضافة عدة منتجات من نص', fn: () => managerGate('prodAdd', () => openBulkProducts()) }
             ]);
         }
 
@@ -8517,7 +8641,7 @@
         let invEditQueue = [], invEditTotal = 0;
         function openSelectedForEdit() {
             if (!selProductIds.size) { showModal('تنبيه', 'لم يتم تحديد أي منتج.', false, () => {}); return; }
-            requireManagerPass(() => {
+            managerGate('prodEdit', () => {
                 invEditQueue = Array.from(selProductIds).filter(id => products.some(p => String(p.id) === id));
                 invEditTotal = invEditQueue.length;
                 invSelectMode = false; selProductIds.clear(); updateInvSelectUI(); renderInventory();
@@ -8830,6 +8954,7 @@
             if (data && typeof data === 'object' && !('productPics' in data)) { const all = await picAllForBackup(); data.productPics = all || productPics; }
             if (data && typeof data === 'object' && !('quickNotes' in data)) data.quickNotes = quickNotes;
             if (data && typeof data === 'object' && !('notebook' in data)) { try { data.notebook = (typeof nbAll === 'function') ? nbAll() : {}; } catch (e) { data.notebook = {}; } }
+            if (data && typeof data === 'object' && !('mgrPass' in data) && typeof mgrPass !== 'undefined') data.mgrPass = Object.assign({}, mgrPass);   /* v87 */
             const silent = !!(opts && opts.silent);
             let pw = getBackupPassword();
             if (!pw) {
@@ -9287,6 +9412,8 @@
                     cancel();
                     invLongPressAt = Date.now();
                     try { if (navigator.vibrate && getVibrationLevel() > 0) navigator.vibrate(VIBRATION_MS[getVibrationLevel()] || 30); } catch (er) {}
+                    /* v87: while selecting, a long press just ticks / unticks the product (no menu) */
+                    if (invSelectMode) { toggleProductSel(id, !selProductIds.has(String(id))); renderInventory(); return; }
                     openInvLongMenu(id);
                 }, 550);
             }, true);
@@ -9311,8 +9438,8 @@
                 ov.remove();
                 const a = b ? b.getAttribute('data-a') : 'x';
                 if (a === 'select') { invSelectMode = true; selProductIds.add(String(id)); updateInvSelectUI(); renderInventory(); }
-                else if (a === 'toggle') requireManagerPass(() => confirmProductActive(id, !!p.inactive));
-                else if (a === 'del') requireManagerPass(() => deleteProduct(id));
+                else if (a === 'toggle') managerGate('prodActive', () => confirmProductActive(id, !!p.inactive));
+                else if (a === 'del') managerGate('prodDel', () => deleteProduct(id));
             });
             document.body.appendChild(ov);
         }
@@ -9339,12 +9466,12 @@
         function closeProdSheet() { const ov = document.getElementById('pa-ov'); if (ov) ov.classList.remove('open'); }
         function prodSheetAct(kind, id) {
             closeProdSheet();
-            if (kind === 'edit') requireManagerPass(() => editProduct(id));
+            if (kind === 'edit') managerGate('prodEdit', () => editProduct(id));
             else if (kind === 'open') openBagProduct(id);
             else if (kind === 'uopen') openUnitBag(id);
-            else if (kind === 'part') requireManagerPass(() => addPartialBagProduct(id));
+            else if (kind === 'part') managerGate('prodPart', () => addPartialBagProduct(id));
             else if (kind === 'whmove') warehouseMoveDialog(id);   /* v84: move stock from warehouse to the shop floor */
-            else if (kind === 'del') requireManagerPass(() => deleteProduct(id));
+            else if (kind === 'del') managerGate('prodDel', () => deleteProduct(id));
         }
         (function () {
             const dd = document.getElementById('product-dropdown');
@@ -9584,6 +9711,7 @@
         function cloudSettingsPayload() {
             const o = { cashiers, managerPin };
             if (typeof managerName !== 'undefined') o.managerName = managerName;
+            if (typeof mgrPass !== 'undefined') o.mgrPass = Object.assign({}, mgrPass);   /* v87 */
             return o;
         }
         function queueSettingsSync() {
@@ -9613,6 +9741,7 @@
                     inventoryEdits: (typeof inventoryEdits !== 'undefined' && Array.isArray(inventoryEdits)) ? inventoryEdits : [],
                     cashiers,
                     managerPin,
+                    mgrPass: Object.assign({}, mgrPass),   /* v87 */
                     epoch: cloudUuid(),
                     info: Object.assign({ by: String(activeCashier || ''), at: Date.now() }, restoreInfo || {})
                 },
@@ -10078,12 +10207,13 @@
                         schemaVersion: CLOUD_SCHEMA_VERSION
                     };
                     if (op.payload.managerName !== undefined) upd.managerName = op.payload.managerName || '';
+                    if (op.payload.mgrPass && typeof op.payload.mgrPass === 'object') upd.mgrPass = op.payload.mgrPass;   /* v87 */
                     transaction.set(cloudStateRef, upd, { merge: true });
                 });
                 if (cf) {
                     cloudDropOp(op);
                     if (!cloudAllPendingOps().some(o => o !== op && o.type === 'settings')) setCloudSettingsV(Number(cf._setV) || 0);
-                    reportSyncConflict('reject', 'لم يُحفظ تغيير كلمات السر أو حسابات الكاشيرين', 'غيّر جهاز آخر كلمات السر أو حسابات الكاشيرين قبل أن يصل تغييرك' + (cf._setInfo ? ' (' + syncByText(cf._setInfo) + ')' : '') + '.\nلذلك لم يُطبَّق تغييرك، وتظهر الحسابات الآن كما هي على السحابة. إذا كان تغييرك ما زال مطلوباً أعده.');
+                    reportSyncConflict('reject', 'لم يُحفظ تغيير كلمات السر أو حسابات الكاشيرين أو مفاتيح كلمة سر المدير', 'غيّر جهاز آخر كلمات السر أو حسابات الكاشيرين أو مفاتيح كلمة سر المدير قبل أن يصل تغييرك' + (cf._setInfo ? ' (' + syncByText(cf._setInfo) + ')' : '') + '.\nلذلك لم يُطبَّق تغييرك، وتظهر الحسابات الآن كما هي على السحابة. إذا كان تغييرك ما زال مطلوباً أعده.');
                     await cloudRefreshState(new Set());   /* v86: settings only */
                 }
                 return true;
@@ -10131,6 +10261,7 @@
                 const stateWrite = b => b.set(cloudStateRef, {
                     cashiers: data.cashiers || [],
                     managerPin: data.managerPin || '1234',
+                    ...(data.mgrPass ? { mgrPass: data.mgrPass } : {}),
                     updatedAt: cloudTs(),
                     schemaVersion: CLOUD_SCHEMA_VERSION,
                     products: cloudFV().delete(),
@@ -10466,6 +10597,7 @@
                     if (Array.isArray(data.cashiers)) { cashiers = data.cashiers; safeSave(KEYS.CASHIERS, cashiers); if (typeof renderMoreCashiers === 'function') renderMoreCashiers(); }
                     if (data.managerPin) { managerPin = data.managerPin; localStorage.setItem(KEYS.MANAGER_PIN, managerPin); }
                     if (data.managerName !== undefined && typeof applyRemoteManagerName === 'function') applyRemoteManagerName(data.managerName);
+                    if (data.mgrPass && typeof applyRemoteMgrPass === 'function') applyRemoteMgrPass(data.mgrPass);   /* v87 */
                 }
                 const clrBefore = salesClearedAt;
                 applyRemoteSalesClear(data.salesClearedAt);
@@ -11385,6 +11517,7 @@
                 if (typeof nbAfterRestore === 'function') nbAfterRestore();   /* v85: cloud notes come back, restored notes go up (nothing is deleted) */
                 cashiers = imp.cashiers || cashiers;
                 managerPin = imp.managerPin || managerPin;
+                if (imp.mgrPass && typeof imp.mgrPass === 'object') { mgrPass = mgrPassNormalize(imp.mgrPass); saveMgrPassLocal(); }   /* v87 */
                 safeSave(KEYS.PRODUCTS, products);
                 persistSalesAfterImport(importedSales);
                 safeSave(KEYS.LOGS, stockLogs);
@@ -12439,8 +12572,7 @@
             /* v73: the notes' select-to-delete is started from the ⋮ menu; this bar only shows while selecting */
             box.style.display = qnSelectMode ? 'block' : 'none';
             box.classList.toggle('on', qnSelectMode);
-            box.innerHTML = '<div class="qn-head qn-head2"><button type="button" class="chip-btn' + (qnSelectMode ? ' active' : '') + '" onclick="toggleNoteSelect()">' + (qnSelectMode ? 'إنهاء التحديد' : 'تحديد الملاحظات للحذف') + '</button></div>' +
-                (qnSelectMode ? '<div class="qn-selbar"><button type="button" class="chip-btn" onclick="selectAllNotes()">تحديد الكل</button><button type="button" class="btn btn-red" id="qn-del-btn" onclick="deleteSelectedNotes()">حذف المحدد (' + qnSel.size + ')</button></div>' : '');
+            box.innerHTML = qnSelectMode ? notesSelBarHtml() : '';
         }
         function renderNoteCard(n) {
             const today = new Date().toDateString();
@@ -12458,7 +12590,10 @@
         let qnSelectMode = false;
         const qnSel = new Set();
         function toggleNoteSelect() { qnSelectMode = !qnSelectMode; if (!qnSelectMode) qnSel.clear(); refreshNotesUI(); }
-        function toggleNoteSel(id, on) { if (on) qnSel.add(String(id)); else qnSel.delete(String(id)); const b = document.getElementById('qn-del-btn'); if (b) b.textContent = 'حذف المحدد (' + qnSel.size + ')'; }
+        function notesSelBarHtml() {
+            return selBarHtml({ count: qnSel.size, selectAll: 'selectAllNotes()', cancel: 'toggleNoteSelect()', actions: [{ t: 'حذف المحدد (' + qnSel.size + ')', cls: 'btn-red', fn: 'deleteSelectedNotes()', disabled: !qnSel.size }] });
+        }
+        function toggleNoteSel(id, on) { if (on) qnSel.add(String(id)); else qnSel.delete(String(id)); const box = document.getElementById('quick-notes-box'); if (box && qnSelectMode) box.innerHTML = notesSelBarHtml(); }
         function selectAllNotes() {
             const q = (document.getElementById('sales-search') || {}).value || '';
             quickNotes.filter(n => !q.trim() || matchesSearch(n.text + ' ' + qnFmt(n.ts) + ' ملاحظة سريعة ' + (n.cashier || ''), q)).forEach(n => qnSel.add(String(n.id)));
@@ -12482,11 +12617,11 @@
             const n = ids.length;
             showModal('حذف ' + (n === 1 ? 'الملاحظة' : n + ' ملاحظات'), 'سيتم حذف ' + (n === 1 ? 'هذه الملاحظة' : 'الملاحظات المحددة (' + n + ')') + ' نهائياً ولا يمكن التراجع.\nلن يتغير المخزون ولا الإحصائيات لأنها لم تتحول إلى بيع.', false, () => removeNotes(ids));
         }
-        function deleteNote(id) { promptManagerPassword(() => confirmNoteDelete([String(id)])); }
+        function deleteNote(id) { managerGate('noteDel', () => confirmNoteDelete([String(id)])); }
         function deleteSelectedNotes() {
             if (!qnSel.size) { showModal('تنبيه', 'لم يتم تحديد أي ملاحظة للحذف.', false, () => {}); return; }
             const ids = Array.from(qnSel);
-            promptManagerPassword(() => confirmNoteDelete(ids));
+            managerGate('noteDel', () => confirmNoteDelete(ids));
         }
 
         function updateNoteBanner() {
@@ -14123,7 +14258,7 @@
         function bkCancelFlow() {
             const rec = bkLoadLast();
             if (!rec) { showModal('تنبيه', 'لا يوجد استيراد أخير يمكن إلغاؤه.', false, () => {}); return; }
-            promptManagerPassword(() => {
+            managerGate('bkCancel', () => {
                 const go = () => bkCancelExecute();
                 go.confirmLabel = 'نعم، ألغِ الاستيراد';
                 const parts = [];
