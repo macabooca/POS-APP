@@ -1809,6 +1809,67 @@
         .wh-step input { flex: 1; text-align: center; font-size: 20px; font-weight: 800; margin: 0 !important; }
         .mp-note { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 0 2px 12px; }
         html[data-theme="dark"] .more-back { background: var(--red-alert); color: #ffffff; }
+
+        /* ===== v88 ===== */
+        /* long press on a button never selects its text or opens the copy bubble (text boxes and other text stay selectable) */
+        button, .btn, .mode-btn, .qty-btn, .nav-item, .act-b, .ps-row, .ps-cancel { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        /* several products selected in the main search box, then opened one by one */
+        .pos-mbar { display: flex; gap: 8px; margin: 8px 0 2px; }
+        .pos-mbar .btn { flex: 1 1 0; min-width: 0; margin: 0; padding: 10px 8px; font-size: 14.5px; border-radius: 12px; white-space: nowrap; }
+        body.panel-open #pos-multi-bar { display: none !important; }
+        .pg-num { display: none; position: absolute; top: 5px; left: 5px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 11px; background: var(--teal-primary); color: #ffffff; font-size: 13px; font-weight: 800; line-height: 1; align-items: center; justify-content: center; pointer-events: none; }
+        .pg-cell.msel .pg-num { display: flex; }
+        .pg-cell.msel .pg-im { outline: 3px solid var(--teal-primary); outline-offset: -3px; }
+        #pg-dd .pg-cell, #pg-dd .pg-cell * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        #sel-queue-step { font-size: 12.5px; font-weight: 800; color: var(--teal-primary); margin: -2px 0 4px; }
+        /* product sheets (inventory long press, and tap on a product): standard-app rows */
+        .ps-sh { width: 100%; box-sizing: border-box; background: #f2f4f6; border-radius: 22px 22px 0 0; padding: 10px 14px calc(16px + env(safe-area-inset-bottom, 0px)); direction: rtl; color: var(--navy); max-height: 88vh; overflow-y: auto; }
+        .pa-sh { background: #f2f4f6; max-height: 88vh; overflow-y: auto; box-sizing: border-box; }
+        .ps-hn { width: 40px; height: 4px; border-radius: 2px; background: #cfdadf; margin: 0 auto 12px; }
+        .ps-hd { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+        .ps-im { width: 52px; height: 52px; flex: none; border-radius: 12px; overflow: hidden; background: #e1e7eb; }
+        .ps-im img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .ps-nm { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.4; }
+        .ps-nm small { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+        .ps-sub { font-size: 13px; color: #6b7a87; margin-top: 2px; line-height: 1.5; }
+        .ps-grp { background: #ffffff; border-radius: 14px; overflow: hidden; margin-bottom: 10px; }
+        .ps-row { display: flex; align-items: center; gap: 12px; width: 100%; border: none; border-top: 1px solid #edf0f2; background: transparent; padding: 12px 14px; font-family: inherit; font-size: 16px; font-weight: 700; color: var(--navy); text-align: right; cursor: pointer; }
+        .ps-row:first-child { border-top: none; }
+        .ps-row:active { background: #eef2f4; }
+        .ps-ic { width: 34px; height: 34px; flex: none; border-radius: 10px; background: #e3f4f2; color: var(--teal-primary); display: flex; align-items: center; justify-content: center; }
+        .ps-ic svg, .ps-ch svg { width: 19px; height: 19px; display: block; }
+        .ps-lb { flex: 1; min-width: 0; }
+        .ps-ch { color: #b4bec6; display: flex; }
+        .ps-row.red { color: #d32f2f; }
+        .ps-row.red .ps-ic { background: #fdecec; color: #d32f2f; }
+        .ps-det { padding: 2px 0; }
+        .ps-det .pa-dr { padding: 9px 14px; border-top: 1px solid #edf0f2; font-size: 14px; }
+        .ps-det .pa-dr:first-child { border-top: none; }
+        .ps-det .pa-notes { padding: 9px 14px; border-top: 1px solid #edf0f2; margin-top: 0; }
+        .ps-det .pa-notes:first-child { border-top: none; }
+        .ps-cancel { display: block; width: 100%; border: none; background: var(--red-alert); color: #ffffff; font-family: inherit; font-size: 16px; font-weight: 800; border-radius: 14px; padding: 13px; cursor: pointer; }
+        .ps-cancel:active { filter: brightness(0.9); transform: scale(0.98); }
+        .pa-sh .pa-top { margin-bottom: 12px; }
+        html[data-theme="dark"] .ps-sh, html[data-theme="dark"] .pa-sh { background: #101b24; color: #e6eef5; }
+        html[data-theme="dark"] .ps-hn { background: #324a5f; }
+        html[data-theme="dark"] .ps-im { background: #1b2b38; }
+        html[data-theme="dark"] .ps-nm { color: #e6eef5; }
+        html[data-theme="dark"] .ps-sub { color: #a8b4bf; }
+        html[data-theme="dark"] .ps-grp { background: #1a2a36; }
+        html[data-theme="dark"] .ps-row { color: #e6eef5; border-top-color: #2a3d4c; }
+        html[data-theme="dark"] .ps-row:active { background: #223544; }
+        html[data-theme="dark"] .ps-ic { background: #1b3a3e; color: #5fd0c4; }
+        html[data-theme="dark"] .ps-row.red { color: #ff8a80; }
+        html[data-theme="dark"] .ps-row.red .ps-ic { background: #3a2224; color: #ff8a80; }
+        html[data-theme="dark"] .ps-ch { color: #5d7183; }
+        html[data-theme="dark"] .ps-det .pa-dr, html[data-theme="dark"] .ps-det .pa-notes { border-top-color: #2a3d4c; }
+        html[data-theme="dark"] .ps-det .pa-dr b, html[data-theme="dark"] .ps-det .pa-notes { color: #e6eef5; }
+        /* every Cancel / Close / Return button is red: the product form's ✕, the price notification's ×,
+           and the "إلغاء" buttons inside the bulk-sales review cards */
+        .modal-box.modal-pf #modal-title > .pf-x { background: var(--red-alert); color: #ffffff; width: 34px; height: 34px; border-radius: 50%; padding: 0; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; }
+        .pn-x, html[data-theme="dark"] .pn-x { background: var(--red-alert); color: #ffffff; }
+        .bk-acts button[data-act="cart-undo"], .bk-card-h button[data-act="cart-note-undo"], .bk-note-row button[data-act="line-note-undo"],
+        html[data-theme="dark"] .bk-acts button[data-act="cart-undo"], html[data-theme="dark"] .bk-card-h button[data-act="cart-note-undo"], html[data-theme="dark"] .bk-note-row button[data-act="line-note-undo"] { background: var(--red-alert); border-color: var(--red-alert); color: #ffffff; }
     </style>
 </head>
 <body onclick="handleGlobalClick(event)">
@@ -1892,10 +1953,12 @@
             <h3 class="card-title"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.4l2.1 11h10.2l1.8-8H6.2"/></svg></span>بيع جديد</h3>
             
             <input type="text" id="pos-search" placeholder="اضغط للبحث عن منتج..." onfocus="showSearchDropdown()" oninput="filterProducts()" onclick="event.stopPropagation()">
+            <div id="pos-multi-bar" class="pos-mbar" style="display:none;" onclick="event.stopPropagation()"><button type="button" class="btn btn-teal" onclick="posSelOpen()"><span>فتح المحدد (<span id="pos-mbar-n">0</span>)</span></button><button type="button" class="btn btn-red" onclick="posSelClear()">إلغاء التحديد</button></div>
             <div id="product-dropdown" style="max-height: 200px; overflow-y: auto; margin-bottom: 10px;" onclick="event.stopPropagation()"></div>
 
             <!-- PRE-CART PRODUCT CONFIGURATION BOX -->
             <div id="selected-product-panel" class="selection-box" style="display: none;">
+                <div id="sel-queue-step" style="display:none;"></div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
                     <strong id="sel-product-name" style="color:var(--orange-accent); font-size:15px;"></strong>
                     <button class="btn btn-red" style="padding:2px 8px; font-size:12px;" onclick="cancelProductSelection()">✕ إلغاء</button>
@@ -3206,9 +3269,92 @@
             ddApplyTwoRows();
         }
 
+        /* ---------- v88: select several products in the search box (long press), then open their panels one by one ---------- */
+        let posMulti = [];          /* selected product ids, in the order they were selected */
+        let posQueue = null;        /* { ids: [...], idx: n } while the selected products are being opened one by one */
+        let posQueueOpening = false;
+        let posLongAt = 0;
+        function posCellTap(id) {
+            if (Date.now() - posLongAt < 350) return;   /* the finger lifting after a long press is not a tap */
+            if (posMulti.length) { posSelToggle(id); return; }
+            selectProductForPreCart(id);
+        }
+        function posSelToggle(id) {
+            const k = String(id);
+            const i = posMulti.indexOf(k);
+            if (i >= 0) posMulti.splice(i, 1); else posMulti.push(k);
+            posSelRefresh();
+        }
+        function posSelClear() {
+            posMulti = [];
+            posSelRefresh();
+        }
+        function posSelRefresh() {
+            const cells = document.querySelectorAll('#pg-dd .pg-cell');
+            for (let i = 0; i < cells.length; i++) {
+                const c = cells[i];
+                const at = posMulti.indexOf(c.getAttribute('data-id'));
+                c.classList.toggle('msel', at >= 0);
+                const n = c.querySelector('.pg-num');
+                if (n) n.textContent = at >= 0 ? String(at + 1) : '';
+            }
+            const bar = document.getElementById('pos-multi-bar');
+            if (bar) {
+                bar.style.display = posMulti.length ? 'flex' : 'none';
+                const cnt = document.getElementById('pos-mbar-n');
+                if (cnt) cnt.textContent = String(posMulti.length);
+            }
+        }
+        function posSelOpen() {
+            const ids = posMulti.filter(id => products.some(p => String(p.id) === id));
+            posMulti = [];
+            posSelRefresh();
+            if (!ids.length) return;
+            posQueue = { ids: ids, idx: 0 };
+            posQueueOpenCurrent();
+        }
+        /* opens the panel of the current product in the queue (products deleted meanwhile are skipped) */
+        function posQueueOpenCurrent() {
+            while (posQueue && posQueue.idx < posQueue.ids.length && !products.some(p => String(p.id) === posQueue.ids[posQueue.idx])) posQueue.idx++;
+            if (!posQueue || posQueue.idx >= posQueue.ids.length) { posQueueEnd(); return; }
+            posQueueOpening = true;
+            try { selectProductForPreCart(posQueue.ids[posQueue.idx]); } finally { posQueueOpening = false; }
+            posQueue.panelOpen = true;
+            const st = document.getElementById('sel-queue-step');
+            if (st) { st.textContent = (posQueue.idx + 1) + ' من ' + posQueue.ids.length; st.style.display = 'block'; }
+        }
+        function posQueueEnd() {
+            posQueue = null;
+            const st = document.getElementById('sel-queue-step');
+            if (st) { st.textContent = ''; st.style.display = 'none'; }
+        }
+        /* true while the product panel on screen was opened by the queue */
+        function posQueueOwnsPanel() {
+            return !!(posQueue && posQueue.panelOpen && activeSelection && !bkPanelTarget && editingCartIndex === null);
+        }
+        function posQueueIsLast() {
+            return !!(posQueue && posQueue.idx >= posQueue.ids.length - 1);
+        }
+        /* Cancel (or a tap outside the panel) on a product of the queue: skip it or stop */
+        function posQueueAskSkipStop() {
+            if (posQueueIsLast()) { cancelProductSelection(); posQueueEnd(); return; }
+            const left = posQueue.ids.length - posQueue.idx - 1;
+            const next = () => { cancelProductSelection(); if (posQueue) { posQueue.idx++; posQueueOpenCurrent(); } };
+            next.confirmLabel = 'المنتج التالي';
+            next.cancelLabel = 'إيقاف';
+            next.onCancel = () => { cancelProductSelection(); posQueueEnd(); };
+            showModal('تخطي هذا المنتج؟', 'لن يُضاف هذا المنتج إلى السلة.\nهل تنتقل إلى المنتج التالي (' + left + ' متبقٍّ) أم توقف؟', false, next);
+        }
+        /* the user closes the panel (Cancel button, or a tap outside it) */
+        function userCancelProductPanel() {
+            if (posQueueOwnsPanel()) { posQueueAskSkipStop(); return; }
+            cancelProductSelection();
+        }
+
         function selectProductForPreCart(productId) {
             const prod = products.find(p => String(p.id) === String(productId));
             if (!prod) return;
+            if (posQueue && !posQueueOpening) posQueueEnd();   /* v88: a panel opened any other way ends the queue */
 
             resetSelectionEditState();
             activeProductObj = prod;
@@ -3252,8 +3398,22 @@
             if (prod.unitType === 'weight') openPanelOnAmountBox(false);
             /* v84: unit / whole bag / half bag / wholesale panels have no amount box, so nothing is focused and no
                keyboard should be up. Dismiss the search keyboard so the panel just appears, with no cursor and no jump. */
-            else { try { const a = document.activeElement; if (a && a.id === 'pos-search' && a.blur) a.blur(); } catch (e) {} }
+            else { try { const a = document.activeElement; if (a && a.id === 'pos-search' && a.blur) a.blur(); } catch (e) {} guardPanelNoFocus(); }
         }
+
+        /* v88: a unit-product panel opens with nothing focused. The panel appears as the finger lifts, and the browser then
+           finishes that same tap by focusing whatever box is now under the finger (often the notes box). For a short moment
+           after opening, such a focus is blocked (or removed). A real tap on a box after that works normally. */
+        let panelNoFocusUntil = 0;
+        function guardPanelNoFocus() {
+            panelNoFocusUntil = Date.now() + 600;
+            try { const a = document.activeElement; const p = document.getElementById('selected-product-panel'); if (a && a !== document.body && p && p.contains(a) && a.blur) a.blur(); } catch (e) {}
+        }
+        (function () {
+            const inPanel = (t) => !!(t && t.closest && t.closest('#selected-product-panel'));
+            document.addEventListener('mousedown', e => { if (Date.now() < panelNoFocusUntil && inPanel(e.target) && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) e.preventDefault(); }, true);
+            document.addEventListener('focusin', e => { if (Date.now() < panelNoFocusUntil && inPanel(e.target) && e.target.blur) { try { e.target.blur(); } catch (er) {} } }, true);
+        })();
 
         /* Cost of one whole bag = the bag cost entered for the product.
            If no bag cost was entered, it counts as "no cost entered" (0) and bag sales show no profit. */
@@ -3851,6 +4011,8 @@
             activeProductObj = null;
             document.getElementById('selected-product-panel').style.display = 'none';
             document.body.classList.remove('panel-open');
+            if (posQueue) posQueue.panelOpen = false;   /* v88 */
+            { const st = document.getElementById('sel-queue-step'); if (st) st.style.display = 'none'; }
             if (bkPanelTarget) { const bkT = bkPanelTarget; bkPanelTarget = null; bkT.restore(); }
         }
 
@@ -4146,6 +4308,8 @@
         }
 
         function processAddToCartExecution(isNegative) {
+            const inQueue = posQueueOwnsPanel();   /* v88 */
+            if (inQueue) swipeAddPending = false;  /* v88: in the queue a swipe up works like a tap (next product) */
             const swipeFlow = swipeAddPending;
             const finishFlow = swipeFinishPending;
             const dropFrom = swipeFlow ? getAddButtonRect() : null;
@@ -4202,6 +4366,13 @@
 
             cancelProductSelection();
             renderCart();
+            if (inQueue && posQueue) {
+                /* v88: the next selected product opens; after the last one the panel just closes (or swipe down finishes the sale) */
+                const wasLast = posQueueIsLast();
+                if (finishFlow || wasLast) { posQueueEnd(); if (finishFlow) requestFinishSale(); }
+                else { posQueue.idx++; posQueueOpenCurrent(); }
+                return;
+            }
             if (swipeFlow) { playCartDrop(dropFrom); openQuickSale(); }
             else if (finishFlow) { requestFinishSale(); }
         }
@@ -4209,6 +4380,7 @@
         function editCartItem(idx, itemOverride) {
             const item = itemOverride || cart[idx];
             if (!item) return;
+            if (posQueue) posQueueEnd();   /* v88: editing a cart line ends the one-by-one queue */
             const prod = products.find(p => String(p.id) === String(item.id));
             if (!prod) {
                 showModal('تنبيه', 'هذا المنتج لم يعد موجوداً في المخزون، لا يمكن تعديله. يمكنك حذفه من السلة.', false, () => {});
@@ -4279,6 +4451,7 @@
             calculateSelTotal();
             placeProductPanelAtDefault();
             if ((prod.unitType === 'weight' || item.kiloOfUnit) && item.sellMode === 'retail') openPanelOnAmountBox(true);
+            else if (prod.unitType !== 'weight') guardPanelNoFocus();   /* v88: unit products open with nothing focused */
         }
 
         function removeFromCart(index) {
@@ -9270,7 +9443,9 @@
         function pgMainCell(p) {
             const isW = p.unitType === 'weight';
             const price = (isW ? formatNum(p.kgPrice) : formatNum(p.price)) + ' د.ل';
-            return `<div class="pg-cell" onclick='selectProductForPreCart(${JSON.stringify(String(p.id))})'><div class="pg-im">${pgPicHtml(p)}<span class="pg-pb">${price}</span></div><div class="pg-t">${escapeHtml(p.name)}</div></div>`;
+            /* v88: a long press selects the product (several can be chosen, then opened one by one) */
+            const mi = posMulti.indexOf(String(p.id));
+            return `<div class="pg-cell${mi >= 0 ? ' msel' : ''}" data-id="${escapeHtml(String(p.id))}" onclick='posCellTap(${JSON.stringify(String(p.id))})'><div class="pg-im">${pgPicHtml(p)}<span class="pg-pb">${price}</span><span class="pg-num">${mi >= 0 ? mi + 1 : ''}</span></div><div class="pg-t">${escapeHtml(p.name)}</div></div>`;
         }
         function pgInvCell(p) {
             const isW = p.unitType === 'weight';
@@ -9356,10 +9531,13 @@
             const pic = d ? '<img src="' + d + '" alt="">' : pgPicHtml(p);
             /* v70: the other three buttons in the app's teal; Delete stays red */
             const whN = isW ? Number(p.whBags || 0) : Number(p.whQty || 0);
-            const btns = `<button class="btn btn-teal" onclick='prodSheetAct("edit", ${sid})'>تعديل</button>` +
-                (isW ? `<button class="btn btn-teal" onclick='prodSheetAct("open", ${sid})'>فتح شكارة</button><button class="btn btn-teal" onclick='prodSheetAct("part", ${sid})'>إضافة جزء</button>` : (canSellUnitByKg(p) ? `<button class="btn btn-teal" onclick='prodSheetAct("uopen", ${sid})'>فتح كيس</button>` : '')) +
-                (whN > 0 ? `<button class="btn btn-teal" onclick='prodSheetAct("whmove", ${sid})'>نقل من المخزن</button>` : '') +
-                `<button class="btn btn-red" onclick='prodSheetAct("del", ${sid})'>حذف</button>`;
+            /* v88: standard-app rows (icon, label, arrow); Delete in its own group in red; a red Cancel button at the bottom */
+            const act = (kind) => `onclick='prodSheetAct(${JSON.stringify(kind)}, ${sid})'`;
+            const btns = '<div class="ps-grp">' + psRow('', 'edit', 'تعديل', false, act('edit')) +
+                (isW ? psRow('', 'bag', 'فتح شكارة', false, act('open')) + psRow('', 'plus', 'إضافة جزء', false, act('part')) : (canSellUnitByKg(p) ? psRow('', 'bag', 'فتح كيس', false, act('uopen')) : '')) +
+                (whN > 0 ? psRow('', 'truck', 'نقل من المخزن', false, act('whmove')) : '') + '</div>' +
+                '<div class="ps-grp">' + psRow('', 'trash', 'حذف المنتج', true, act('del')) + '</div>' +
+                '<button type="button" class="ps-cancel" onclick="closeProdSheet()">إلغاء</button>';
             /* v70: every detail the product has, and all of its pictures */
             const det = [];
             const row = (l, v) => { if (v === undefined || v === null || v === '' || (typeof v === 'number' && !(v > 0))) return; det.push('<div class="pa-dr"><span>' + l + '</span><b>' + escapeHtml(String(v)) + '</b></div>'); };
@@ -9384,8 +9562,8 @@
             const gal = (d || extras.length) ? '<div class="pa-gal">' + [d].concat(extras).filter(Boolean).map(src => '<img src="' + src + '" alt="" onclick="openPicViewer(this.src)">').join('') + '</div>' : '';
             document.getElementById('pa-sh').innerHTML = `<div class="pa-hn"></div><div class="pa-top"><div class="pa-im">${pic}</div><div><div class="pa-nm">${escapeHtml(p.name)} <span class="pa-ty">(${isW ? 'بالوزن' : 'بالقطعة'})</span></div><div class="pa-in">${priceLine}<br><b>${stock}</b>${p.expiryDate ? `<br><span style="color:#d32f2f;">انتهاء: ${escapeHtml(p.expiryDate)}</span>` : ''}</div></div></div>` +
                 (extras.length ? gal : '') +
-                (det.length || notes ? '<div class="pa-det">' + det.join('') + (notes ? '<div class="pa-notes"><span>التفاصيل</span>' + escapeHtml(notes) + '</div>' : '') + '</div>' : '') +
-                `<div class="pa-bt">${btns}</div>`;
+                (det.length || notes ? '<div class="ps-grp ps-det">' + det.join('') + (notes ? '<div class="pa-notes"><span>التفاصيل</span>' + escapeHtml(notes) + '</div>' : '') + '</div>' : '') +
+                btns;
             document.getElementById('pa-ov').classList.add('open');
         }
         function openPicViewer(src) {
@@ -9422,16 +9600,111 @@
             document.addEventListener('pointercancel', cancel, true);
             document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-inv .pg-cell')) e.preventDefault(); }, true);
         })();
+        /* ---------- v88: long press on a product in the main search box selects it ---------- */
+        (function () {
+            let timer = 0, sx = 0, sy = 0, fired = false;
+            const cancel = () => { clearTimeout(timer); timer = 0; };
+            document.addEventListener('pointerdown', e => {
+                const c = e.target.closest && e.target.closest('#pg-dd .pg-cell');
+                fired = false;
+                if (!c || (e.pointerType === 'mouse' && e.button !== 0)) return;
+                cancel();
+                sx = e.clientX; sy = e.clientY;
+                timer = setTimeout(() => {
+                    timer = 0;
+                    fired = true;
+                    posLongAt = Date.now();
+                    try { if (navigator.vibrate && getVibrationLevel() > 0) navigator.vibrate(VIBRATION_MS[getVibrationLevel()] || 30); } catch (er) {}
+                    posSelToggle(c.getAttribute('data-id'));
+                }, 500);
+            }, true);
+            document.addEventListener('pointermove', e => { if (timer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel(); }, true);
+            document.addEventListener('pointerup', () => { cancel(); if (fired) { posLongAt = Date.now(); fired = false; } }, true);
+            document.addEventListener('pointercancel', () => { cancel(); if (fired) { posLongAt = Date.now(); fired = false; } }, true);
+            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-dd .pg-cell')) e.preventDefault(); }, true);
+        })();
+        /* ---------- v88: the product panel's Cancel button goes through userCancelProductPanel (skip / stop in the queue) ---------- */
+        document.addEventListener('click', function (e) {
+            const b = e.target && e.target.closest ? e.target.closest('#selected-product-panel button[onclick="cancelProductSelection()"]') : null;
+            if (!b || !posQueueOwnsPanel()) return;
+            e.preventDefault(); e.stopPropagation();
+            userCancelProductPanel();
+        }, true);
+
+        /* ---------- v88: a tap anywhere outside the product panel closes it (same as its Cancel button).
+           That tap only closes the panel: it does not also press what is under the finger. Scrolling never closes it,
+           and taps on popups (confirmations, questions, sheets) never count as outside. ---------- */
+        (function () {
+            let cand = null, swallowUntil = 0, swallowTouch = false;
+            const panelOpen = () => { const p = document.getElementById('selected-product-panel'); return !!(p && p.style.display !== 'none'); };
+            const inFixedLayer = (el) => {
+                for (let n = el; n && n !== document.body && n.nodeType === 1; n = n.parentElement) {
+                    if (getComputedStyle(n).position === 'fixed') return true;
+                }
+                return false;
+            };
+            const modalOpen = () => { const m = document.getElementById('custom-modal'); return !!(m && getComputedStyle(m).display !== 'none'); };
+            document.addEventListener('pointerdown', e => {
+                cand = null;
+                if (!panelOpen() || modalOpen() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+                const t = e.target;
+                if (!t || !t.closest || t.closest('#selected-product-panel') || inFixedLayer(t)) return;
+                if (Date.now() - (panelOpenedAt || 0) < 350) return;
+                cand = { id: e.pointerId, x: e.clientX, y: e.clientY, at: Date.now() };
+            }, true);
+            document.addEventListener('pointermove', e => { if (cand && e.pointerId === cand.id && (Math.abs(e.clientX - cand.x) > 10 || Math.abs(e.clientY - cand.y) > 10)) cand = null; }, true);
+            document.addEventListener('pointercancel', () => { cand = null; }, true);
+            document.addEventListener('scroll', () => { cand = null; }, true);
+            document.addEventListener('pointerup', e => {
+                const c = cand; cand = null;
+                if (!c || e.pointerId !== c.id || Date.now() - c.at > 600 || !panelOpen() || modalOpen()) return;
+                swallowUntil = Date.now() + 700;
+                swallowTouch = e.pointerType === 'touch';
+                try { const a = document.activeElement; if (a && a.blur && a.closest && a.closest('#selected-product-panel')) a.blur(); } catch (er) {}
+                userCancelProductPanel();
+            }, true);
+            /* the rest of that same tap (focus, click) is dropped, so nothing under the finger is pressed */
+            document.addEventListener('touchend', e => {
+                if (swallowTouch && Date.now() < swallowUntil) { swallowTouch = false; if (e.cancelable) { e.preventDefault(); swallowUntil = 0; } }
+            }, { capture: true, passive: false });
+            document.addEventListener('click', e => {
+                if (Date.now() < swallowUntil) { swallowUntil = 0; e.preventDefault(); e.stopImmediatePropagation(); }
+            }, true);
+        })();
+
+        /* v88: line icons for the product sheets */
+        const PS_IC = (function () {
+            const s = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+            return {
+                select: s('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'),
+                eyeOff: s('<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.4 5.3A9.8 9.8 0 0 1 12 5c5 0 8.5 4.2 9.5 7-.4 1.1-1.2 2.5-2.4 3.8M6.2 6.6C4.3 7.9 3 9.8 2.5 12c1 2.8 4.5 7 9.5 7 1.6 0 3-.4 4.3-1"/>'),
+                eye: s('<path d="M2.5 12c1-2.8 4.5-7 9.5-7s8.5 4.2 9.5 7c-1 2.8-4.5 7-9.5 7s-8.5-4.2-9.5-7z"/><circle cx="12" cy="12" r="2.6"/>'),
+                trash: s('<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12"/><path d="M9 7V4.5h6V7"/>'),
+                edit: s('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),
+                bag: s('<path d="M4 8l2-4h12l2 4"/><path d="M4 8h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V8z"/><path d="M9.5 12h5"/>'),
+                plus: s('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
+                truck: s('<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),
+                chev: s('<path d="M14.5 6l-6 6 6 6"/>')
+            };
+        })();
+        function psRow(action, icon, label, red, extraAttr) {
+            return '<button type="button" class="ps-row' + (red ? ' red' : '') + '" ' + (extraAttr || ('data-a="' + action + '"')) + '><span class="ps-ic">' + PS_IC[icon] + '</span><span class="ps-lb">' + label + '</span>' + (red ? '' : '<span class="ps-ch">' + PS_IC.chev + '</span>') + '</button>';
+        }
         function openInvLongMenu(id) {
             const p = products.find(x => String(x.id) === String(id));
             if (!p) return;
+            const isW = p.unitType === 'weight';
+            const d = productPics[String(p.id)];
+            const pic = d ? '<img src="' + d + '" alt="">' : pgPicHtml(p);
+            const price = isW ? formatNum(p.kgPrice) + ' د.ل/كجم' : formatNum(p.price) + ' د.ل';
+            const stock = isW ? 'الشكائر: ' + (p.bagsCount || 0) + ' · مفتوح: ' + formatNum(p.openBagKg || 0) + ' كجم' : 'الكمية: ' + formatNum(p.qty);
             const ov = document.createElement('div');
             ov.className = 'act-ov';
-            ov.innerHTML = '<div class="act-sh"><div class="act-t">' + escapeHtml(p.name) + (p.inactive ? ' <small>(غير نشط)</small>' : '') + '</div>' +
-                '<button type="button" class="act-b" data-a="select">تحديد</button>' +
-                '<button type="button" class="act-b" data-a="toggle">' + (p.inactive ? 'تفعيل المنتج (نشط)' : 'جعل المنتج غير نشط') + '</button>' +
-                '<button type="button" class="act-b red" data-a="del">حذف المنتج</button>' +
-                '<button type="button" class="act-b cancel" data-a="x">إلغاء</button></div>';
+            ov.innerHTML = '<div class="ps-sh"><div class="ps-hn"></div>' +
+                '<div class="ps-hd"><div class="ps-im">' + pic + '</div><div><div class="ps-nm">' + escapeHtml(p.name) + (p.inactive ? ' <small>(غير نشط)</small>' : '') + '</div><div class="ps-sub">' + price + ' · ' + stock + '</div></div></div>' +
+                '<div class="ps-grp">' + psRow('select', 'select', 'تحديد') + psRow('toggle', p.inactive ? 'eye' : 'eyeOff', p.inactive ? 'تفعيل المنتج (نشط)' : 'جعل المنتج غير نشط') + '</div>' +
+                '<div class="ps-grp">' + psRow('del', 'trash', 'حذف المنتج', true) + '</div>' +
+                '<button type="button" class="ps-cancel" data-a="x">إلغاء</button></div>';
             ov.addEventListener('click', e => {
                 const b = e.target.closest('[data-a]');
                 if (e.target !== ov && !b) return;
@@ -11972,6 +12245,8 @@
             document.addEventListener('pointerup', function (e) {
                 var c = tapCand; tapCand = null;
                 if (!c || e.pointerId !== c.id) return;
+                /* v88: a long press (finger held down) is not a tap: it already vibrated once when it triggered, so lifting the finger does not vibrate again */
+                if (Date.now() - (c.at || 0) > 450) return;
                 var t = e.target && e.target.closest ? e.target.closest('button, .btn, .mode-btn, .qty-btn, .nav-item, .item-row[onclick], .pg-cell[onclick], .day-group-header, a[onclick]') : null;
                 if (t !== c.el || t.disabled) return;
                 try {
@@ -11984,7 +12259,7 @@
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 var t = e.target && e.target.closest ? e.target.closest('button, .btn, .mode-btn, .qty-btn, .nav-item, .item-row[onclick], .pg-cell[onclick], .day-group-header, a[onclick]') : null;
                 if (!t || t.disabled) return;
-                tapCand = { el: t, x: e.clientX, y: e.clientY, id: e.pointerId };
+                tapCand = { el: t, x: e.clientX, y: e.clientY, id: e.pointerId, at: Date.now() };
                 if (t.id === 'cloud-dot') return;
                 try {
                     if (getComputedStyle(t).position === 'static') t.style.position = 'relative';
@@ -12195,6 +12470,8 @@
                 onStart: function () { addBtn.style.transition = 'none'; },
                 onMove: function (dx, dy) {
                     var d = Math.max(-90, Math.min(dy, 100));
+                    /* v88: in the one-by-one queue, swipe down works only on the last product */
+                    if (d > 0 && window.posQueueOwnsPanel && posQueueOwnsPanel() && !posQueueIsLast()) { d = 0; dy = 0; }
                     var up = d < 0;
                     var p = Math.min(1, Math.abs(d) / (up ? ADD_UP : ADD_DOWN));
                     addBtn.style.transition = 'none';
@@ -12213,8 +12490,9 @@
                     addBtn.style.opacity = '';
                     setTimeout(function () { addBtn.style.transition = ''; }, 280);
                     if (cancelled || !moved || Math.abs(dx) > Math.abs(dy) * 1.6) return;
-                    if (-dy >= ADD_UP) { vib(); swipeFinishPending = false; swipeAddPending = true; confirmAddToCart(); }
-                    else if (dy >= ADD_DOWN) { vib(); swipeAddPending = false; swipeFinishPending = true; confirmAddToCart(); }
+                    var inQ = !!(window.posQueueOwnsPanel && posQueueOwnsPanel());   /* v88 */
+                    if (-dy >= ADD_UP) { vib(); swipeFinishPending = false; swipeAddPending = !inQ; confirmAddToCart(); }
+                    else if (dy >= ADD_DOWN) { if (inQ && !posQueueIsLast()) return; vib(); swipeAddPending = false; swipeFinishPending = true; confirmAddToCart(); }
                 }
             });
 
