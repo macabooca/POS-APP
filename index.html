@@ -960,6 +960,52 @@
         .pic-r { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.6; padding: 7px 2px; border-bottom: 1px solid var(--border-color); color: var(--navy); } .pic-r span { flex: none; color: var(--muted); } .pic-r b { text-align: left; } .pic-r b.w { color: #b45f06; }
         .pic-w { font-size: 14px; font-weight: 700; color: var(--teal-primary); margin: 10px 2px; line-height: 1.7; } .pic-w.bad { color: #d32f2f; }
         .pic-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(190px + env(safe-area-inset-bottom, 0px)); z-index: 100; max-width: 86vw; background: rgba(20,30,32,.92); color: #fff; font-size: 14px; padding: 10px 16px; border-radius: 13px; text-align: center; pointer-events: none; }
+        .pt-btn { display: block; margin: 10px auto 0; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(15,118,122,0.25); background: #e6f2f2; color: var(--teal-primary); font-family: inherit; font-size: 14px; font-weight: 700; }
+        .pt-ov { position: fixed; inset: 0; z-index: 10200; background: rgba(12,30,34,.6); display: flex; align-items: center; justify-content: center; padding: 18px; }
+        .pt-in { background: var(--card-bg); border-radius: 22px; padding: 20px; width: min(340px, 100%); text-align: center; } .pt-t { font-size: 18px; font-weight: 700; color: var(--navy); } .pt-h { font-size: 14px; color: var(--muted); min-height: 44px; margin-top: 6px; line-height: 1.6; }
+        .pt-g { display: block; width: 100%; touch-action: none; margin-bottom: 14px; } .pt-d { fill: #b9c9cd; } .pt-d.on { fill: #137c80; } .pt-l { fill: none; stroke: #137c80; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .6; } .pt-g.bad .pt-d.on { fill: #d53637; } .pt-g.bad .pt-l { stroke: #d53637; } .pt-in .btn { width: 100%; }
+        .ph-fab { bottom: calc(245px + env(safe-area-inset-bottom, 0px)) !important; background: var(--card-bg) !important; color: var(--teal-primary) !important; border: 1.6px solid var(--teal-primary) !important; } .ph-pend { bottom: calc(258px + env(safe-area-inset-bottom, 0px)); }
+        .ai-full { padding: 0 !important; background: var(--bg-color) !important; } .ai-full .ai-box { max-width: 560px; border-radius: 0; background: var(--bg-color); box-shadow: none; padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px calc(env(safe-area-inset-bottom, 0px) + 12px); }
+        .ai-full .ai-head .qn-title { font-size: 19px; } .ai-full .ai-entry { background: var(--card-bg); padding: 13px 14px; margin-bottom: 12px; } .ai-full .ai-top b { font-size: 16px; } .ai-full .ai-sum { font-size: 16px; color: var(--navy); }
+        .ai-full .ai-sale { border-top: none; padding-top: 0; margin-top: 4px; } .ai-full .ai-it { border-right-width: 3px; border-bottom: 1px solid var(--border-color); padding: 8px; margin: 0; } .ai-full .ai-sh { margin: 10px 0 2px; }
+        .ai-full .ai-ed { align-items: center; gap: 4px; margin: 9px 0 0; } .ai-full .ai-ed button { border: none; background: none; font-size: 15px; padding: 7px 9px; } .ai-full .ai-ed button.del { margin-right: auto; } .ai-chk { color: #b45f06; font-weight: 700; font-size: 14px; margin-right: auto; } .ai-chk + .del { margin-right: 0 !important; }
+        .ai-full .ai-microw { flex-direction: column; gap: 6px; padding: 4px 0; } .ai-under { font-size: 14.5px; color: var(--muted); } .ai-under button { border: none; background: none; padding: 6px 2px; font: inherit; font-weight: 700; color: var(--teal-primary); }
+        .ai-two { display: flex; gap: 10px; } .ai-two .btn { flex: 1; padding: 14px; font-size: 16px; border-radius: 14px; } .ai-two .btn:last-child { background: var(--card-bg); color: var(--teal-primary); border: 1.5px solid var(--teal-primary); }
+        .ui-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ui-o { border: 1.5px solid var(--border-color); background: var(--card-bg); border-radius: 15px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--navy); display: flex; flex-direction: column; gap: 9px; align-items: center; } .ui-o.on { border-color: var(--teal-primary); box-shadow: 0 0 0 1.5px var(--teal-primary); color: var(--teal-primary); }
+        .uip { display: grid; gap: 4px; width: 78px; height: 66px; align-content: start; overflow: hidden; } .uip.g1 { grid-template-columns: 1fr; } .uip.g2 { grid-template-columns: 1fr 1fr; } .uip.g3 { grid-template-columns: repeat(3, 1fr); } .uip s { background: #c3d6da; border-radius: 4px; min-height: 9px; } .uip.g2 s { min-height: 30px; } .uip s.w { box-shadow: inset 0 -6px 0 #eef4f5; min-height: 30px; border: 1px solid #c3d6da; } .uip s.r { height: 13px; } .uip s.f { grid-column: 1 / -1; height: 9px; } .uip.g3 s:not(.f):not(.w) { min-height: 24px; }
+        .cat-r { display: flex; align-items: center; gap: 8px; padding: 9px 2px; border-bottom: 1px solid var(--border-color); color: var(--navy); } .cat-r > b { flex: 1; font-size: 15px; } .cat-r small { color: var(--muted); font-weight: 400; } .cat-b { border: none; background: none; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--teal-primary); padding: 8px; } .cat-b.del { color: #d32f2f; } .cat-mv { display: flex; gap: 2px; } .cat-mv button { border: none; background: none; color: var(--muted); font-size: 13px; padding: 8px 7px; } .cat-mv button:disabled { opacity: .25; }
+        .pg-low { position: absolute; top: 5px; right: 5px; background: #ffe2bd; color: #7a3e00; font-size: 10px; font-weight: 700; border-radius: 7px; padding: 0 6px; line-height: 1.7; pointer-events: none; max-width: 92%; overflow: hidden; white-space: nowrap; } .pg-low.s-red { background: #ffd3d0; color: #8f1712; }
+        .iv-chips { gap: 7px; margin: 0 0 11px; flex-wrap: wrap; } .iv-chips button, #home-chips button { flex: none; border: none; border-radius: 99px; background: #e8eff1; color: #45606a; font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 13px; } .iv-chips .on, #home-chips .on { background: var(--teal-primary); color: #fff; }
+        .iv-h { grid-column: 1 / -1; font-size: 15px; font-weight: 700; color: var(--navy); margin: 10px 2px 8px; } .iv-h:first-child { margin-top: 2px; }
+        .iv { gap: 10px; } .iv .iv-h { margin: 6px 2px 0; } .ivA { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ivB { grid-template-columns: minmax(0, 1fr); gap: 0; } .ivC { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .iv .pg-cell { margin: 0; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; } .iv .pg-im { border-radius: 0; } .ivC .pg-im { aspect-ratio: 4 / 3; }
+        .iv-b { padding: 8px 9px 10px; } .iv-n { font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--navy); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .ivA .iv-n { height: 2.8em; } .ivC .iv-n { font-size: 14.5px; height: 2.8em; } .iv-p { display: block; font-size: 14px; color: var(--teal-primary); margin-top: 3px; white-space: nowrap; } .iv-p small { font-size: 11px; } .iv-s { display: block; font-size: 12px; font-weight: 700; line-height: 1.5; } .iv-s.s-ok { color: #2e7d32; } .iv-s.s-lo { color: #b45f06; } .iv-s.s-red, .iv-s.s-no { color: #c62828; }
+        .iv-m { display: block; height: 5px; border-radius: 3px; background: #e6eef0; margin-top: 7px; overflow: hidden; } .iv-m s { display: block; height: 100%; background: #2e9d62; } .iv-m .s-lo { background: #e6962e; } .iv-m .s-red { background: #d53637; }
+        .ivB .pg-cell { display: flex; align-items: center; gap: 12px; border: none; border-bottom: 1px solid var(--border-color); border-radius: 0; padding: 9px 2px; } .ivB .pg-im { flex: none; width: 56px; height: 56px; border-radius: 13px; } .ivB .iv-b { flex: 1; min-width: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; } .ivB .iv-n { font-size: 14.5px; } .ivB .iv-p { grid-column: 2; grid-row: 1 / 3; color: var(--navy); font-size: 15px; margin: 0; } .ivB .iv-s { grid-column: 1; font-size: 12.5px; } .ivB .pg-off { font-size: 9px; } .ivB .pg-sel { top: 2px; left: 2px; width: 21px; height: 21px; }
+        .flt-row { display: flex; align-items: stretch; gap: 8px; margin-bottom: 8px; } .flt-row > :first-child { flex: 1; min-width: 0; margin-bottom: 0 !important; margin-top: 0 !important; } .flt-b { flex: none; width: 50px; min-height: 44px; border: 1px solid var(--border-color); border-radius: 13px; background: var(--card-bg); color: var(--teal-primary); display: flex; align-items: center; justify-content: center; padding: 0; } .flt-b svg { width: 22px; height: 22px; } .flt-b.on { background: var(--teal-primary); color: #fff; }
+        .flt-bar { gap: 6px; flex-wrap: wrap; margin: 0 0 9px; } .flt-bar button { border: none; border-radius: 99px; background: #d9eeee; color: #0d5a5d; font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; } .flt-bar .all { background: none; color: #d32f2f; }
+        .sh-ov { position: fixed; inset: 0; z-index: 10150; background: rgba(12,30,34,.5); display: flex; align-items: flex-end; justify-content: center; } .sh-in { background: var(--card-bg); width: 100%; max-width: 560px; max-height: 88%; border-radius: 22px 22px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; } .sh-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 18px; color: var(--navy); margin-bottom: 8px; } .sh-x { flex: none; width: 38px; height: 38px; border: none; border-radius: 50%; background: #e8eef0; color: #45606a; font-size: 16px; } .sh-b { overflow-y: auto; }
+        .flt-t { font-size: 14px; font-weight: 700; color: var(--muted); margin: 10px 0 7px; } .flt-c { display: flex; flex-wrap: wrap; gap: 8px; } .flt-c button { border: 1.4px solid var(--border-color); background: var(--card-bg); color: var(--navy); border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 14.5px; font-weight: 700; } .flt-c .on { background: var(--teal-primary); border-color: var(--teal-primary); color: #fff; }
+        .flt-d { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .flt-d label { font-size: 13px; color: var(--muted); min-width: 0; } .flt-d input { width: 100%; box-sizing: border-box; margin: 4px 0 0; } .flt-err { color: #d32f2f; font-size: 13.5px; font-weight: 700; min-height: 22px; margin-top: 6px; } .flt-f { display: flex; gap: 10px; } .flt-f .btn { flex: 1; padding: 13px; }
+        #home-box, #home-strip, #cs-head { display: none; }
+        body.home4 #home-box { display: block; } body.home4.panel-open #home-box, body.home4 #pos-decor { display: none; } #home-chips { display: flex; gap: 7px; overflow-x: auto; margin: 4px -4px 11px; padding: 0 4px; scrollbar-width: none; } #home-chips::-webkit-scrollbar { display: none; }
+        #pg-home { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; } #pg-home .pg-cell { margin: 0; } #pg-home .pg-t { font-size: 13px; text-align: center; margin-top: 5px; } #pg-home .pg-pb { font-size: 11.5px; padding: 1px 7px; bottom: 5px; right: 5px; border-radius: 8px; } #pg-home .pg-im { border-radius: 13px; } .home-no { text-align: center; color: var(--muted); padding: 24px 0; }
+        body.home4 #cart-card { position: fixed; left: 22px; right: 22px; z-index: 98; margin: 0; padding: 0; height: 62px; box-sizing: border-box; border-radius: 18px 18px 0 0; background: #e2f0f0; border: 1px solid #c5dfe0; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 -4px 16px rgba(18,40,58,.1); }
+        body.home4 #cs-head { display: flex; flex: none; position: relative; width: 100%; height: 46px; align-items: center; justify-content: space-between; gap: 12px; border: none; background: none; padding: 7px 16px 0; font-family: inherit; font-size: 14.5px; font-weight: 700; color: #0d5a5d; touch-action: none; cursor: grab; } #cs-head i { position: absolute; top: 6px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: #8fbcbe; } #cs-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #cs-act { flex: none; }
+        body.home4 #cs-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--card-bg); padding: 4px 16px 10px; } body.home4 #cs-body .cart-card-header { display: none; } body.home4 .cart-empty-msg { display: block !important; }
+        body.home4.panel-open #cart-card, body.home4.kb-open:not(.cs-typing) #cart-card { display: none; }
+        body.home4 #home-strip { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: calc(276px + env(safe-area-inset-bottom, 0px)); background: var(--bg-color); z-index: 97; } body.home4.panel-open #home-strip, body.home4.kb-open #home-strip { display: none; }
+        body.home4 .ai-fab { bottom: calc(217px + env(safe-area-inset-bottom, 0px)) !important; width: 50px; height: 50px; } body.home4 .ph-fab { left: 81px; } body.home4 .quick-sale-btn { bottom: calc(220px + env(safe-area-inset-bottom, 0px)); } body.home4 .ai-pend { left: 138px; bottom: calc(216px + env(safe-area-inset-bottom, 0px)); padding: 2px 9px; font-size: 12px; } body.home4 .ph-pend { bottom: calc(243px + env(safe-area-inset-bottom, 0px)); } body.home4 #ph-pend::before { content: '📷 '; } body.home4 #ai-pend::before { content: '🎤 '; }
+        body.home4.cs-up .ai-fab, body.home4.cs-up .ai-pend, body.home4.cs-up .quick-sale-btn { visibility: hidden; } body.home4.pos-active { padding-bottom: 290px; } body.home4.pos-active.panel-open { padding-bottom: 12px; }
+        html[data-theme="dark"] .iv-chips button:not(.on), html[data-theme="dark"] #home-chips button:not(.on), html[data-theme="dark"] .sh-x { background: #243749; color: #c4d3de; } html[data-theme="dark"] body.home4 #cart-card { background: #1d3a3e; border-color: #2b5257; } html[data-theme="dark"] body.home4 #cs-head { color: #9fdcdc; } html[data-theme="dark"] .iv-m { background: #2a3d4c; } html[data-theme="dark"] .iv-s.s-ok { color: #7ccf83; } html[data-theme="dark"] .iv-s.s-lo, html[data-theme="dark"] .ai-chk { color: #ffb15c; } html[data-theme="dark"] .iv-s.s-red, html[data-theme="dark"] .iv-s.s-no { color: #ff8a80; } html[data-theme="dark"] .flt-bar button:not(.all) { background: #1d4a4d; color: #b6e6e6; }
+        .modal-box.modal-pf .pf-extras .pf-x { background: var(--card-bg); border: 1px solid var(--border-color); padding: 0; color: var(--teal-primary); } .modal-box.modal-pf .pf-extras .pf-x-add { border: 1.5px dashed var(--teal-primary); }
+        /* v96: the cloud circle never covers the shift button; the header stays on one line */
+        .app-header { padding-left: 48px; }
+        @media (max-width: 430px) { .app-header { gap: 6px; padding-left: 47px; } .header-text { font-size: 13px; } .header-cashier { gap: 5px; } .header-icon, .header-icon svg { width: 22px; height: 22px; } .pill-btn { font-size: 10.5px; padding: 8px 5px; gap: 3px; } .pill-btn svg { width: 12px; height: 12px; } }
+        @media (max-width: 380px) { .app-header { padding-left: 43px; gap: 4px; } .header-text { font-size: 12px; } .header-pill { padding: 4px; gap: 2px; } .pill-btn { font-size: 10px; padding: 8px 4px; } .btn-add-new-product { white-space: nowrap; font-size: 14px; padding: 11px 10px; } }
+        html[data-theme="dark"] .form-label { color: #a9bac8; }
+        .cloud-dot { top: calc(18px + env(safe-area-inset-top, 0px)); }
+        @media (max-width: 380px) { .inv-head-r .btn-add-new-product { font-size: 13px !important; padding: 11px 9px !important; } }
         .ai-row { display: flex; gap: 8px; margin: 10px 0; } .ai-row .btn { flex: 1; }
         .ai-sel { width: 100%; font-family: inherit; }
         .ai-note { font-size: 12.5px; line-height: 1.8; color: var(--muted); margin: 10px 0; }
@@ -1846,6 +1892,9 @@
         .df-item .df-t { font-weight: 700; margin: 3px 0; }
         .df-item .df-x { font-size: 13.5px; line-height: 1.75; white-space: pre-line; }
         .df-new { color: #d53637; font-weight: 700; }
+        .df-more { margin-top: 14px; } .df-more summary { color: var(--muted); font-size: 14px; font-weight: 700; padding: 8px 2px; cursor: pointer; }
+        .ai-said { display: flex; align-items: flex-start; gap: 8px; } .qn-box .ai-said textarea { flex: 1 1 0; width: 0; min-width: 0; } .ai-type .qn-x { align-self: flex-start; margin-top: 4px; }
+        .ai-gone { font-size: 13.5px; color: var(--muted); padding: 8px 2px 0; }
         .upd-pop { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; max-width: 420px; margin: 0 auto; z-index: 9500; display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: none; border-radius: 18px; background: #0f5f63; color: #fff; font-family: inherit; text-align: right; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.28); transition: opacity .3s, transform .3s; opacity: 0; transform: translateY(-14px); }
         .upd-pop.on { opacity: 1; transform: none; }
         .upd-pop b { display: block; font-size: 15.5px; }
@@ -1888,7 +1937,7 @@
         .pg-num { display: none; position: absolute; top: 5px; left: 5px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 11px; background: var(--teal-primary); color: #ffffff; font-size: 13px; font-weight: 800; line-height: 1; align-items: center; justify-content: center; pointer-events: none; }
         .pg-cell.msel .pg-num { display: flex; }
         .pg-cell.msel .pg-im { outline: 3px solid var(--teal-primary); outline-offset: -3px; }
-        #pg-dd .pg-cell, #pg-dd .pg-cell * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        #pg-dd .pg-cell, #pg-dd .pg-cell *, #pg-home .pg-cell, #pg-home .pg-cell * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
         #sel-queue-step { font-size: 12.5px; font-weight: 800; color: var(--teal-primary); margin: -2px 0 4px; }
         /* product sheets (inventory long press, and tap on a product): standard-app rows */
         .ps-sh { width: 100%; box-sizing: border-box; background: #f2f4f6; border-radius: 22px 22px 0 0; padding: 10px 14px calc(16px + env(safe-area-inset-bottom, 0px)); direction: rtl; color: var(--navy); max-height: 88vh; overflow-y: auto; }
@@ -2092,6 +2141,10 @@
                     <div style="font-size:11px; color:var(--muted); margin-top:4px;">الإضافة لا تُحسب في المبلغ وتُخصم من المخزون.</div>
                 </div>
 
+                <div id="sel-cprice-row" style="display:none; margin-bottom:8px;">
+                    <span class="form-label" id="sel-cprice-l">سعر مخصص</span>
+                    <input type="number" id="sel-cprice" placeholder="" onfocus="handlePosInputFocus(this)" oninput="cpApply()" style="margin:0;">
+                </div>
                 <div style="display:flex; gap:8px;">
                     <div style="flex:1; display:none;" id="sel-discount-cell">
                         <span class="form-label">خصم على المنتج (د.ل)</span>
@@ -2131,6 +2184,10 @@
                         <input type="checkbox" id="sel-partial-debt" onchange="onSelPartialCheck()">
                         <span>دين جزئي</span>
                     </label>
+                    <label class="checkbox-container" style="margin-top:0;">
+                        <input type="checkbox" id="sel-cprice-check" onchange="onCustomPriceCheck()">
+                        <span>سعر مخصص</span>
+                    </label>
                 </div>
 
                 <div id="sel-total-row" style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -2138,9 +2195,13 @@
                     <div class="sel-total-wrap">المجموع: <strong id="sel-total-display" style="color:var(--teal-primary);">0</strong> د.ل</div>
                 </div>
             </div>
+            <div id="home-box" onclick="event.stopPropagation()"><div id="home-chips"></div><div id="home-grid"></div></div>
         </div>
 
+        <div id="home-strip" aria-hidden="true"></div>
         <div class="card cart-empty" id="cart-card">
+            <button type="button" id="cs-head" aria-expanded="false" aria-controls="cs-body"><i></i><span id="cs-t"></span><b id="cs-act">عرض</b></button>
+            <div id="cs-body">
             <div id="edit-sale-banner" style="display:none; background:#fff4e5; border:1px solid #f5c98a; border-radius:12px; padding:10px 12px; margin-bottom:10px;">
                 <div id="edit-sale-banner-text" style="font-weight:700; color:#b45f06; font-size:14px;">✏️ تعديل فاتورة سابقة</div>
                 <div id="edit-sale-banner-sub" style="font-size:12px; color:#7a5a2a; margin:2px 0 8px 0;">عدّل المنتجات كما تشاء ثم اضغط «حفظ التعديلات».</div>
@@ -2189,10 +2250,13 @@
                 </div>
                 <div id="cart-transfer-info" style="display:none; font-size:13px; color:var(--teal-primary); font-weight:700; margin-top:2px;"></div>
             </div>
+            </div>
         </div>
 
         <button type="button" id="ai-fab" class="ai-fab" onclick="openVoiceSales()" aria-label="المساعد الصوتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
         <button type="button" id="ai-pend" class="ai-pend" style="display:none;" onclick="openVoiceSales(true)"></button>
+        <button type="button" id="ph-fab" class="ai-fab ph-fab" onclick="openVoiceSales(true, 'photo')" aria-label="صور المبيعات المكتوبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <button type="button" id="ph-pend" class="ai-pend ph-pend" style="display:none;" onclick="openVoiceSales(true, 'photo')"></button>
         <button type="button" id="quick-sale-btn" class="quick-sale-btn" aria-label="بيع سريع (اسحب للأعلى)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>بيع سريع</span></button>
         <div class="fixed-checkout-bar">
             <h4 dir="rtl">الإجمالي: <span id="cart-total" style="color:var(--teal-primary);">0</span> د.ل</h4>
@@ -2236,6 +2300,7 @@
             </div>
             <input id="inventory-search" type="search" placeholder="ابحث عن منتج في المخزون..." oninput="renderInventory()" style="margin-bottom:8px;">
             <div id="inventory-count" style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px;"></div>
+            <div id="inv-chips" class="iv-chips" style="display:none;"></div>
             <div id="inventory-list"></div>
         </div>
         <div class="card">
@@ -2330,33 +2395,33 @@
             <h3 class="card-title"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></span>الإعدادات (خاص بالمدير)</h3>
             <!-- v70: a settings list like other apps; each row opens its own page -->
             <div id="more-list">
-                <!-- v91: update of the app, and differences found between the phones -->
-                <div class="ml-group-t">التنبيهات</div>
-                <div class="ml-group">
-                    <button type="button" class="ml-row" onclick="appUpdateRowTap()"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.5 3.5L20 15"/><path d="M20 19.5V15h-4.5"/></svg></span><span class="ml-t">تحديث التطبيق</span><span class="ml-val" id="ml-v-upd"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                    <button type="button" class="ml-row" onclick="openMoreSec('diffs')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.6"/><rect x="14" y="5" width="7" height="14" rx="1.6"/><path d="M11 9.5h2M11 14.5h2"/></svg></span><span class="ml-t">الفروق بين الأجهزة</span><span class="ml-val" id="ml-v-diffs"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                </div>
-                <div class="ml-group-t">الذكاء الاصطناعي</div>
-                <div class="ml-group">
-                    <button type="button" class="ml-row" onclick="openMoreSec('ai')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="ml-t">المساعد الصوتي</span><span class="ml-val" id="ml-v-ai"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                </div>
                 <div class="ml-group-t">المظهر والاستخدام</div>
                 <div class="ml-group">
                     <label class="ml-row ml-switch-row"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml-t">الوضع الداكن</span><span class="ml-switch"><input type="checkbox" id="ml-dark" onchange="setTheme(this.checked ? 'dark' : 'light')"><i></i></span></label>
+                    <button type="button" class="ml-row" onclick="openMoreSec('ui')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="ml-t">شكل الصفحات</span><span class="ml-val" id="ml-v-ui"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('bright')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span class="ml-t">سطوع التطبيق</span><span class="ml-val" id="ml-v-bright"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('vibe')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3.5" width="9" height="17" rx="2"/><path d="M4 8.5v7M20 8.5v7M1.8 10.5v3M22.2 10.5v3"/></svg></span><span class="ml-t">قوة الاهتزاز عند الضغط</span><span class="ml-val" id="ml-v-vibe"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                 </div>
                 <div class="ml-group-t">الأمان والحسابات</div>
                 <div class="ml-group">
                     <button type="button" class="ml-row" onclick="openMoreSec('bio')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v4M8.5 7.5a5 5 0 0 1 8.5 3.5v2.5M7 12v1.5a5 5 0 0 0 2 4M12 21a9 9 0 0 1-6-2.5M17 16.5a9 9 0 0 1-1.5 3"/><path d="M5 9.5a7.5 7.5 0 0 1 13.5-3"/></svg></span><span class="ml-t">البصمة لكلمة سر المدير</span><span class="ml-val" id="ml-v-bio"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="ml-row" onclick="openMoreSec('pt')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/><path d="M5 5v14h14"/></svg></span><span class="ml-t">النمط لفتح الحسابات</span><span class="ml-val" id="ml-v-pt"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('pw')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 20 3M16 7l2.5 2.5M13.5 9.5 16 12"/></svg></span><span class="ml-t">كلمات السر وحسابات الكاشيرين</span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMgrPassSec()"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 20 3M16 7l2.5 2.5M13.5 9.5 16 12"/></svg></span><span class="ml-t">كلمة سر المدير للصفحات والأعمال</span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                 </div>
                 <div class="ml-group-t">البيانات</div>
                 <div class="ml-group">
+                    <button type="button" class="ml-row" onclick="openMoreSec('cat')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.3"/></svg></span><span class="ml-t">تصنيفات المنتجات</span><span class="ml-val" id="ml-v-cat"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('storage')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></span><span class="ml-t">مساحة التخزين</span><span class="ml-val" id="ml-v-storage"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('bk')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span><span class="ml-t">النسخ الاحتياطي والاستعادة</span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('cloud')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5 4.8 4.8 0 0 1 17.5 18z"/></svg></span><span class="ml-t">المزامنة السحابية</span><span class="ml-val" id="ml-v-cloud"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                </div>
+                <!-- v95: last in the list: assistant, differences between the phones, update -->
+                <div class="ml-group-t">التطبيق والأجهزة</div>
+                <div class="ml-group">
+                    <button type="button" class="ml-row" onclick="openMoreSec('ai')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="ml-t">المساعد الصوتي</span><span class="ml-val" id="ml-v-ai"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="ml-row" onclick="openMoreSec('diffs')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.6"/><rect x="14" y="5" width="7" height="14" rx="1.6"/><path d="M11 9.5h2M11 14.5h2"/></svg></span><span class="ml-t">الفروق بين الأجهزة</span><span class="ml-val" id="ml-v-diffs"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="ml-row" onclick="appUpdateRowTap()"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.5 3.5L20 15"/><path d="M20 19.5V15h-4.5"/></svg></span><span class="ml-t">تحديث التطبيق</span><span class="ml-val" id="ml-v-upd"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                 </div>
             </div>
             <div style="display:none;"><div class="theme-choice">
@@ -2397,6 +2462,19 @@
             <div style="font-size:12px; color:var(--muted); margin:4px 0 14px;">1 = خفيف جداً، 5 = قوي. (لا يعمل الاهتزاز على أجهزة آيفون)</div>
 
             
+            </div>
+            <div class="more-sec" id="more-sec-ui" style="display:none;">
+                <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>شكل الصفحات</span></div>
+                <div id="ui-sec-body"></div>
+            </div>
+            <div class="more-sec" id="more-sec-cat" style="display:none;">
+                <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>تصنيفات المنتجات</span></div>
+                <div id="cat-sec-body"></div>
+            </div>
+            <div class="more-sec" id="more-sec-pt" style="display:none;">
+                <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>النمط لفتح الحسابات</span></div>
+                <div class="ai-note" style="margin-top:0;">ارسم النمط بدل كتابة الرقم السري: عند بدء الشفت، ولكلمة سر المدير في كل مكان. يصل لكل الأجهزة، ويبقى الرقم السري يعمل دائماً. بعد 5 محاولات خاطئة يُطلب الرقم السري.</div>
+                <div id="pt-list"></div>
             </div>
             <div class="more-sec" id="more-sec-bio" style="display:none;">
                 <div class="more-sec-head"><button type="button" class="more-back" onclick="closeMoreSec()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> رجوع</button><span>البصمة لكلمة سر المدير</span></div>
@@ -2472,7 +2550,7 @@
     <div id="custom-modal" class="modal-overlay" onclick="closeModalOnOutsideClick(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <h3 id="modal-title" class="modal-title">تنبيه</h3>
-            <div id="modal-body" style="margin-bottom: 8px; color: #444; text-align:center; flex-shrink:0;"></div>
+            <div id="modal-body" style="margin-bottom: 8px; text-align:center; flex-shrink:0;"></div>
             <div id="modal-input-container"></div>
             <div id="modal-buttons-box" style="display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-shrink:0;">
                 <button id="modal-confirm-btn" class="btn btn-orange">موافق</button>
@@ -2884,7 +2962,7 @@
         /* Search also looks into older days that are not loaded (waits a moment after typing). */
         function scheduleOlderSearch(query) {
             if (salesMode !== 'idb' || !olderSalesExist) return;
-            const key = query + '|' + salesDebtFilter;
+            const key = query + '|' + salesDebtFilter + JSON.stringify(salesFlt);
             if (key === olderSearchDone) return;
             const token = ++olderSearchToken;
             setTimeout(() => runOlderSearch(key, token, query), 350);
@@ -3321,7 +3399,7 @@
         function showSearchDropdown() {
             const query = document.getElementById('pos-search').value.trim();
             if (query === '') {
-                renderProductDropdown(getMostSoldProducts(), 'الأكثر مبيعاً');
+                renderProductDropdown(getMostSoldProducts().filter(p => prodFlt(p, posFlt)), 'الأكثر مبيعاً');
             } else {
                 filterProducts();
             }
@@ -3358,11 +3436,11 @@
         function filterProducts() {
             const query = document.getElementById('pos-search').value.toLowerCase().trim();
             if (!query) {
-                renderProductDropdown(getMostSoldProducts(), 'الأكثر مبيعاً');
+                renderProductDropdown(getMostSoldProducts().filter(p => prodFlt(p, posFlt)), 'الأكثر مبيعاً');
                 return;
             }
 
-            const matches = sortBySoldRank(products.filter(p => !p.inactive && matchesSearch(p.name, query)));
+            const matches = sortBySoldRank(products.filter(p => !p.inactive && matchesSearch(p.name, query) && prodFlt(p, posFlt)));
             renderProductDropdown(matches, 'نتائج البحث');
         }
 
@@ -3393,6 +3471,7 @@
 
         function renderProductDropdown(itemsList, label) {
             const container = document.getElementById('product-dropdown');
+            if (homeOn()) { container.innerHTML = ''; homeRefresh(); return; }   /* v96: results show in the page's own grid */
             if (itemsList.length === 0) {
                 ddItems = []; ddShown = 0;
                 container.innerHTML = '<div style="padding:10px; color:#888; text-align:center;">لا توجد نتائج</div>';
@@ -3427,7 +3506,7 @@
             posSelRefresh();
         }
         function posSelRefresh() {
-            const cells = document.querySelectorAll('#pg-dd .pg-cell');
+            const cells = document.querySelectorAll('#pg-dd .pg-cell, #pg-home .pg-cell');
             for (let i = 0; i < cells.length; i++) {
                 const c = cells[i];
                 const at = posMulti.indexOf(c.getAttribute('data-id'));
@@ -3499,6 +3578,7 @@
 
             document.getElementById('pos-search').value = '';
             document.getElementById('product-dropdown').innerHTML = '';
+            homeRefresh();
 
             document.getElementById('sel-product-name').innerText = prod.name;
             document.getElementById('sel-discount').value = '';
@@ -3616,6 +3696,7 @@
             const sel = activeSelection, prod = activeProductObj;
             if (!sel || !prod || (sel.sellMode !== 'fullbag' && sel.sellMode !== 'halfbag')) return;
             const b = customKgBase(prod, sel.sellMode);
+            if (Number(sel.cPrice) > 0) b.price = Number(sel.cPrice);   /* v96: custom bag price */
             const chk = document.getElementById('sel-custom-kg-check');
             const kg = (chk && chk.checked) ? (parseFloat(document.getElementById('sel-custom-kg').value) || 0) : 0;
             const info = document.getElementById('custom-kg-info');
@@ -3711,6 +3792,7 @@
             }
 
             { const cchk = document.getElementById('sel-custom-kg-check'); if (cchk) { cchk.checked = false; document.getElementById('sel-custom-kg').value = ''; } }
+            cpSync();   /* v96 */
             syncCustomKgBox();
             calculateSelTotal();
         }
@@ -3926,6 +4008,7 @@
         }
 
         function updateSelFromPrice(val) {
+            if (activeSelection) activeSelection.by = 'p';
             if (!activeSelection || activeSelection.price <= 0) return;
             if (val === '') {
                 activeSelection.qty = 0;
@@ -3940,6 +4023,7 @@
 
         function updateSelFromWeight(val) {
             if (!activeSelection) return;
+            activeSelection.by = 'w';
             if (val === '') {
                 activeSelection.qty = 0;
                 document.getElementById('sel-price-input').value = '';
@@ -4153,8 +4237,17 @@
             if (bkPanelTarget) { const bkT = bkPanelTarget; bkPanelTarget = null; bkT.restore(); }
         }
 
-        function confirmAddToCart() {
+        function confirmAddToCart(priceOk) {
             if (!activeSelection || !activeProductObj) return;
+            /* v96: custom price */
+            if (document.getElementById('sel-cprice-check').checked) {
+                const cp = Number(activeSelection.cPrice) || 0;
+                if (!(cp > 0)) { swipeAddPending = false; swipeFinishPending = false; showModal('تنبيه', 'اكتب السعر المخصص، أو ألغِ تحديد «سعر مخصص».', false, () => {}); return; }
+                if (priceOk !== true && !document.getElementById('sel-free').checked && Number(activeSelection.cost) > 0 && Number(activeSelection.price) < Number(activeSelection.cost) - 1e-9) {
+                    showModal('السعر أقل من التكلفة', `السعر المخصص ${formatNum(activeSelection.price)} د.ل أقل من التكلفة ${formatNum(activeSelection.cost)} د.ل، فسيُسجَّل هذا البيع بخسارة. هل تريد المتابعة؟`, false, () => confirmAddToCart(true));
+                    return;
+                }
+            }
             const disc = Math.max(0, parseFloat(document.getElementById('sel-discount').value) || 0);
             const isFreeNow = document.getElementById('sel-free').checked;
             const qtyNow = activeSelection.qty || 0;
@@ -4477,6 +4570,7 @@
                 ...(activeSelection.kiloOfUnit ? { kiloOfUnit: true } : {}),
                 ...(activeSelection.bagsOk ? { bagsOk: activeSelection.bagsOk } : {}),
                 ...((Number(activeSelection.customKg) > 0 && isBagSelection()) ? { customKg: Number(activeSelection.customKg) } : {}),
+                ...(Number(activeSelection.cPrice) > 0 ? { customPrice: Number(activeSelection.cPrice), basePrice: Number(activeSelection.basePrice) || 0 } : {}),   /* v96 */
                 extraKg: (activeSelection.sellMode === 'retail' && activeSelection.unitType === 'weight') ? (activeSelection.extraKg || 0) : 0,
                 discount: discount,
                 isFree: isFree,
@@ -4528,6 +4622,7 @@
             activeProductObj = prod;
             document.getElementById('pos-search').value = '';
             document.getElementById('product-dropdown').innerHTML = '';
+            homeRefresh();
             document.getElementById('sel-product-name').innerText = prod.name;
 
             const btnFull = document.getElementById('mode-btn-fullbag');
@@ -4550,6 +4645,8 @@
             activeSelection.name = item.name;
             activeSelection.qty = item.qty;
             activeSelection.extraKg = item.extraKg || 0;
+            if (Number(item.customPrice) > 0) { activeSelection.cPrice = Number(item.customPrice); if (Number(item.basePrice) > 0) activeSelection.basePrice = Number(item.basePrice); }
+            cpSync(); activeSelection.by = 'w';   /* v96 */
             if (item.sellMode === 'halfbag') setHalfSource(item.halfSource || 'newbag');
             if (Number(item.customKg) > 0 && (item.sellMode === 'fullbag' || item.sellMode === 'halfbag')) {
                 activeSelection.customKg = Number(item.customKg);
@@ -4605,6 +4702,7 @@
             const optionsBox = document.getElementById('cart-options');
             const cartCardEl = document.getElementById('cart-card');
             if (cartCardEl) cartCardEl.classList.toggle('cart-empty', cart.length === 0);
+            setTimeout(csLayout, 0);   /* v96 */
             
             if (cart.length === 0) {
                 container.innerHTML = '<p class="cart-empty-msg" style="color:#888; text-align:center; padding:10px;">السلة فارغة</p>';
@@ -4638,6 +4736,7 @@
                     ${(!item.isDebt && !item.isFree && Number(item.partialDebt) > 0) ? `<div style="font-size:14px; color:#e65100; margin-top:2px; font-weight:bold;">[دين جزئي: ${formatNum(item.partialDebt)} د.ل${item.partialDebtorName ? ' — ' + escapeHtml(item.partialDebtorName) : ''}]</div>` : ''}
                     ${item.halfSource === 'open' ? `<div style="font-size:14px; color:#6a1b9a; margin-top:2px;">[من الوزن المفتوح]</div>` : ''}
                     ${item.extraKg > 0 ? `<div style="font-size:14px; color:#6a1b9a; margin-top:2px;">[إضافة غير محسوبة: ${formatNum(item.extraKg * 1000)} جرام (${formatNum(item.extraKg * item.price)} د.ل)]</div>` : ''}
+                    ${Number(item.customPrice) > 0 ? `<div style="font-size:14px; color:#137c80; margin-top:2px;">[سعر مخصص: ${formatNum(item.customPrice)} بدل ${formatNum(item.basePrice)} د.ل]</div>` : ''}
                     ${item.discount > 0 ? `<div style="font-size:14px; color:#d32f2f; margin-top:2px;">[خصم على المنتج: ${formatNum(item.discount)} د.ل]</div>` : ''}
                     ${item.note ? `<div style="font-size:14px; color:#ff8c00; margin-top:2px;">[ملاحظة: ${escapeHtml(item.note)}]</div>` : ''}
                 </div>
@@ -4918,8 +5017,6 @@
                         <div class="pf-pic pf-pic-tap" id="pf-pic-prev" onclick="pfPicMenu('main')"></div>
                     </div>
                     <div id="p-name-hint" style="display:none; font-size:13px; line-height:1.6; margin:2px 0 8px 0; font-weight:bold;"></div>
-                    <label class="form-label" style="margin-top:8px;">صور إضافية (اختياري)</label>
-                    <div class="pf-extras" id="pf-extras"></div>
                     <input type="file" id="pf-cam" accept="image/*" capture="environment" hidden onchange="pfPicChosen(this)">
                     <input type="file" id="pf-gal" accept="image/*" hidden onchange="pfPicChosen(this)">
 
@@ -4989,6 +5086,11 @@
 
                     <div class="pf-card">
                         <div class="pf-ct">تفاصيل إضافية</div>
+                        <label class="form-label">التصنيف</label>
+                        <select id="p-cat" class="ai-sel">${catOptions(p.cat || '')}</select>
+                        <div class="pf-hint" id="p-cat-h"></div>
+                        <label class="form-label">صور إضافية (اختياري)</label>
+                        <div class="pf-extras" id="pf-extras"></div>
                         <label class="form-label">تاريخ انتهاء الصلاحية</label>
                         ${expiryFieldHtml('p-expiry', p.expiryDate)}
 
@@ -4998,6 +5100,20 @@
                         <label class="form-label">ملاحظة التوريد الحالي</label>
                         <input type="text" id="p-supply-note" placeholder="مثال: توريد من المورد" value="${escapeHtml(p.supplyNote || '')}">
                     </div>
+                    <div class="pf-card">
+                        <div class="pf-ct">تنبيه نقص المخزون (اختياري)</div>
+                        <div id="p-low-u" style="display:${pType === 'unit' ? 'block' : 'none'};">
+                            <label class="form-label">نبّهني عندما يبقى</label>
+                            <div class="pf-u" data-u="قطعة"><input type="number" id="p-low-qty" min="0" placeholder="" value="${p.lowQty > 0 ? p.lowQty : ''}"></div>
+                        </div>
+                        <div id="p-low-w" style="display:${pType === 'weight' ? 'block' : 'none'};">
+                            <label class="form-label">نبّهني عندما يبقى من الشكائر</label>
+                            <div class="pf-u" data-u="شكارة"><input type="number" id="p-low-bags" min="0" placeholder="" value="${p.lowBags > 0 ? p.lowBags : ''}"></div>
+                            <label class="form-label">نبّهني عندما يبقى من الوزن المفتوح</label>
+                            <div class="pf-u" data-u="كجم"><input type="number" id="p-low-kg" min="0" placeholder="" value="${p.lowKg > 0 ? p.lowKg : ''}"></div>
+                            <div class="pf-hint">تنبيه الكيلو يظهر فقط بعد انتهاء كل الشكائر. الخانة الفارغة لا تنبّه.</div>
+                        </div>
+                    </div>
                 `;
             } else {
                 inputContainer.innerHTML = '';
@@ -5005,6 +5121,7 @@
             
             if (inputType === 'product_form') {
                 pfPaintPic();
+                { const h = () => { const s = document.getElementById('p-cat'), x = document.getElementById('p-cat-h'); if (s && x) x.textContent = s.value ? '' : 'المقترح من الاسم: ' + catName(catGuess(document.getElementById('p-name').value.trim())); }; h(); document.getElementById('p-cat').addEventListener('change', h); document.getElementById('p-name').addEventListener('input', h); }   /* v96 */
                 if (!inputContainer._pfHooked) {
                     inputContainer._pfHooked = true;
                     inputContainer.addEventListener('input', () => { if (document.getElementById('pf-profit')) pfUpdateProfit(); });
@@ -5041,6 +5158,12 @@
                             notes: document.getElementById('p-notes').value || '',
                             supplyNote: document.getElementById('p-supply-note').value.trim() || ''
                         };
+                        /* v96: category and low-stock numbers; an untouched empty box adds nothing to the product */
+                        {
+                            const ex = onConfirm.existingData || {}, put = (k, v) => { if (v > 0 || ex[k] !== undefined) val[k] = Math.max(0, v); }, num = i => parseFloat((document.getElementById(i) || {}).value) || 0, c = (document.getElementById('p-cat') || {}).value || '';
+                            if (c || ex.cat !== undefined) val.cat = c;
+                            if (unitType === 'weight') { put('lowBags', num('p-low-bags')); put('lowKg', num('p-low-kg')); } else put('lowQty', num('p-low-qty'));
+                        }
                         /* v73: a unit product can also be sold by the kilo */
                         if (unitType !== 'weight') {
                             const kgOn = !!(document.getElementById('p-sell-kg') || {}).checked;
@@ -5142,6 +5265,7 @@
             const weightBox = document.getElementById('weight-pricing-fields');
             const weightCostBox = document.getElementById('weight-cost-fields');
             const costLabel = document.getElementById('p-cost-label');
+            { const lu = document.getElementById('p-low-u'), lw = document.getElementById('p-low-w'); if (lu) lu.style.display = type === 'weight' ? 'none' : 'block'; if (lw) lw.style.display = type === 'weight' ? 'block' : 'none'; }   /* v96 */
             if (type === 'weight') {
                 unitBox.style.display = 'none';
                 weightBox.style.display = 'block';
@@ -5282,10 +5406,12 @@
 
         function promptManagerPassword(action) {
             const bioOn = isManagerBiometricEnabled();
-            const text = bioOn ? 'أدخل الرقم السري الخاص بالمدير أو استخدم البصمة:' : 'أدخل الرقم السري الخاص بالمدير:';
+            const ptUse = ptOn() && ptFails() < 5;
+            const text = 'أدخل الرقم السري الخاص بالمدير' + (bioOn && ptUse ? ' أو استخدم البصمة أو النمط' : bioOn ? ' أو استخدم البصمة' : ptUse ? ' أو ارسم النمط' : '') + ':';
             showModal('التحقق من المدير', text, 'password', (pin) => {
                 if (pin === managerPin) {
                     if (isManagerRole) managerUnlocked = true;
+                    ptFails(0);
                     closeModal();
                     action();
                 } else {
@@ -5306,11 +5432,97 @@
                     container.appendChild(bioBtn);
                 }
             }
+            if (ptUse) ptButton(() => ptAsk(action));
         }
 
 
 
 
+
+        /* ---------- v96: pattern for every account, wherever its password works. Kept with the accounts, so it reaches every phone ---------- */
+        const PT_KEY = 'pos_manager_pattern', PT_OLD = 'pos_mgr_pattern', PT_BAD = 'pos_mgr_pattern_bad';
+        var managerPattern = (function () { try { const o = JSON.parse(localStorage.getItem(PT_KEY) || 'null'); return o && o.h ? o : null; } catch (e) { return null; } })();
+        function ptSaveMgr() { try { if (managerPattern) localStorage.setItem(PT_KEY, JSON.stringify(managerPattern)); else localStorage.removeItem(PT_KEY); } catch (e) { showStorageErrorBanner(); } }
+        function applyRemotePattern(o) { managerPattern = o && o.h ? { s: String(o.s), h: String(o.h) } : null; ptSaveMgr(); ptPaintSec(); }
+        /* the pattern made in v95 (this phone only) becomes the manager's pattern */
+        setTimeout(() => { try { const o = JSON.parse(localStorage.getItem(PT_OLD) || 'null'); if (o && o.h) { localStorage.removeItem(PT_OLD); if (!managerPattern) { managerPattern = o; ptSaveMgr(); queueSettingsSync(); } } } catch (e) {} }, 4000);
+        function ptOn(who) { return who === 'any' ? !!managerPattern || cashiers.some(c => c.pattern && c.pattern.h) : !!managerPattern; }
+        function ptFails(n) { try { if (n === undefined) return Number(localStorage.getItem(PT_BAD)) || 0; localStorage.setItem(PT_BAD, String(n)); } catch (e) {} return n || 0; }
+        async function ptHash(salt, dots, plain) {   /* the drawing itself is never stored */
+            const s = salt + '|' + dots.join('-');
+            try { if (!plain && window.crypto && crypto.subtle) return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))).map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) {}
+            let a = 2166136261; for (let k = 0; k < 2000; k++) for (let i = 0; i < s.length; i++) a = Math.imul(a ^ s.charCodeAt(i), 16777619); return 'f:' + (a >>> 0).toString(36);
+        }
+        async function ptIs(o, dots) { return !!o && !!o.h && o.h === await ptHash(o.s, dots, /^f:/.test(o.h)); }
+        /* whose pattern is this? 'm' = the manager, a cashier account, or null */
+        async function ptWho(dots) { if (await ptIs(managerPattern, dots)) return 'm'; for (const c of cashiers) if (await ptIs(c.pattern, dots)) return c; return null; }
+        function ptBox(title, hint, onDraw) {
+            const old = document.getElementById('pt-ov'); if (old) old.remove();
+            try { if (document.activeElement) document.activeElement.blur(); } catch (e) {}
+            const ov = document.createElement('div'); ov.id = 'pt-ov'; ov.className = 'pt-ov';
+            const C = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => [50 + (i % 3) * 100, 50 + Math.floor(i / 3) * 100]);
+            ov.innerHTML = '<div class="pt-in"><div class="pt-t"></div><div class="pt-h" aria-live="polite"></div><svg viewBox="0 0 300 300" class="pt-g" dir="ltr"><polyline class="pt-l" points=""/>' + C.map(c => '<circle class="pt-d" cx="' + c[0] + '" cy="' + c[1] + '" r="11"/>').join('') + '</svg><button type="button" class="btn btn-red">إلغاء</button></div>';
+            document.body.appendChild(ov);
+            const g = ov.querySelector('.pt-g'), line = ov.querySelector('.pt-l'), dots = ov.querySelectorAll('.pt-d'), h = ov.querySelector('.pt-h');
+            ov.querySelector('.pt-t').textContent = title; h.textContent = hint;
+            let path = [], on = false, busy = false, pid = null;
+            const paint = p => { line.setAttribute('points', path.map(i => C[i].join(',')).concat(p ? [p.join(',')] : []).join(' ')); dots.forEach((d, i) => d.classList.toggle('on', path.includes(i))); };
+            const at = e => { const r = g.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 300, (e.clientY - r.top) / r.height * 300]; };
+            const add = i => { if (path.includes(i)) return; if (path.length) { const a = path[path.length - 1], x = (a % 3 + i % 3) / 2, y = (Math.floor(a / 3) + Math.floor(i / 3)) / 2; if (Number.isInteger(x) && Number.isInteger(y) && !path.includes(y * 3 + x)) path.push(y * 3 + x); } path.push(i); try { const ms = window.getVibrationMs(); if (ms && navigator.vibrate) navigator.vibrate(ms); } catch (x) {} };
+            const hit = p => { const i = C.findIndex(c => Math.hypot(c[0] - p[0], c[1] - p[1]) < 34); if (i >= 0) add(i); };
+            const reset = bad => { g.classList.toggle('bad', !!bad); busy = !!bad; if (!bad) { path = []; paint(); return; } setTimeout(() => { busy = false; g.classList.remove('bad'); path = []; paint(); }, 650); };
+            g.addEventListener('pointerdown', e => { if (busy) return; e.preventDefault(); on = true; pid = e.pointerId; try { g.setPointerCapture(pid); } catch (x) {} path = []; const p = at(e); hit(p); paint(p); });
+            g.addEventListener('pointermove', e => { if (!on || e.pointerId !== pid) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (l.length ? l : [e]).forEach(x => hit(at(x))); paint(at(e)); });
+            const end = async e => { if (!on || (e.pointerId !== pid)) return; on = false; paint(); if (!path.length) return; busy = true; const r = await onDraw(path.slice(), t => { h.textContent = t; }); busy = false; if (ov.isConnected) reset(r === false); };
+            g.addEventListener('pointerup', end); g.addEventListener('pointercancel', () => { on = false; reset(false); });
+            ov.querySelector('button').onclick = () => ov.remove();
+            return ov;
+        }
+        function ptMiss(say) {
+            const n = ptFails(ptFails() + 1); if (n < 5) { say('النمط غير صحيح. بقي ' + (5 - n) + ' محاولات'); return false; }
+            const ov = document.getElementById('pt-ov'), b = document.getElementById('pt-btn'), m = document.getElementById('modal-body'); if (ov) ov.remove(); if (b) b.remove();
+            if (m) m.textContent = 'أخطأت في النمط 5 مرات. أدخل الرقم السري:'; return true;
+        }
+        function ptButton(fn) { const c = document.getElementById('modal-input-container'); if (!c) return; const b = document.createElement('button'); b.type = 'button'; b.id = 'pt-btn'; b.className = 'pt-btn'; b.textContent = 'رسم النمط'; b.onclick = fn; c.appendChild(b); }
+        function ptAsk(action) {
+            const ov = ptBox('نمط المدير', 'ارسم النمط', async (dots, say) => {
+                if (!(await ptIs(managerPattern, dots))) return ptMiss(say);
+                ptFails(0); ov.remove(); if (isManagerRole) managerUnlocked = true; closeModal(); action(); return true;
+            });
+        }
+        /* starting a shift: the pattern itself says whose account it is */
+        function ptLogin(login) {
+            const ov = ptBox('تسجيل الشفت', 'ارسم نمط حسابك', async (dots, say) => {
+                const w = await ptWho(dots); if (!w) return ptMiss(say);
+                ov.remove(); closeModal(); login({ pt: w }); return true;
+            });
+        }
+        function ptSetup(k) {
+            const acc = () => k === 'm' ? null : cashiers.find(c => String(c.name) === k), label = k === 'm' ? managerLabel() : k;
+            if (k !== 'm' && !acc()) return;
+            promptManagerPassword(() => {
+                let first = null;
+                const ov = ptBox('نمط ' + label, 'ارسم نمطاً يصل بين 4 نقاط على الأقل', async (dots, say) => {
+                    if (dots.length < 4) { say('النمط قصير. صِل بين 4 نقاط على الأقل'); return false; }
+                    if (!first) { const w = await ptWho(dots); if (w && w !== (k === 'm' ? 'm' : acc())) { say('هذا النمط مستخدم في حساب آخر. اختر نمطاً مختلفاً'); return false; } first = dots.join(); say('ارسم نفس النمط مرة ثانية للتأكيد'); return true; }
+                    if (first !== dots.join()) { first = null; say('النمطان مختلفان. ابدأ من جديد'); return false; }
+                    const s = cloudUuid(), o = { s, h: await ptHash(s, dots) };
+                    if (k === 'm') { managerPattern = o; ptSaveMgr(); } else { const c = acc(); if (!c) { ov.remove(); return true; } c.pattern = o; safeSave(KEYS.CASHIERS, cashiers); }
+                    queueSettingsSync(); ptFails(0); ov.remove(); ptPaintSec(); refreshPtRow();
+                    showModal('تم', 'تم حفظ نمط «' + escapeHtml(label) + '». الرقم السري يبقى يعمل أيضاً.', false, () => {});
+                    return true;
+                });
+            });
+        }
+        function ptRemove(k) { showModal('إيقاف النمط', 'سيتوقف هذا النمط على كل الأجهزة، ويبقى الرقم السري كما هو. هل تريد المتابعة؟', false, () => { if (k === 'm') { managerPattern = null; ptSaveMgr(); } else { const c = cashiers.find(x => String(x.name) === k); if (c) { delete c.pattern; safeSave(KEYS.CASHIERS, cashiers); } } queueSettingsSync(); ptPaintSec(); refreshPtRow(); }); }
+        function refreshPtRow() { const v = document.getElementById('ml-v-pt'); if (v) v.textContent = ptOn('any') ? 'مفعّل' : 'غير مفعّل'; }
+        function ptPaintSec() {
+            const box = document.getElementById('pt-list'); if (!box) return;
+            const row = (k, name, on) => '<div class="cat-r"><b>' + escapeHtml(name) + ' <small>' + (on ? 'مفعّل ✓' : 'بدون نمط') + '</small></b><button type="button" class="cat-b" data-k="' + escapeHtml(k) + '" data-a="set">' + (on ? 'تغيير' : 'إضافة') + '</button>' + (on ? '<button type="button" class="cat-b del" data-k="' + escapeHtml(k) + '" data-a="off">إيقاف</button>' : '') + '</div>';
+            box.innerHTML = row('m', managerLabel(), !!managerPattern) + cashiers.map(c => row(String(c.name), c.name, !!(c.pattern && c.pattern.h))).join('');
+            box.onclick = e => { const b = e.target.closest('[data-a]'); if (b) (b.dataset.a === 'set' ? ptSetup : ptRemove)(b.dataset.k); };
+            refreshPtRow();
+        }
 
         /* ---------- Appearance: light / dark and a software brightness dimmer ---------- */
         function applyTheme(t) {
@@ -6008,8 +6220,10 @@
         function promptShiftLogin() {
             const mustRegister = activeCashier === 'غير محدد';
             const onLogin = (pin) => {
-                const found = cashiers.find(c => c.pin === pin);
-                const sharedAtLogin = pinIsShared(pin);
+                const byPt = pin && pin.pt;   /* v96: opened with a pattern */
+                const found = byPt ? (byPt === 'm' ? null : byPt) : cashiers.find(c => c.pin === pin);
+                const sharedAtLogin = byPt ? false : pinIsShared(pin);
+                if (found || byPt === 'm' || pin === managerPin) ptFails(0);
                 if (found) {
                     activeCashier = found.name;
                     isManagerRole = false;
@@ -6019,7 +6233,7 @@
                     document.getElementById('active-cashier-display').innerText = cashierDisplay(activeCashier);
                     if (typeof renderPriceNotices === 'function') renderPriceNotices();
                     if (sharedAtLogin) setTimeout(() => promptSharedPinChange(cashiers.indexOf(found)), 350);
-                } else if (pin === managerPin) {
+                } else if (byPt === 'm' || pin === managerPin) {
                     activeCashier = 'المدير';
                     isManagerRole = true;
                     managerUnlocked = true;
@@ -6035,7 +6249,8 @@
                 }
             };
             if (mustRegister) onLogin.nonDismissible = true;
-            showModal('تسجيل الشفت', 'أدخل الرقم السري الخاص بالكاشير:', 'password', onLogin);
+            showModal('تسجيل الشفت', ptOn('any') && ptFails() < 5 ? 'أدخل الرقم السري الخاص بالكاشير أو ارسم النمط:' : 'أدخل الرقم السري الخاص بالكاشير:', 'password', onLogin);
+            if (ptOn('any') && ptFails() < 5) ptButton(() => ptLogin(onLogin));   /* v96 */
         }
 
         function switchTab(tab, element) {
@@ -6889,8 +7104,11 @@
             list.style.display = 'none';
             document.querySelectorAll('.more-sec').forEach(x => { x.style.display = 'none'; });
             sec.style.display = 'block';
-            if (k === 'diffs') renderSyncLog(true);
+            if (k === 'diffs') { renderSyncLog(true); dfFetch(); }
             if (k === 'ai') renderAiSec();
+            if (k === 'pt') ptPaintSec();
+            if (k === 'ui') renderUiSec();
+            if (k === 'cat') renderCatSec();   /* v96 */
             if (k === 'cloud' && typeof renderCloudSyncStatus === 'function') { renderCloudSyncStatus(); renderPicBox(); picSync(); }
             if (k === 'pw') { renderMoreCashiers(); refreshManagerNameUI(); }
             try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
@@ -6910,6 +7128,7 @@
             if (typeof updateAlertRows === 'function') updateAlertRows();
             let bioOn = false; try { bioOn = isManagerBiometricEnabled(); } catch (e) {}
             set('ml-v-bio', bioOn ? 'مفعّلة' : 'غير مفعّلة');
+            set('ml-v-pt', ptOn('any') ? 'مفعّل' : 'غير مفعّل');
             set('ml-v-storage', (document.getElementById('stat-storage') || {}).textContent || '');
             set('ml-v-cloud', typeof cloudSyncCode !== 'undefined' && cloudSyncCode ? (cloudReady ? 'متصل' : 'جارٍ الاتصال') : 'غير متصل');
         }
@@ -7275,6 +7494,7 @@
                 const when = new Date(sale.timestamp).toLocaleString('ar-LY');
                 document.getElementById('edit-sale-banner-text').textContent = '✏️ تعديل فاتورة سابقة (' + when + ')' + (sale.customerName ? ' — ' + sale.customerName : '');
             }
+            csSpecial();   /* v96 */
             if (label) label.textContent = bkCartEdit ? 'حفظ والعودة للمراجعة' : (editingSaleId ? 'حفظ التعديلات' : 'إتمام البيع');
         }
 
@@ -7576,6 +7796,7 @@
                                         ${(!i.isDebt && !i.isFree && Number(i.partialDebt) > 0) ? `<span style="color:#e65100; font-weight:bold;">[دين جزئي: ${formatNum(i.partialDebt)} د.ل${i.partialDebtorName ? ' — ' + escapeHtml(i.partialDebtorName) : ''}]</span>` : ''} 
                                         ${i.halfSource === 'open' ? '<span style="color:#6a1b9a;">[من الوزن المفتوح]</span>' : ''} 
                                         ${(i.extraKg > 0 && i.qty > 0) ? `<span style="color:#6a1b9a;">[إضافة: ${formatNum(i.extraKg * 1000)} جرام (${formatNum(i.extraKg * i.price)} د.ل)]</span>` : ''} 
+                                        ${Number(i.customPrice) > 0 ? `<span style="color:#137c80;">[سعر مخصص: ${formatNum(i.customPrice)} بدل ${formatNum(i.basePrice)} د.ل]</span>` : ''} 
                                         ${i.discount > 0 ? `<span style="color:#d32f2f;">[خصم: ${formatNum(i.discount)} د.ل]</span>` : ''} 
                                         ${i.note ? `<span style="color:#ff8c00;">[${escapeHtml(i.note)}]</span>` : ''}</span>
                                     </div>
@@ -7631,7 +7852,7 @@
         let salesAttachedNotes = new Map();
         function salesHistorySearching() {
             const sb = document.getElementById('sales-search');
-            return !!(sb && sb.value.trim() !== '') || salesDebtFilter !== 'all';
+            return !!(sb && sb.value.trim() !== '') || salesDebtFilter !== 'all' || fltOn(salesFlt);
         }
         function renderGroupRows(g, idx) {
             const one = x => x.n ? renderNoteCard(x.n) : renderSaleCard(x.s, saleTimeLabel(x.s));
@@ -7683,7 +7904,7 @@
             const container = document.getElementById('sales-list');
             const searchBox = document.getElementById('sales-search');
             const searchQuery = searchBox ? searchBox.value : '';
-            const searching = searchQuery.trim() !== '' || salesDebtFilter !== 'all';
+            const searching = searchQuery.trim() !== '' || salesDebtFilter !== 'all' || fltOn(salesFlt);
             /* quick notes sit between the sales, at the time they were written */
             const noteList = (typeof qnNotesForList === 'function') ? qnNotesForList(searchQuery) : [];
             if (sales.length === 0 && noteList.length === 0) {
@@ -7861,6 +8082,7 @@
             (sale.items || []).forEach(i => {
                 parts.push(i.name, i.note, i.debtorName);
                 if (Number(i.discount || 0) > 0) parts.push('خصم', formatNum(i.discount));
+                if (Number(i.customPrice) > 0) parts.push('سعر مخصص');
                 if (i.isFree) parts.push('مجاني', formatNum(Number(i.qty || 0) * Number(i.price || 0)));
                 if (Number(i.extraKg || 0) > 0) parts.push('إضافة');
             });
@@ -7873,6 +8095,8 @@
         }
 
         function saleMatchesSearch(sale, query) {
+            if (fltOn(salesFlt) && !saleFlt(sale, salesFlt)) return false;   /* v96 */
+            if (salesDebtFilter === 'all' && !String(query || '').trim()) return true;
             if (salesDebtFilter !== 'all') {
                 const bd = getSaleBreakdown(sale);
                 if (!(bd.debtAmount > 1e-7) || sale.returnedAt) return false;
@@ -7890,7 +8114,7 @@
         /* The debt filter buttons appear only after tapping the search box (v35). */
         function showSalesFilters() {
             const row = document.getElementById('sales-filter-row');
-            if (row) row.style.display = 'flex';
+            if (row) row.style.display = 'none';   /* v96: the debt choices moved into the filter button */
         }
         function hideSalesFiltersIfIdle() {
             const row = document.getElementById('sales-filter-row');
@@ -8192,7 +8416,8 @@
             ['kgPrice', 'سعر الكيلو'], ['fullBagPrice', 'سعر الشكارة الكاملة'], ['halfBagPrice', 'سعر نصف الشكارة'], ['bagCost', 'تكلفة الشكارة'],
             ['bagWeightKg', 'وزن الشكارة (كجم)'], ['qty', 'الكمية'], ['bagsCount', 'عدد الشكائر'], ['openBagKg', 'الوزن المفتوح (كجم)'],
             ['whQty', 'الكمية في المخزن'], ['whBags', 'شكائر المخزن'],
-            ['expiryDate', 'تاريخ الانتهاء'], ['notes', 'ملاحظات']
+            ['expiryDate', 'تاريخ الانتهاء'], ['notes', 'ملاحظات'],
+            ['lowQty', 'حد التنبيه (قطعة)'], ['lowBags', 'حد التنبيه (شكائر)'], ['lowKg', 'حد التنبيه (كجم)'], ['cat', 'التصنيف']
         ];
         const EDIT_ACTIONS = { edit: 'تعديل', create: 'إضافة منتج', delete: 'حذف منتج', open_bag: 'فتح شكارة', partial: 'إضافة جزء مفتوح', warehouse_move: 'نقل من المخزن' };
         function editValueText(v) {
@@ -8206,9 +8431,9 @@
                 if (action !== 'delete' && action !== 'create') {
                     EDIT_FIELDS.forEach(([f, label]) => {
                         const a = before ? before[f] : undefined, b = after ? after[f] : undefined;
-                        const textField = (f === 'name' || f === 'expiryDate' || f === 'notes');
+                        const textField = (f === 'name' || f === 'expiryDate' || f === 'notes' || f === 'cat');
                         const norm = v => textField ? String(v === undefined || v === null ? '' : v).trim() : (Number(v) || 0);
-                        if (norm(a) !== norm(b)) changes.push({ f: label, from: textField ? editValueText(a) : formatNum(Number(a) || 0), to: textField ? editValueText(b) : formatNum(Number(b) || 0) });
+                        if (norm(a) !== norm(b)) changes.push({ f: label, from: f === 'cat' ? (a ? catName(a) : 'تلقائي') : textField ? editValueText(a) : formatNum(Number(a) || 0), to: f === 'cat' ? (b ? catName(b) : 'تلقائي') : textField ? editValueText(b) : formatNum(Number(b) || 0) });
                     });
                     if (!changes.length) return;
                 }
@@ -8340,6 +8565,7 @@
             /* v87: several products made inactive / active again at once */
             if (nAct || !n) actions.push({ t: 'إيقاف (' + nAct + ')', cls: 'btn-orange', fn: 'bulkSetActive(false)', disabled: !nAct });
             if (nIn) actions.push({ t: 'تفعيل (' + nIn + ')', cls: 'btn-green', fn: 'bulkSetActive(true)' });
+            actions.push({ t: 'التصنيف', fn: 'catAsk(Array.from(selProductIds))', disabled: !n });   /* v96 */
             actions.push({ t: 'حذف (' + n + ')', cls: 'btn-red', fn: 'deleteSelectedProducts()', disabled: !n });
             bar.innerHTML = selBarHtml({ count: n, selectAll: 'selectShownProducts()', cancel: 'toggleInvSelectMode()', actions });
         }
@@ -8532,21 +8758,361 @@
             if (okb) okb.addEventListener('pointerdown', () => { const r = okb.getBoundingClientRect(); okRect = { left: r.left, top: r.top, width: r.width, height: r.height }; });
         }
 
+        /* ===================== v96 =====================
+           page designs (chosen per phone), categories, low-stock numbers, search filters, best sellers always on the main page */
+        var UI_INV_KEY = 'pos_inv_style', UI_HOME_KEY = 'pos_home_style';
+        function uiRead(k, ok, d) { try { const v = localStorage.getItem(k); return ok.includes(v) ? v : d; } catch (e) { return d; } }
+        var uiInv = uiRead(UI_INV_KEY, ['now', 'A', 'B', 'C'], 'now'), uiHome = uiRead(UI_HOME_KEY, ['now', '4'], 'now');
+        function homeOn() { return uiHome === '4'; }
+        function uiPick(kind, v) {
+            try { localStorage.setItem(kind === 'inv' ? UI_INV_KEY : UI_HOME_KEY, v); } catch (e) {}
+            if (kind === 'inv') { uiInv = v; renderInventory(); }
+            else { uiHome = v; homeSig = ''; document.body.classList.toggle('home4', homeOn()); if (!homeOn()) csClose(true); homeRefresh(); csLayout(); }
+            renderUiSec();
+        }
+        function renderUiSec() {
+            const v = document.getElementById('ml-v-ui'); if (v) v.textContent = '';
+            const box = document.getElementById('ui-sec-body'); if (!box) return;
+            const bars = (n, c, h) => '<i class="uip g' + c + '">' + Array.from({ length: n }, () => '<s style="height:' + h + 'px"></s>').join('') + '</i>';
+            const P = { now: bars(6, 3, 17), A: '<i class="uip g3">' + '<s class="w" style="height:17px"></s>'.repeat(6) + '</i>', B: '<i class="uip g1">' + '<s class="r"></s>'.repeat(4) + '</i>', C: bars(4, 2, 17), h0: '<i class="uip g1"><s style="height:9px"></s><s style="height:9px"></s></i>', h4: '<i class="uip g3"><s class="f"></s>' + '<s style="height:11px"></s>'.repeat(6) + '</i>' };
+            const o = (k, v, on, p, t) => '<button type="button" class="ui-o' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="uiPick(\'' + k + '\',\'' + v + '\')">' + P[p] + '<span>' + t + '</span></button>';
+            box.innerHTML = '<div class="ai-lt" style="margin-top:4px;">الصفحة الرئيسية</div><div class="ui-g">' + o('home', 'now', uiHome === 'now', 'h0', 'الأصلي') + o('home', '4', uiHome === '4', 'h4', 'الأكثر مبيعاً ظاهرة') + '</div>' +
+                '<div class="ai-lt">صفحة المخزون</div><div class="ui-g">' + o('inv', 'now', uiInv === 'now', 'now', 'الأصلي') + o('inv', 'A', uiInv === 'A', 'A', 'بطاقات') + o('inv', 'B', uiInv === 'B', 'B', 'قائمة') + o('inv', 'C', uiInv === 'C', 'C', 'صور كبيرة') + '</div>' +
+                '<div class="ai-note">يتغير الشكل فقط، وكل الوظائف تبقى كما هي. الاختيار لهذا الجهاز وحده.</div>';
+        }
+
+        /* ---------- categories ---------- */
+        var CATS_KEY = 'pos_cats', CAT_DEF = [['cf', 'طعام القطط'], ['df', 'طعام الكلاب'], ['lt', 'رمل ونظافة'], ['bd', 'طيور'], ['fs', 'أسماك'], ['ac', 'إكسسوارات وألعاب'], ['cr', 'عناية وشامبو'], ['gr', 'مواد غذائية']];
+        function catsClean(l) { const seen = new Set(); return (Array.isArray(l) ? l : []).filter(c => c && c.id && c.id !== 'ot' && String(c.name || '').trim() && !seen.has(c.id) && seen.add(c.id)).map(c => ({ id: String(c.id), name: String(c.name).trim().slice(0, 40) })); }
+        var cats = (function () { try { const r = JSON.parse(localStorage.getItem(CATS_KEY) || 'null'); if (Array.isArray(r)) return catsClean(r); } catch (e) {} return CAT_DEF.map(c => ({ id: c[0], name: c[1] })); })();
+        var catMemo = new Map();
+        function catsSave(sync) { catMemo = new Map(); safeSave(CATS_KEY, cats); if (sync) queueSettingsSync(); renderInventory(); homeSig = ''; homeRefresh(); renderCatSec(); }
+        function applyRemoteCats(l) { const n = catsClean(l); if (!Array.isArray(l) || JSON.stringify(n) === JSON.stringify(cats)) return; cats = n; catsSave(false); }
+        function catName(id) { const c = cats.find(x => x.id === id); return c ? c.name : 'أخرى'; }
+        /* the suggestion from the product's name; nothing is written until a person chooses */
+        function catGuess(name) {
+            if (catMemo.has(name)) return catMemo.get(name);
+            const t = ' ' + normalizeSearchText(name).replace(/[^\u0621-\u064Aa-z0-9]+/g, ' ') + ' ';
+            const has = l => l.some(w => w.length > 3 ? t.includes(w) : (t.includes(' ' + w + ' ') || t.includes(' ال' + w + ' ') || t.includes(' لل' + w + ' ')));
+            const R = [['lt', ['رمل', 'ليتر', 'فضلات', 'litter']], ['cr', ['شامبو', 'بخاخ', 'معطر', 'فرشاه', 'مشط', 'عطر', 'قطره', 'براغيث', 'منظف', 'مبيد', 'فيتامين', 'مناديل']],
+                ['ac', ['طوق', 'لعبه', 'العاب', 'كره', 'قفص', 'شنطه', 'حقيبه', 'سرير', 'صحن', 'وعاء', 'سلسله', 'حبل', 'مشرب', 'معلف', 'حوض', 'بيت', 'خداشه', 'مخلب']],
+                ['bd', ['طيور', 'طير', 'عصافير', 'عصفور', 'كناري', 'كناريا', 'ببغاء', 'حمام', 'دخن', 'زيوان', 'بشته']], ['fs', ['غذاء اسماك', 'اكل اسماك', 'اكل سمك', 'اسماك زينه', 'سمك زينه', 'طعام اسماك']],
+                ['df', ['كلب', 'كلاب', 'جرو', 'جراء', 'عظمه', 'عظم', 'دوج', 'dog', 'dogs']], ['cf', ['قط', 'قطط', 'قطه', 'هريره', 'كات', 'cat', 'cats', 'كيتن', 'kitten', 'بروستار', 'رويال', 'ويسكاس', 'فريسكيز', 'بيور']],
+                ['fs', ['اسماك']], ['gr', ['زبادي', 'حليب', 'مراعي', 'مراعينا', 'دحي', 'لبن', 'عصير', 'مياه', 'بيبسي', 'كولا', 'شيبس', 'بسكويت', 'شوكولاته', 'خبز', 'جبن', 'جبنه', 'بيض', 'تونه', 'مكرونه', 'سكر', 'زيت']]];
+            let id = '';
+            const mine = cats.find(c => !CAT_DEF.some(d => d[0] === c.id) && normalizeSearchText(c.name).split(' ').filter(w => w.length > 2 && !/^(طعام|غذاء|اكل)$/.test(w)).some(w => t.includes(w)));
+            if (mine) id = mine.id; else { const r = R.find(x => cats.some(c => c.id === x[0]) && has(x[1])); id = r ? r[0] : 'ot'; }
+            catMemo.set(name, id); return id;
+        }
+        function catOf(p) { return p.cat ? (cats.some(c => c.id === p.cat) ? p.cat : 'ot') : catGuess(p.name || ''); }
+        function catList() { return cats.concat([{ id: 'ot', name: 'أخرى' }]); }
+        function catOptions(sel) { return '<option value="">تلقائي</option>' + catList().map(c => '<option value="' + escapeHtml(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + escapeHtml(c.name) + '</option>').join(''); }
+        function setProductsCat(ids, cat) {
+            let n = 0;
+            ids.forEach(id => { const p = products.find(x => String(x.id) === String(id)); if (!p || (p.cat || '') === cat) return; const before = { ...p }; p.cat = cat; queueInventoryMutation(p.id, before, p, { cat }); logInventoryEdit('edit', before, p); n++; });
+            if (n) { safeSave(KEYS.PRODUCTS, products); renderInventory(); }
+            return n;
+        }
+        function catAsk(ids) {
+            const ps = products.filter(p => ids.map(String).includes(String(p.id))); if (!ps.length) return;
+            const now = ps.every(p => catOf(p) === catOf(ps[0])) ? catOf(ps[0]) : '', ov = sheetOpen(ps.length === 1 ? 'تصنيف «' + ps[0].name + '»' : 'تصنيف ' + ps.length + ' منتجات');
+            ov.body.innerHTML = '<div class="flt-c">' + catList().map(c => '<button type="button" data-c="' + escapeHtml(c.id) + '" class="' + (c.id === now ? 'on' : '') + '">' + escapeHtml(c.name) + '</button>').join('') + '</div>';
+            ov.body.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; setProductsCat(ps.map(p => p.id), b.dataset.c); ov.close(); if (invSelectMode) toggleInvSelectMode(); };
+        }
+        function renderCatSec() {
+            const box = document.getElementById('cat-sec-body'); if (!box) return;
+            const n = {}; products.forEach(p => { const c = catOf(p); n[c] = (n[c] || 0) + 1; });
+            box.innerHTML = '<div class="ai-note" style="margin-top:0;">يقترح التطبيق تصنيف كل منتج من اسمه. لتصحيح منتج: اضغط عليه في المخزون ثم «تغيير التصنيف»، أو حدّد عدة منتجات معاً.</div>' +
+                cats.map((c, i) => '<div class="cat-r"><span class="cat-mv"><button type="button" aria-label="إلى الأعلى" onclick="catMove(' + i + ',-1)"' + (i ? '' : ' disabled') + '>▲</button><button type="button" aria-label="إلى الأسفل" onclick="catMove(' + i + ',1)"' + (i < cats.length - 1 ? '' : ' disabled') + '>▼</button></span><b>' + escapeHtml(c.name) + ' <small>' + (n[c.id] || 0) + '</small></b><button type="button" class="cat-b" onclick="catEdit(' + i + ')">تعديل</button><button type="button" class="cat-b del" onclick="catDel(' + i + ')">حذف</button></div>').join('') +
+                '<div class="cat-r"><b>أخرى <small>' + (n.ot || 0) + '</small></b></div><button type="button" class="btn btn-teal" style="width:100%; margin-top:12px;" onclick="catEdit(-1)">+ إضافة تصنيف</button>';
+        }
+        function catMove(i, d) { const j = i + d; if (j < 0 || j >= cats.length) return; const c = cats[i]; cats[i] = cats[j]; cats[j] = c; catsSave(true); }
+        function catEdit(i) {
+            const ov = sheetOpen(i < 0 ? 'تصنيف جديد' : 'تعديل التصنيف');
+            ov.body.innerHTML = '<input type="text" id="cat-in" maxlength="40" placeholder="اسم التصنيف"><div class="flt-err" id="cat-er" aria-live="polite"></div><button type="button" class="btn btn-teal" id="cat-ok" style="width:100%;">حفظ</button>';
+            const inp = ov.body.querySelector('#cat-in'); if (i >= 0) inp.value = cats[i].name; try { inp.focus(); } catch (e) {}
+            ov.body.querySelector('#cat-ok').onclick = () => {
+                const v = inp.value.replace(/\s+/g, ' ').trim(), er = ov.body.querySelector('#cat-er');
+                if (!v) { er.textContent = 'اكتب اسم التصنيف'; return; }
+                if (catList().some((c, k) => k !== i && normalizeSearchText(c.name) === normalizeSearchText(v))) { er.textContent = 'هذا التصنيف موجود'; return; }
+                if (i < 0) cats.push({ id: 'c' + cloudUuid().slice(0, 8), name: v }); else cats[i].name = v;
+                ov.close(); catsSave(true);
+            };
+        }
+        function catDel(i) { const c = cats[i]; if (!c) return; showModal('حذف التصنيف', 'سيُحذف التصنيف «' + escapeHtml(c.name) + '» فقط. منتجاته تبقى كما هي وتنتقل إلى «أخرى» أو إلى تصنيف مقترح. هل تريد المتابعة؟', false, () => { cats = cats.filter(x => x.id !== c.id); catsSave(true); }); }
+
+        /* ---------- low stock: only by the numbers written on the product ----------
+           unit: at or under its number. weight: closed bags at or under theirs; the open weight counts only when no closed bag is left. */
+        function lowState(p) {
+            const r = n => Math.round((Number(n) || 0) * 100) / 100;
+            if (p.unitType === 'weight') {
+                const b = r(p.bagsCount), o = r(p.openBagKg), lb = Number(p.lowBags) || 0, lk = Number(p.lowKg) || 0, bags = n => n === 1 ? 'شكارة واحدة' : n === 2 ? 'شكارتان' : formatNum(n) + (n >= 3 && n <= 10 && Number.isInteger(n) ? ' شكائر' : ' شكارة');
+                if (b > 0) return lb > 0 && b <= lb ? { k: 'lo', t: 'بقي ' + bags(b) } : { k: 'ok', t: bags(b) + (o > 0 ? ' · ' + formatNum(o) + ' كجم' : '') };
+                if (o <= 0) return { k: 'no', t: (b < 0 || o < 0) ? 'بالسالب' : 'نفد' };
+                if (lk > 0 && o <= lk) return { k: 'red', t: 'بقي ' + formatNum(o) + ' كجم فقط' };
+                return lb > 0 ? { k: 'lo', t: 'لا شكائر، ' + formatNum(o) + ' كجم' } : { k: 'ok', t: formatNum(o) + ' كجم مفتوح' };
+            }
+            const q = r(p.qty), l = Number(p.lowQty) || 0;
+            if (q <= 0) return { k: 'no', t: q < 0 ? 'بالسالب' : 'نفد' };
+            return l > 0 && q <= l ? { k: 'lo', t: 'بقي ' + formatNum(q) } : { k: 'ok', t: formatNum(q) + ' قطعة' };
+        }
+        function isLow(p) { const k = lowState(p).k; return k === 'lo' || k === 'red'; }
+
+        /* ---------- filters ---------- */
+        var salesFlt = {}, invFlt = {}, posFlt = {};
+        function fltOn(f) { return Object.keys(f).some(k => f[k]); }
+        function prodFlt(p, f) {
+            if (f.cat && catOf(p) !== f.cat) return false;
+            if (f.type && (p.unitType === 'weight' ? 'weight' : 'unit') !== f.type) return false;
+            if (f.st === 'inactive') return !!p.inactive;
+            if (f.st === 'low') return !p.inactive && isLow(p);
+            if (f.st === 'no') return !p.inactive && lowState(p).k === 'no';
+            return true;
+        }
+        function fltRange(f) {   /* [from, to) in ms, or null */
+            const d0 = new Date(); d0.setHours(0, 0, 0, 0); const day = n => { const d = new Date(d0); d.setDate(d.getDate() + n); return d.getTime(); };
+            if (f.p === 'today') return [day(0), day(1)]; if (f.p === 'yday') return [day(-1), day(0)]; if (f.p === '7') return [day(-6), day(1)];
+            if (f.p === 'month') return [new Date(d0.getFullYear(), d0.getMonth(), 1).getTime(), day(1)];
+            if (f.p === 'custom') { const a = f.d1 ? new Date(f.d1 + 'T00:00:00').getTime() : 0, b = f.d2 ? new Date(f.d2 + 'T00:00:00') : null; if (b) b.setDate(b.getDate() + 1); return [a, b ? b.getTime() : Infinity]; }
+            return null;
+        }
+        function fltTime(f, ms) {
+            const r = fltRange(f); if (r && !(ms >= r[0] && ms < r[1])) return false;
+            if (f.h1 || f.h2) { const d = new Date(ms), m = d.getHours() * 60 + d.getMinutes(), x = s => { const a = s.split(':'); return +a[0] * 60 + +a[1]; }, a = f.h1 ? x(f.h1) : 0, b = f.h2 ? x(f.h2) : 1439; if (a <= b ? (m < a || m > b) : (m < a && m > b)) return false; }
+            return true;
+        }
+        function saleFlt(s, f) {
+            if (!fltTime(f, saleTimeMs(s))) return false;
+            if (f.who && String(s.cashier || '') !== f.who) return false;
+            const it = s.items || [], debt = () => getSaleBreakdown(s).debtAmount > 1e-7;
+            switch (f.t) {
+                case 'unpaid': return !s.returnedAt && !s.debtPaidAt && debt();
+                case 'paid': return !s.returnedAt && !!s.debtPaidAt && debt();
+                case 'ret': return !!s.returnedAt;
+                case 'disc': return Number(s.globalDiscount) > 0 || it.some(i => Number(i.discount) > 0);
+                case 'free': return it.some(i => i.isFree);
+                case 'cust': return it.some(i => Number(i.customPrice) > 0);
+                case 'trans': return !!s.transferAll || Number(s.transferAmount) > 0;
+                case 'note': return !!(s.note || s.cartNote || it.some(i => i.note));
+            }
+            return true;
+        }
+        function noteFlt(n, f) { return (!f.t || f.t === 'note') && fltTime(f, new Date(n.ts).getTime()) && (!f.who || String(n.cashier || '') === f.who); }
+        function fltWho() { const s = new Set(['المدير'].concat(cashiers.map(c => String(c.name)))); sales.forEach(x => { if (x.cashier) s.add(String(x.cashier)); }); return Array.from(s).map(n => [n, cashierDisplay(n)]); }
+        const FLT_P = ['p', 'الوقت', [['today', 'اليوم'], ['yday', 'أمس'], ['7', 'آخر 7 أيام'], ['month', 'هذا الشهر'], ['custom', 'تاريخ محدد']]];
+        const FLT_G = {
+            sales: () => [FLT_P, ['who', 'الحساب', fltWho()], ['t', 'النوع', [['unpaid', 'دين غير مسدد'], ['paid', 'دين مسدد'], ['ret', 'مرتجعة'], ['disc', 'فيها خصم'], ['trans', 'تحويل مصرفي'], ['free', 'فيها مجاني'], ['cust', 'سعر مخصص'], ['note', 'فيها ملاحظة']]]],
+            debts: () => [FLT_P, ['who', 'الحساب', fltWho()]],
+            inv: () => [['cat', 'التصنيف', catList().map(c => [c.id, c.name])], ['type', 'نوع البيع', [['unit', 'بالقطعة'], ['weight', 'بالوزن']]], ['st', 'الحالة', [['low', 'أوشك ينفد'], ['no', 'نفد'], ['inactive', 'غير نشط']]]],
+            pos: () => FLT_G.inv().map(g => g[0] === 'st' ? [g[0], g[1], g[2].slice(0, 2)] : g)
+        };
+        function sheetOpen(title) {
+            const o = document.createElement('div'); o.className = 'sh-ov'; o.dir = 'rtl';
+            o.innerHTML = '<div class="sh-in" role="dialog" aria-modal="true"><div class="sh-h"><b></b><button type="button" class="sh-x" aria-label="إغلاق">✕</button></div><div class="sh-b"></div></div>';
+            o.querySelector('b').textContent = title;
+            const close = () => o.remove();
+            o.addEventListener('click', e => { e.stopPropagation(); if (e.target === o || e.target.closest('.sh-x')) close(); });
+            document.body.appendChild(o); try { if (document.activeElement) document.activeElement.blur(); } catch (e) {}
+            return { el: o, body: o.querySelector('.sh-b'), close };
+        }
+        function fltOpen(kind, f, done) {
+            const S = Object.assign({}, f), ov = sheetOpen('تصفية النتائج');
+            const draw = () => {
+                ov.body.innerHTML = FLT_G[kind]().map(g => '<div class="flt-t">' + g[1] + '</div><div class="flt-c">' + g[2].map(o => '<button type="button" data-k="' + g[0] + '" data-v="' + escapeHtml(o[0]) + '" class="' + (S[g[0]] === o[0] ? 'on' : '') + '" aria-pressed="' + (S[g[0]] === o[0]) + '">' + escapeHtml(o[1]) + '</button>').join('') + '</div>' +
+                    (g[0] !== 'p' ? '' : (S.p === 'custom' ? '<div class="flt-d"><label>من يوم<input type="date" data-i="d1" value="' + (S.d1 || '') + '"></label><label>إلى يوم<input type="date" data-i="d2" value="' + (S.d2 || '') + '"></label></div>' : '') + '<div class="flt-d"><label>من الساعة<input type="time" data-i="h1" value="' + (S.h1 || '') + '"></label><label>إلى الساعة<input type="time" data-i="h2" value="' + (S.h2 || '') + '"></label></div>')).join('') +
+                    '<div class="flt-err" aria-live="polite"></div><div class="flt-f"><button type="button" class="btn btn-teal" data-go="1">عرض النتائج</button><button type="button" class="btn btn-red" data-clr="1">مسح التصفية</button></div>';
+            };
+            draw();
+            ov.body.addEventListener('input', e => { const k = e.target.dataset.i; if (k) S[k] = e.target.value; });
+            ov.body.addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                if (b.dataset.k) { S[b.dataset.k] = S[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; const y = ov.body.scrollTop; draw(); ov.body.scrollTop = y; return; }
+                if (b.dataset.clr) { ov.close(); done({}); return; }
+                if (S.p === 'custom') {
+                    if (!S.d1 && !S.d2) { ov.body.querySelector('.flt-err').textContent = 'اختر التاريخ'; return; }
+                    if (S.d1 && S.d2 && S.d1 > S.d2) { const x = S.d1; S.d1 = S.d2; S.d2 = x; }
+                    if (S.d1 && !S.d2) S.d2 = S.d1;   /* one day */
+                } else { S.d1 = ''; S.d2 = ''; }
+                Object.keys(S).forEach(k => { if (!S[k]) delete S[k]; });
+                ov.close(); done(S);
+            });
+        }
+        const FLT_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
+        /* puts the filter button beside a search box and the chosen filters under it */
+        function fltAttach(input, kind, get, set) {
+            if (!input || input._flt) return;
+            const w = input.closest('.search-wrap') || input, row = document.createElement('div'), b = document.createElement('button'), bar = document.createElement('div');
+            row.className = 'flt-row'; b.type = 'button'; b.className = 'flt-b'; b.setAttribute('aria-label', 'تصفية'); b.innerHTML = FLT_IC; bar.className = 'flt-bar';
+            w.parentNode.insertBefore(row, w); row.appendChild(w); row.appendChild(b); row.parentNode.insertBefore(bar, row.nextSibling);
+            const paint = () => {
+                const f = get(), t = [];
+                FLT_G[kind]().forEach(g => { if (f[g[0]]) { const o = g[2].find(x => x[0] === f[g[0]]), d = s => s.split('-').reverse().map(Number).join('/'); t.push([g[0], g[0] === 'p' && f.p === 'custom' ? (f.d1 === f.d2 ? d(f.d1) : (f.d1 ? 'من ' + d(f.d1) : '') + (f.d2 ? ' إلى ' + d(f.d2) : '')) : o ? o[1] : f[g[0]]]); } });
+                if (f.h1 || f.h2) t.push(['h', (f.h1 || '00:00') + ' – ' + (f.h2 || '23:59')]);
+                b.classList.toggle('on', t.length > 0); bar.style.display = t.length ? 'flex' : 'none';
+                bar.innerHTML = t.map(x => '<button type="button" data-k="' + x[0] + '">' + escapeHtml(x[1]) + ' <span aria-hidden="true">✕</span></button>').join('') + (t.length > 1 ? '<button type="button" class="all" data-k="*">مسح الكل</button>' : '');
+            };
+            b.addEventListener('mousedown', e => e.preventDefault());
+            b.addEventListener('click', e => { e.stopPropagation(); fltOpen(kind, get(), f => { set(f); paint(); }); });
+            bar.addEventListener('click', e => { e.stopPropagation(); const x = e.target.closest('[data-k]'); if (!x) return; const f = Object.assign({}, get()); if (x.dataset.k === '*') set({}); else { if (x.dataset.k === 'h') { delete f.h1; delete f.h2; } else { delete f[x.dataset.k]; if (x.dataset.k === 'p') { delete f.d1; delete f.d2; } } set(f); } paint(); });
+            input._flt = paint; paint();
+        }
+        function fltPaint(id) { const i = document.getElementById(id); if (i && i._flt) i._flt(); }
+
+        /* ---------- inventory list: designs, headings, order ---------- */
+        function invOrder(list, plain) {
+            const act = list.filter(p => !p.inactive), off = list.filter(p => p.inactive);
+            if (plain) return sortBySoldRank(act).concat(sortBySoldRank(off));
+            const by = new Map(); act.forEach(p => { const c = catOf(p); if (!by.has(c)) by.set(c, []); by.get(c).push(p); });
+            const out = []; catList().forEach(c => { if (by.has(c.id)) out.push(...sortBySoldRank(by.get(c.id))); });
+            return out.concat(sortBySoldRank(off));
+        }
+        var invPlain = false;
+        function invHtml(from, to) {
+            const key = p => p.inactive ? '~' : catOf(p); let h = '';
+            for (let i = from; i < to; i++) { const p = invItems[i]; if (!invPlain && (i === 0 || key(invItems[i - 1]) !== key(p))) h += '<div class="iv-h">' + escapeHtml(p.inactive ? 'غير نشطة' : catName(catOf(p))) + '</div>'; h += pgInvCell(p); }
+            return h;
+        }
+        function invCell96(p) {
+            const s = lowState(p), id = String(p.id), sel = invSelectMode && selProductIds.has(id), w = p.unitType === 'weight', lim = w ? (Number(p.bagsCount) > 0 ? Number(p.lowBags) : Number(p.lowKg)) : Number(p.lowQty), have = w ? (Number(p.bagsCount) > 0 ? Number(p.bagsCount) : Number(p.openBagKg)) : Number(p.qty);
+            return '<div class="pg-cell' + (sel ? ' sel' : '') + (p.inactive ? ' pg-inactive' : '') + '" data-id="' + escapeHtml(id) + '" onclick=\'invCellTap(' + JSON.stringify(id).replace(/'/g, '&#39;') + ')\'><div class="pg-im">' + pgPicHtml(p) + (p.inactive ? '<span class="pg-off">غير نشط</span>' : '') + (invSelectMode ? '<span class="pg-sel">' + PG_CHECK + '</span>' : '') + '</div><div class="iv-b"><div class="iv-n">' + escapeHtml(p.name) + '</div><b class="iv-p">' + (w ? formatNum(p.kgPrice) + ' <small>د.ل/كجم</small>' : formatNum(p.price) + ' <small>د.ل</small>') + '</b><span class="iv-s s-' + s.k + '">' + s.t + '</span>' +
+                (uiInv === 'C' && lim > 0 ? '<i class="iv-m"><s class="s-' + s.k + '" style="width:' + Math.max(0, Math.min(100, Math.round(have / (lim * 4) * 100))) + '%"></s></i>' : '') + '</div></div>';
+        }
+        function invChips() {
+            const el = document.getElementById('inv-chips'); if (!el) return;
+            let lo = 0, no = 0, all = 0; products.forEach(p => { if (p.inactive) return; all++; const k = lowState(p).k; if (k === 'no') no++; else if (k !== 'ok') lo++; });
+            const c = (v, t, n) => '<button type="button" class="' + ((invFlt.st || '') === v ? 'on' : '') + '" onclick="invChip(\'' + v + '\')">' + t + ' <b>' + n + '</b></button>';
+            el.style.display = (lo || no || invFlt.st) ? 'flex' : 'none';
+            el.innerHTML = c('', 'الكل', all) + (lo || invFlt.st === 'low' ? c('low', 'أوشك ينفد', lo) : '') + (no || invFlt.st === 'no' ? c('no', 'نفد', no) : '');
+        }
+        function invChip(v) { invFlt = Object.assign({}, invFlt); if (v) invFlt.st = v; else delete invFlt.st; fltPaint('inventory-search'); renderInventory(); }
+
+        /* ---------- main page: best sellers always there. Their places stay the same during the day, so the hand learns them ---------- */
+        var homeSig = '', homeItems = [], homeShown = 0, homeObs = null, homeRank = null, homeDay = '';
+        function homeSorted() {
+            const d = new Date().toDateString();
+            if (!homeRank || homeDay !== d || (!homeRank.size && sales.length && performance.now() < 6000)) { homeRank = new Map(getSoldRank()); homeDay = d; }
+            return products.filter(p => !p.inactive).map((p, i) => ({ p, i, c: homeRank.get(String(p.id)) || 0 })).sort((a, b) => b.c - a.c || a.i - b.i).map(x => x.p);
+        }
+        function homeRefresh() {
+            if (!homeOn()) return;
+            const box = document.getElementById('home-grid'), q = (document.getElementById('pos-search') || {}).value || ''; if (!box) return;
+            let list = homeSorted().filter(p => prodFlt(p, posFlt)); if (q.trim()) list = list.filter(p => matchesSearch(p.name, q));
+            const used = new Set(products.filter(p => !p.inactive).map(catOf)), chips = document.getElementById('home-chips');
+            const ch = [['', 'الأكثر مبيعاً']].concat(catList().filter(c => used.has(c.id)).map(c => [c.id, c.name])).map(c => '<button type="button" data-c="' + escapeHtml(c[0]) + '" class="' + ((posFlt.cat || '') === c[0] ? 'on' : '') + '">' + escapeHtml(c[1]) + '</button>').join('');
+            if (chips.innerHTML !== ch) { const x = chips.scrollLeft; chips.innerHTML = ch; chips.scrollLeft = x; }
+            const sig = JSON.stringify([q, posFlt, list.map(p => [p.id, p.name, p.price, p.kgPrice, (productPics[String(p.id)] || '').length])]);
+            if (sig === homeSig) return;
+            const same = homeSig && JSON.parse(homeSig)[0] === q && JSON.stringify(JSON.parse(homeSig)[1]) === JSON.stringify(posFlt);
+            homeSig = sig; homeItems = list; homeShown = Math.min(Math.max(30, same ? homeShown : 0), list.length);
+            box.innerHTML = list.length ? '<div class="pg-grid" id="pg-home">' + list.slice(0, homeShown).map(pgMainCell).join('') + '</div><div id="pg-home-end" style="height:1px;"></div>' : '<p class="home-no">' + (products.length ? 'لا توجد نتائج' : 'لا توجد منتجات بعد') + '</p>';
+            if (homeObs) { homeObs.disconnect(); homeObs = null; }
+            const end = document.getElementById('pg-home-end');
+            if (end && homeShown < list.length && typeof IntersectionObserver !== 'undefined') {
+                homeObs = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; const g = document.getElementById('pg-home'), n = Math.min(homeShown + 30, homeItems.length); if (!g) return; g.insertAdjacentHTML('beforeend', homeItems.slice(homeShown, n).map(pgMainCell).join('')); homeShown = n; if (n >= homeItems.length && homeObs) { homeObs.disconnect(); homeObs = null; } }, { rootMargin: '700px' });
+                homeObs.observe(end);
+            }
+        }
+        /* the cart as a sheet: follows the finger up and down, one tap opens or closes it */
+        const CS_PEEK = 46;
+        var csH = CS_PEEK;
+        function csTyping() { const a = document.activeElement, c = document.getElementById('cart-card'); return !!(a && c && c.contains(a) && /INPUT|TEXTAREA/.test(a.tagName) && a.type !== 'checkbox'); }
+        function csGeo() {
+            const bar = document.querySelector('.fixed-checkout-bar'), r = bar ? bar.getBoundingClientRect() : null, vv = window.visualViewport;
+            if (r && r.height && !document.body.classList.contains('kb-open')) return { bottom: Math.max(0, window.innerHeight - r.top - 16), pad: 16, max: Math.max(160, r.top - 74) };
+            const vis = vv ? vv.height + vv.offsetTop : window.innerHeight;
+            return { bottom: Math.max(0, window.innerHeight - vis), pad: 0, max: Math.max(160, (vv ? vv.height : window.innerHeight) - 20) };
+        }
+        function csFull() { const b = document.getElementById('cs-body'); return Math.min(csGeo().max, CS_PEEK + (b ? b.scrollHeight : 0) + 14); }
+        function csSet(h, anim) {
+            const c = document.getElementById('cart-card'); if (!c || !homeOn()) return;
+            const g = csGeo(); csH = Math.max(CS_PEEK, Math.min(h, csFull()));
+            c.style.transition = anim ? 'height .22s ease' : 'none'; c.style.bottom = g.bottom + 'px'; c.style.paddingBottom = g.pad + 'px'; c.style.height = (csH + g.pad) + 'px';
+            const up = csH > CS_PEEK + 8; document.body.classList.toggle('cs-up', up);
+            const a = document.getElementById('cs-act'); if (a) a.textContent = up ? 'إخفاء' : 'عرض'; const hd = document.getElementById('cs-head'); if (hd) hd.setAttribute('aria-expanded', String(up));
+        }
+        function csLayout() {
+            const c = document.getElementById('cart-card'); if (!c) return;
+            if (!homeOn()) { c.removeAttribute('style'); document.body.classList.remove('cs-up'); return; }
+            const t = document.getElementById('cs-t'), n = cart.length;
+            if (t) t.textContent = editingSaleId || bkCartEdit ? 'تعديل فاتورة (' + n + ')' : n ? 'السلة: ' + cart[n - 1].name + (cart[n - 1].unitType === 'weight' ? ' ' + formatNum(cart[n - 1].qty) + ' كجم' : ' × ' + formatNum(cart[n - 1].qty)) + (n > 1 ? '، و' + (n - 1) + ' غيره' : '') : 'السلة فارغة';
+            csSet(n || editingSaleId || convertingNote || bkCartEdit ? csH : CS_PEEK, false);
+        }
+        function csClose(now) { csSet(CS_PEEK, !now); }
+        function csOpen() { csSet(9999, true); }
+        function csSpecial() { if (homeOn() && (editingSaleId || convertingNote || bkCartEdit)) setTimeout(() => { csLayout(); csOpen(); }, 260); }
+        function csInit() {
+            const head = document.getElementById('cs-head'), card = document.getElementById('cart-card'), body = document.getElementById('cs-body'); if (!head) return;
+            let y0 = 0, h0 = 0, on = false, moved = false, ly = 0, lt = 0, v = 0;
+            const move = y => { const now = Date.now(); if (now > lt && y !== ly) { v = v * 0.4 + (ly - y) / (now - lt) * 0.6; ly = y; lt = now; } if (Math.abs(y - y0) > 5) moved = true; if (moved) csSet(h0 + (y0 - y), false); };
+            const begin = y => { on = true; moved = false; y0 = ly = y; lt = Date.now(); v = 0; h0 = csH; };
+            const end = () => { if (!on) return; on = false; if (!moved) return; const full = csFull(); if (Date.now() - lt < 90 && Math.abs(v) > 0.3) { v > 0 ? csOpen() : csClose(); return; } const k = (csH - CS_PEEK) / Math.max(1, full - CS_PEEK); if (k < 0.18) csClose(); else if (k > 0.85) csOpen(); };
+            head.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; begin(e.clientY); try { head.setPointerCapture(e.pointerId); } catch (x) {} });
+            head.addEventListener('pointermove', e => { if (on) move(e.clientY); });
+            head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+            head.addEventListener('click', () => { if (moved) { moved = false; return; } if (csH > CS_PEEK + 8) csClose(); else csOpen(); });
+            /* pulling the open cart down from inside it, when it is at its top */
+            let ty = null, drag = false;
+            body.addEventListener('touchstart', e => { ty = homeOn() && e.touches.length === 1 ? e.touches[0].clientY : null; drag = false; }, { passive: true });
+            body.addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY; if (!drag) { if (body.scrollTop <= 0 && y - ty > 8 && !csTyping()) { drag = true; begin(ty); } else if (y < ty - 4) { ty = null; return; } else return; } e.preventDefault(); move(y); }, { passive: false });
+            const te = () => { if (drag) end(); ty = null; drag = false; }; body.addEventListener('touchend', te); body.addEventListener('touchcancel', te);
+            card.addEventListener('focusin', () => { if (homeOn() && csTyping()) { document.body.classList.add('cs-typing'); setTimeout(() => csSet(9999, false), 60); } });
+            card.addEventListener('focusout', () => setTimeout(() => { if (!csTyping()) { document.body.classList.remove('cs-typing'); csLayout(); } }, 120));
+            document.getElementById('home-chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; e.stopPropagation(); posFlt = Object.assign({}, posFlt); if (b.dataset.c) posFlt.cat = b.dataset.c; else delete posFlt.cat; homeRefresh(); fltPaint('pos-search'); b.scrollIntoView && document.querySelector('#home-chips .on').scrollIntoView({ inline: 'center', block: 'nearest' }); });
+            const re = () => csLayout(); window.addEventListener('resize', re); if (window.visualViewport) window.visualViewport.addEventListener('resize', re);
+            if (typeof ResizeObserver !== 'undefined') new ResizeObserver(re).observe(document.querySelector('.fixed-checkout-bar'));
+            document.body.classList.toggle('home4', homeOn());
+            fltAttach(document.getElementById('sales-search'), 'sales', () => salesFlt, f => { salesFlt = f; renderSales(); });
+            fltAttach(document.getElementById('inventory-search'), 'inv', () => invFlt, f => { invFlt = f; renderInventory(); });
+            fltAttach(document.getElementById('pos-search'), 'pos', () => posFlt, f => { posFlt = f; if (homeOn()) homeRefresh(); else if (fltOn(f)) setTimeout(showSearchDropdown, 0); else document.getElementById('product-dropdown').innerHTML = ''; });
+            homeRefresh(); csLayout();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(csInit, 0)); else setTimeout(csInit, 0);
+
+        /* ---------- custom price for this sale only ---------- */
+        function cpBags(s) { return !!s && (s.sellMode === 'fullbag' || s.sellMode === 'halfbag'); }
+        function cpSync() {   /* a freshly opened panel or another way of selling: no custom price */
+            const s = activeSelection, c = document.getElementById('sel-cprice-check'), i = document.getElementById('sel-cprice'); if (!s || !c) return;
+            if (s.basePrice === undefined) s.basePrice = Number(s.price) || 0;
+            c.checked = Number(s.cPrice) > 0; i.value = c.checked ? formatNum(s.cPrice) : ''; cpShow();
+        }
+        function cpShow() {
+            const s = activeSelection, on = document.getElementById('sel-cprice-check').checked; document.getElementById('sel-cprice-row').style.display = on ? 'block' : 'none'; if (!s) return;
+            document.getElementById('sel-cprice-l').textContent = 'سعر ' + (s.sellMode === 'fullbag' ? 'الشكارة' : s.sellMode === 'halfbag' ? 'نصف الشكارة' : s.unitType === 'weight' ? 'الكيلو' : 'القطعة') + ' لهذا البيع (د.ل) — السعر العادي ' + formatNum(s.basePrice);
+        }
+        function onCustomPriceCheck() { cpShow(); const i = document.getElementById('sel-cprice'); if (document.getElementById('sel-cprice-check').checked) { try { i.focus(); } catch (e) {} } else { i.value = ''; cpApply(); } }
+        function cpApply() {
+            const s = activeSelection; if (!s) return;
+            const v = document.getElementById('sel-cprice-check').checked ? Math.max(0, parseFloat(document.getElementById('sel-cprice').value) || 0) : 0;
+            if (v > 0) s.cPrice = v; else delete s.cPrice;
+            if (cpBags(s)) { applyCustomKg(); return; }
+            s.price = v > 0 ? v : s.basePrice;
+            if (s.unitType === 'weight') {
+                const a = document.getElementById('sel-price-input'), w = document.getElementById('sel-weight-input'), g = document.getElementById('sel-extra-gurush');
+                if (s.by === 'w') updateSelFromWeight(w.value); else updateSelFromPrice(a.value);
+                if (g.value) updateExtraFromGurush(g.value);
+            }
+            calculateSelTotal();
+        }
+
         function renderInventory() {
+            homeRefresh();
             const container = document.getElementById('inventory-list');
             const countEl = document.getElementById('inventory-count');
+            invChips();
             if (products.length === 0) {
                 if (countEl) countEl.textContent = 'عدد المنتجات: 0';
                 container.innerHTML = '<p style="color:#888; text-align:center;">لا توجد منتجات بالمخزون</p>';
                 return;
             }
             const query = (document.getElementById('inventory-search')?.value || '').trim().toLocaleLowerCase();
-            const visibleProducts0 = query ? sortBySoldRank(products.filter(p => matchesSearch(p.name, query))) : products;
-            /* v70: inactive products always at the bottom */
-            const visibleProducts = visibleProducts0.filter(p => !p.inactive).concat(visibleProducts0.filter(p => p.inactive));
+            /* v96: grouped by category, best sellers first; a search shows the best matches together. Inactive products always last */
+            invPlain = !!query;
+            const visibleProducts = invOrder(products.filter(p => (!query || matchesSearch(p.name, query)) && prodFlt(p, invFlt)), invPlain);
+            const narrowed = query || fltOn(invFlt);
             shownProductIds = visibleProducts.map(p => String(p.id));
-            if (countEl) countEl.textContent = query ? `عدد المنتجات: ${products.length} — نتائج البحث: ${visibleProducts.length}` : `عدد المنتجات: ${products.length}`;
+            if (countEl) countEl.textContent = narrowed ? `عدد المنتجات: ${products.length} — النتائج: ${visibleProducts.length}` : `عدد المنتجات: ${products.length}`;
             if (visibleProducts.length === 0) {
+                invItems = []; invShown = 0;
                 container.innerHTML = '<p style="color:#888; text-align:center;">لا توجد منتجات مطابقة</p>';
                 return;
             }
@@ -8555,10 +9121,11 @@
             const invView = document.getElementById('view-inventory');
             const invOnScreen = invView && invView.style.display !== 'none';
             const keepY = window.scrollY;
-            const sameList = renderInventory._q === query;
-            renderInventory._q = query;
+            const sameKey = query + JSON.stringify(invFlt) + uiInv;
+            const sameList = renderInventory._q === sameKey;
+            renderInventory._q = sameKey;
             invShown = Math.min(Math.max(PG_CHUNK, sameList ? invShown : 0), visibleProducts.length);
-            container.innerHTML = `<div class="pg-grid g3" id="pg-inv">${visibleProducts.slice(0, invShown).map(pgInvCell).join('')}</div><div id="pg-inv-end" style="height:1px;"></div><div id="pg-inv-spacer"></div>`;
+            container.innerHTML = `<div class="pg-grid ${uiInv === 'now' ? 'g3' : 'iv iv' + uiInv}" id="pg-inv">${invHtml(0, invShown)}</div><div id="pg-inv-end" style="height:1px;"></div><div id="pg-inv-spacer"></div>`;
             invUpdateSpacer();
             setupInvMore();
             if (invOnScreen && sameList && Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
@@ -9340,6 +9907,7 @@
             if (data && typeof data === 'object' && !('quickNotes' in data)) data.quickNotes = quickNotes;
             if (data && typeof data === 'object' && !('notebook' in data)) { try { data.notebook = (typeof nbAll === 'function') ? nbAll() : {}; } catch (e) { data.notebook = {}; } }
             if (data && typeof data === 'object' && !('mgrPass' in data) && typeof mgrPass !== 'undefined') data.mgrPass = Object.assign({}, mgrPass);   /* v87 */
+            if (data && typeof data === 'object' && !('cats' in data)) { data.cats = cats; data.managerPattern = managerPattern || null; }   /* v96 */
             if (data && typeof data === 'object' && !('aiLearn' in data)) data.aiLearn = aiLearn;   /* v92 */
             const silent = !!(opts && opts.silent);
             let pw = getBackupPassword();
@@ -9662,11 +10230,12 @@
             return `<div class="pg-cell${mi >= 0 ? ' msel' : ''}" data-id="${escapeHtml(String(p.id))}" onclick='posCellTap(${JSON.stringify(String(p.id))})'><div class="pg-im">${pgPicHtml(p)}<span class="pg-pb">${price}</span><span class="pg-num">${mi >= 0 ? mi + 1 : ''}</span></div><div class="pg-t">${escapeHtml(p.name)}</div></div>`;
         }
         function pgInvCell(p) {
+            if (uiInv !== 'now') return invCell96(p);
             const isW = p.unitType === 'weight';
             const price = isW ? formatNum(p.kgPrice) + ' د.ل/كجم' : formatNum(p.price) + ' د.ل';
             const stock = isW ? `الشكائر: ${p.bagsCount || 0}<br>مفتوح: ${formatNum(p.openBagKg || 0)} كجم` : `الكمية: ${formatNum(p.qty)}`;
             const sel = invSelectMode && selProductIds.has(String(p.id));
-            return `<div class="pg-cell${sel ? ' sel' : ''}${p.inactive ? ' pg-inactive' : ''}" data-id="${escapeHtml(String(p.id))}" onclick='invCellTap(${JSON.stringify(String(p.id))})'><div class="pg-im">${pgPicHtml(p)}<span class="pg-pb">${price}</span>${p.inactive ? '<span class="pg-off">غير نشط</span>' : ''}${invSelectMode ? '<span class="pg-sel">' + PG_CHECK + '</span>' : ''}</div><div class="pg-t">${escapeHtml(p.name)}</div><div class="pg-s">${stock}</div>${p.expiryDate ? `<div class="pg-x">انتهاء ${escapeHtml(p.expiryDate)}</div>` : ''}</div>`;
+            return `<div class="pg-cell${sel ? ' sel' : ''}${p.inactive ? ' pg-inactive' : ''}" data-id="${escapeHtml(String(p.id))}" onclick='invCellTap(${JSON.stringify(String(p.id))})'><div class="pg-im">${pgPicHtml(p)}<span class="pg-pb">${price}</span>${p.inactive ? '<span class="pg-off">غير نشط</span>' : isLow(p) ? '<span class="pg-low s-' + lowState(p).k + '">' + lowState(p).t + '</span>' : ''}${invSelectMode ? '<span class="pg-sel">' + PG_CHECK + '</span>' : ''}</div><div class="pg-t">${escapeHtml(p.name)}</div><div class="pg-s">${stock}</div>${p.expiryDate ? `<div class="pg-x">انتهاء ${escapeHtml(p.expiryDate)}</div>` : ''}</div>`;
         }
         function ddMore() {
             const dd = document.getElementById('product-dropdown');
@@ -9685,9 +10254,8 @@
             const sp = document.getElementById('pg-inv-spacer');
             if (!grid || !sp) return;
             const remaining = Math.max(0, invItems.length - invShown);
-            if (grid.offsetHeight > 0 && invShown > 0) invRowH = grid.offsetHeight / Math.ceil(invShown / 3);
-            const rowH = invRowH > 20 ? invRowH : 150;
-            sp.style.height = remaining ? Math.round(Math.ceil(remaining / 3) * rowH) + 'px' : '0px';
+            if (grid.offsetHeight > 0 && invShown > 0) invRowH = grid.offsetHeight / invShown;   /* v96: average height of one product, headings included */
+            sp.style.height = remaining ? Math.round(remaining * (invRowH > 5 ? invRowH : 50)) + 'px' : '0px';
         }
         /* while the scroll handle is dragged: draw (a little each frame) as far down as the finger has reached */
         window.fsEnsureRendered = function () {
@@ -9698,7 +10266,7 @@
             const bottom = grid.getBoundingClientRect().bottom + window.scrollY;
             if (bottom >= window.scrollY + window.innerHeight + 900) return false;
             const next = Math.min(invShown + PG_CHUNK * 2, invItems.length);
-            grid.insertAdjacentHTML('beforeend', invItems.slice(invShown, next).map(pgInvCell).join(''));
+            grid.insertAdjacentHTML('beforeend', invHtml(invShown, next));
             invShown = next;
             invUpdateSpacer();
             if (invShown >= invItems.length && invObserver) { invObserver.disconnect(); invObserver = null; }
@@ -9713,7 +10281,7 @@
                 const grid = document.getElementById('pg-inv');
                 if (!grid || invShown >= invItems.length) return;
                 const next = Math.min(invShown + PG_CHUNK, invItems.length);
-                grid.insertAdjacentHTML('beforeend', invItems.slice(invShown, next).map(pgInvCell).join(''));
+                grid.insertAdjacentHTML('beforeend', invHtml(invShown, next));
                 invShown = next;
                 invUpdateSpacer();
                 if (invShown >= invItems.length) { invObserver.disconnect(); invObserver = null; }
@@ -9747,7 +10315,7 @@
             const whN = isW ? Number(p.whBags || 0) : Number(p.whQty || 0);
             /* v88: standard-app rows (icon, label, arrow); Delete in its own group in red; a red Cancel button at the bottom */
             const act = (kind) => `onclick='prodSheetAct(${JSON.stringify(kind)}, ${sid})'`;
-            const btns = '<div class="ps-grp">' + psRow('', 'edit', 'تعديل', false, act('edit')) +
+            const btns = '<div class="ps-grp">' + psRow('', 'edit', 'تعديل', false, act('edit')) + psRow('', 'tag', 'تغيير التصنيف', false, act('cat')) +
                 (isW ? psRow('', 'bag', 'فتح شكارة', false, act('open')) + psRow('', 'plus', 'إضافة جزء', false, act('part')) : (canSellUnitByKg(p) ? psRow('', 'bag', 'فتح كيس', false, act('uopen')) : '')) +
                 (whN > 0 ? psRow('', 'truck', 'نقل من المخزن', false, act('whmove')) : '') + '</div>' +
                 '<div class="ps-grp">' + psRow('', 'trash', 'حذف المنتج', true, act('del')) + '</div>' +
@@ -9764,6 +10332,8 @@
                 row('سعر القطعة', Number(p.price) > 0 ? formatNum(p.price) + ' د.ل' : '');
                 row('سعر الجملة', Number(p.wholesaleUnitPrice) > 0 ? formatNum(p.wholesaleUnitPrice) + ' د.ل' : '');
             }
+            row('التصنيف', catName(catOf(p)));
+            if (isLow(p) || lowState(p).k === 'no') row('التنبيه', lowState(p).t);   /* v96 */
             if (p.expiryDate) row('تاريخ الانتهاء', p.expiryDate);
             if (p.inactive) row('الحالة', 'غير نشط');
             const notes = String(p.notes || p.description || '').trim();
@@ -9819,7 +10389,7 @@
             let timer = 0, sx = 0, sy = 0, fired = false;
             const cancel = () => { clearTimeout(timer); timer = 0; };
             document.addEventListener('pointerdown', e => {
-                const c = e.target.closest && e.target.closest('#pg-dd .pg-cell');
+                const c = e.target.closest && e.target.closest('#pg-dd .pg-cell, #pg-home .pg-cell');
                 fired = false;
                 if (!c || (e.pointerType === 'mouse' && e.button !== 0)) return;
                 cancel();
@@ -9835,7 +10405,7 @@
             document.addEventListener('pointermove', e => { if (timer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel(); }, true);
             document.addEventListener('pointerup', () => { cancel(); if (fired) { posLongAt = Date.now(); fired = false; } }, true);
             document.addEventListener('pointercancel', () => { cancel(); if (fired) { posLongAt = Date.now(); fired = false; } }, true);
-            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-dd .pg-cell')) e.preventDefault(); }, true);
+            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-dd .pg-cell, #pg-home .pg-cell')) e.preventDefault(); }, true);
         })();
         /* ---------- v88: the product panel's Cancel button goes through userCancelProductPanel (skip / stop in the queue) ---------- */
         document.addEventListener('click', function (e) {
@@ -9887,6 +10457,7 @@
         })();
 
         /* v88: line icons for the product sheets */
+        const PS_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.3"/></svg>';
         const PS_IC = (function () {
             const s = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
             return {
@@ -9902,7 +10473,7 @@
             };
         })();
         function psRow(action, icon, label, red, extraAttr) {
-            return '<button type="button" class="ps-row' + (red ? ' red' : '') + '" ' + (extraAttr || ('data-a="' + action + '"')) + '><span class="ps-ic">' + PS_IC[icon] + '</span><span class="ps-lb">' + label + '</span>' + (red ? '' : '<span class="ps-ch">' + PS_IC.chev + '</span>') + '</button>';
+            return '<button type="button" class="ps-row' + (red ? ' red' : '') + '" ' + (extraAttr || ('data-a="' + action + '"')) + '><span class="ps-ic">' + (icon === 'tag' ? PS_TAG : PS_IC[icon]) + '</span><span class="ps-lb">' + label + '</span>' + (red ? '' : '<span class="ps-ch">' + PS_IC.chev + '</span>') + '</button>';
         }
         function openInvLongMenu(id) {
             const p = products.find(x => String(x.id) === String(id));
@@ -9957,6 +10528,7 @@
             else if (kind === 'open') openBagProduct(id);
             else if (kind === 'uopen') openUnitBag(id);
             else if (kind === 'part') managerGate('prodPart', () => addPartialBagProduct(id));
+            else if (kind === 'cat') catAsk([id]);   /* v96 */
             else if (kind === 'whmove') warehouseMoveDialog(id);   /* v84: move stock from warehouse to the shop floor */
             else if (kind === 'del') managerGate('prodDel', () => deleteProduct(id));
         }
@@ -10071,8 +10643,8 @@
         const SYNC_CONFLICT_KEY = 'pos_sync_conflicts';
         let syncConflicts = safeLoad(SYNC_CONFLICT_KEY, []);
         if (!Array.isArray(syncConflicts)) syncConflicts = [];
-        function reportSyncConflict(kind, title, text) {
-            const entry = { id: cloudUuid(), kind, title, text, at: Date.now() };
+        function reportSyncConflict(kind, title, text, extra) {
+            const entry = Object.assign({ id: cloudUuid(), kind, title, text, at: Date.now() }, extra || {});
             syncConflicts.push(entry);
             syncLogAdd(entry);
             safeSave(SYNC_CONFLICT_KEY, syncConflicts);
@@ -10097,21 +10669,23 @@
             st.textContent = !cloudSyncCode ? 'هذا الجهاز غير مربوط بالمزامنة السحابية، فلا توجد أجهزة أخرى للمقارنة.'
                 : last && last.at ? 'آخر فحص تلقائي: ' + new Date(last.at).toLocaleString('ar-LY', { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' — ' + (last.n ? 'وُجد ' + last.n + ' فرق وصُحّح' : 'كل شيء متطابق ✓')
                 : 'لم يكتمل أول فحص تلقائي بعد. يبدأ وحده عندما يكون الجهاز متصلاً.';
-            box.innerHTML = syncLog.length ? syncLog.map(c => '<div class="df-item ' + (c.kind === 'warn' ? '' : 'rej') + '"><div class="df-w"><span>' + new Date(c.at).toLocaleString('ar-LY', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</span>' + (c.seen ? '' : '<span class="df-new">جديد</span>') + '</div><div class="df-t">' + escapeHtml(c.title) + '</div><div class="df-x">' + escapeHtml(c.text) + '</div></div>').join('')
-                : '<p style="color:var(--muted); text-align:center; margin:18px 0;">لا توجد فروق مسجلة على هذا الجهاز</p>';
+            /* v95: the page shows real differences only; the other sync messages stay readable, folded, under them */
+            const real = syncLog.filter(c => c.diff), other = syncLog.filter(c => !c.diff), item = c => '<div class="df-item ' + (c.kind === 'warn' ? '' : 'rej') + '"><div class="df-w"><span>' + new Date(c.at).toLocaleString('ar-LY', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</span>' + (c.seen ? '' : '<span class="df-new">جديد</span>') + '</div><div class="df-t">' + escapeHtml(c.title) + '</div><div class="df-x">' + escapeHtml(c.text) + '</div></div>';
+            box.innerHTML = (real.length ? real.map(item).join('') : '<p style="color:var(--muted); text-align:center; margin:18px 0;">لا توجد فروق بين الأجهزة ✓</p>') +
+                (other.length ? '<details class="df-more"><summary>رسائل المزامنة الأخرى (' + other.length + ')</summary>' + other.map(item).join('') + '</details>' : '');
             document.getElementById('diffs-clear').style.display = syncLog.length ? 'block' : 'none';
             if (markSeen && syncLog.some(c => !c.seen)) { syncLog.forEach(c => { c.seen = 1; }); safeSave(SYNC_LOG_KEY, syncLog); updateAlertRows(); }
         }
         function clearSyncLog() {
             showModal('مسح السجل', 'سيُمسح سجل الفروق من هذا الجهاز فقط. لن تتغير أي فاتورة أو منتج. هل تريد المتابعة؟', false, () => { syncLog = []; safeSave(SYNC_LOG_KEY, syncLog); renderSyncLog(false); updateAlertRows(); });
         }
-        /* the two rows at the top of the More page, and the red dot on its button */
+        /* the two rows at the bottom of the More page, and the red dot on its button */
         function updateAlertRows() {
-            const unseen = syncLog.filter(c => !c.seen).length;
+            const real = syncLog.filter(c => c.diff), unseen = real.filter(c => !c.seen).length;
             const upd = typeof appUpdateReady !== 'undefined' && !!appUpdateReady;
             const set = (id, text, hot) => { const el = document.getElementById(id); if (el) { el.textContent = text; el.classList.toggle('hot', hot); } };
             set('ml-v-upd', upd ? 'يوجد تحديث — اضغط' : 'الإصدار ' + APP_VERSION, upd);
-            set('ml-v-diffs', unseen ? unseen + ' جديد' : (syncLog.length ? String(syncLog.length) : 'لا توجد'), !!unseen);
+            set('ml-v-diffs', unseen ? unseen + ' جديد' : (real.length ? String(real.length) : 'لا توجد'), !!unseen);
             const nav = document.querySelector('.nav-item[onclick*="\'more\'"]');
             if (nav) nav.classList.toggle('nav-dot', upd || !!unseen);
         }
@@ -10125,7 +10699,7 @@
                 ov.className = 'sync-cf-ov';
                 document.body.appendChild(ov);
             }
-            ov.innerHTML = '<div class="sync-cf-box"><div class="sync-cf-head">تغيير من جهاز آخر</div><div class="sync-cf-list">' +
+            ov.innerHTML = '<div class="sync-cf-box"><div class="sync-cf-head">' + (syncConflicts.every(c => c.diff) ? 'فرق بين الأجهزة' : 'تغيير من جهاز آخر') + '</div><div class="sync-cf-list">' +
                 syncConflicts.map(c => '<div class="sync-cf-item ' + (c.kind === 'warn' ? 'warn' : 'rej') + '"><div class="sync-cf-t">' + escapeHtml(c.title) + '</div><div class="sync-cf-x">' + escapeHtml(c.text) + '</div></div>').join('') +
                 '</div><div style="font-size:12.5px; color:var(--muted); text-align:center; margin:4px 0 10px;">تجد هذه الرسائل لاحقاً في: المزيد ← الفروق بين الأجهزة</div><button type="button" class="btn btn-teal" id="sync-cf-ok">فهمت</button></div>';
             ov.querySelector('#sync-cf-ok').addEventListener('click', function () {
@@ -10246,6 +10820,7 @@
             const o = { cashiers, managerPin };
             if (typeof managerName !== 'undefined') o.managerName = managerName;
             if (typeof mgrPass !== 'undefined') o.mgrPass = Object.assign({}, mgrPass);   /* v87 */
+            o.managerPattern = managerPattern || null; o.cats = cats;   /* v96 */
             return o;
         }
         function queueSettingsSync() {
@@ -10276,6 +10851,7 @@
                     cashiers,
                     managerPin,
                     mgrPass: Object.assign({}, mgrPass),   /* v87 */
+                    managerPattern: managerPattern || null, cats: cats,   /* v96 */
                     epoch: cloudUuid(),
                     info: Object.assign({ by: String(activeCashier || ''), at: Date.now() }, restoreInfo || {})
                 },
@@ -10746,6 +11322,8 @@
                     };
                     if (op.payload.managerName !== undefined) upd.managerName = op.payload.managerName || '';
                     if (op.payload.mgrPass && typeof op.payload.mgrPass === 'object') upd.mgrPass = op.payload.mgrPass;   /* v87 */
+                    if (op.payload.managerPattern !== undefined) upd.managerPattern = op.payload.managerPattern;   /* v96 */
+                    if (Array.isArray(op.payload.cats)) upd.cats = op.payload.cats;
                     transaction.set(cloudStateRef, upd, { merge: true });
                 });
                 if (cf) {
@@ -10800,6 +11378,7 @@
                     cashiers: data.cashiers || [],
                     managerPin: data.managerPin || '1234',
                     ...(data.mgrPass ? { mgrPass: data.mgrPass } : {}),
+                    ...(data.managerPattern !== undefined ? { managerPattern: data.managerPattern } : {}), ...(Array.isArray(data.cats) ? { cats: data.cats } : {}),   /* v96 */
                     updatedAt: cloudTs(),
                     schemaVersion: CLOUD_SCHEMA_VERSION,
                     products: cloudFV().delete(),
@@ -11137,6 +11716,8 @@
                     if (data.managerPin) { managerPin = data.managerPin; localStorage.setItem(KEYS.MANAGER_PIN, managerPin); }
                     if (data.managerName !== undefined && typeof applyRemoteManagerName === 'function') applyRemoteManagerName(data.managerName);
                     if (data.mgrPass && typeof applyRemoteMgrPass === 'function') applyRemoteMgrPass(data.mgrPass);   /* v87 */
+                    if (data.managerPattern !== undefined) applyRemotePattern(data.managerPattern);   /* v96 */
+                    if (Array.isArray(data.cats)) applyRemoteCats(data.cats);
                 }
                 const clrBefore = salesClearedAt;
                 applyRemoteSalesClear(data.salesClearedAt);
@@ -11337,7 +11918,7 @@
             const localAll = new Map((await allLocalSales()).map(s => [String(s.id), s]));
             sales.forEach(s => localAll.set(String(s.id), s));
             const pend = cloudPendingSaleIds();
-            const out = { missing: [], diff: [], undeleted: [], gone: [], unsent: [], ok: [] };
+            const out = { missing: [], diff: [], undeleted: [], gone: [], unsent: [], ok: [], remote: Array.from(remote.values()), local: Array.from(localAll.values()) };
             remote.forEach((d, id) => {
                 if (pend.has(id) || (new Date(d.timestamp).getTime() || 0) <= salesClearedAt) return;
                 const l = localAll.get(id);
@@ -11366,39 +11947,116 @@
             c.unsent.filter(free).forEach(s => queueSaleForCloud(s, s.returnedAt ? { noStock: true } : null));
             renderSales();
         }
-        let cloudAutoBusy = false, cloudAutoNext = 0;
-        async function cloudAutoCheck() {
-            if (cloudAutoBusy || !cloudReady || navigator.onLine === false || document.hidden || window.__cloudNetOff || cloudAllPendingOps().length || editingSaleId || Date.now() < cloudAutoNext) return;
+        /* ===== v95: real differences between the phones =====
+           A phone that was offline, or is still receiving or sending, is not "different": it is only late. So a phone compares itself
+           only after it has been connected, with nothing waiting, for 45 seconds, and a difference counts only when the very same
+           difference is still there a minute later. Then it is written down (here and on the manager's phone) and corrected. */
+        let cloudAutoBusy = false, cloudAutoNext = 0, dfSettled = 0;
+        const dfWait = ms => (window.__dfFast ? 250 : ms);
+        function dfCalm() { return cloudReady && navigator.onLine !== false && !document.hidden && !window.__cloudNetOff && !cloudAllPendingOps().length && !editingSaleId; }
+        setInterval(() => { if (!dfCalm()) dfSettled = 0; else if (!dfSettled) dfSettled = Date.now(); }, 2000);
+        document.addEventListener('visibilitychange', () => { dfSettled = 0; });
+        window.addEventListener('offline', () => { dfSettled = 0; });
+        const dfRef = () => cloudDocRef.collection('state').doc('diffs');
+        async function dfCollect(days) {
+            const c = await cloudWithTimeout(cloudCompareSales(days), 60000);
+            const ps = await cloudWithTimeout(cloudProductsCol.get(), 60000);
+            const ns = await cloudWithTimeout(cloudNotesCol.where('closed', '==', false).get(), 60000);
+            const items = [], add = (key, text, day) => items.push({ key, text, day }), T = 'عند بقية الأجهزة ', D = s => localDayKey(saleTimeMs(s));
+            const state = s => s.returnedAt ? 'مرتجعة' : s.debtPaidAt ? 'دين مسدد' : (s.cartDebt || (s.items || []).some(i => i.isDebt || Number(i.partialDebt) > 0)) ? 'فيها دين' : '';
+            const says = s => formatNum(Number(s.total) || 0) + ' د.ل' + (state(s) ? ' (' + state(s) + ')' : '');
+            const name = s => saleLabel(Object.assign({}, s, { total: undefined }));
+            c.diff.forEach(x => { const a = says(x.local), b = says(x.cloud); add('d|' + x.cloud.id + cloudSaleSig(x.local) + cloudSaleSig(x.cloud), name(x.cloud) + ': ' + (a === b ? 'نفس الإجمالي ' + a + '، لكن التفاصيل مختلفة (المنتجات أو الملاحظة أو الخصم)' : 'هنا ' + a + '، ' + T + b), D(x.cloud)); });
+            c.missing.forEach(s => add('m|' + s.id, saleLabel(s) + ': موجودة عند بقية الأجهزة وغير موجودة هنا', D(s)));
+            c.undeleted.forEach(s => add('u|' + s.id, saleLabel(s) + ': محذوفة هنا وموجودة عند بقية الأجهزة', D(s)));
+            c.gone.forEach(s => add('g|' + s.id, saleLabel(s) + ': موجودة هنا ومحذوفة عند بقية الأجهزة', D(s)));
+            c.unsent.forEach(s => add('s|' + s.id, saleLabel(s) + ': موجودة هنا فقط', D(s)));
+            const pInfo = cloudPendingProductInfo(), live = new Set();
+            ps.docs.forEach(d => {
+                const x = d.data() || {}, id = String(d.id); if (x.deleted || x.name === undefined) return;
+                live.add(id); if (pInfo.has(id)) return;
+                const l = products.find(p => String(p.id) === id);
+                if (!l) { add('pm|' + id, 'منتج «' + x.name + '»: موجود عند بقية الأجهزة وغير موجود هنا'); return; }
+                if (l.name !== x.name) add('pn|' + id, 'اسم المنتج: هنا «' + l.name + '»، ' + T + '«' + x.name + '»');
+                RS_FIELDS.forEach(f => { const a = Number(l[f]) || 0, b = Number(x[f]) || 0; if (Math.abs(a - b) > 1e-5) add('p|' + id + f + Math.round((a - b) * 1e4), '«' + l.name + '» ' + RS_FIELD_TEXT[f] + ': هنا ' + formatNum(a) + '، ' + T + formatNum(b)); });
+            });
+            products.forEach(p => { if (!live.has(String(p.id)) && !pInfo.has(String(p.id))) add('pl|' + p.id, 'منتج «' + p.name + '»: موجود هنا وغير موجود عند بقية الأجهزة'); });
+            const notes = ns.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(d => d.kind !== 'notebook'), np = qnPendingNoteIds(), nm = new Map(notes.map(n => [String(n.id), n])), short = x => '«' + String(x || '').replace(/\s+/g, ' ').slice(0, 40) + '»';
+            notes.forEach(n => { const l = quickNotes.find(x => String(x.id) === String(n.id)); if (np.has(String(n.id))) return; if (!l) add('nm|' + n.id, 'ملاحظة سريعة ' + short(n.text) + ': موجودة عند بقية الأجهزة وغير موجودة هنا'); else if (String(l.text || '') !== String(n.text || '')) add('nd|' + n.id, 'ملاحظة سريعة: هنا ' + short(l.text) + '، ' + T + short(n.text)); });
+            quickNotes.forEach(l => { if (!nm.has(String(l.id)) && !np.has(String(l.id))) add('nl|' + l.id, 'ملاحظة سريعة ' + short(l.text) + ': موجودة هنا فقط'); });
+            return { c, ps, notes, items };
+        }
+        /* the sales total of the days that differ, as the statistics page counts it */
+        function dfDays(c, items) {
+            return Array.from(new Set(items.map(x => x.day).filter(Boolean))).sort().slice(-5).map(day => {
+                const pick = l => l.filter(s => localDayKey(saleTimeMs(s)) === day), any = pick(c.remote)[0] || pick(c.local)[0]; if (!any) return '';
+                const from = new Date(saleTimeMs(any)); from.setHours(0, 0, 0, 0); const to = new Date(from); to.setDate(to.getDate() + 1);
+                const sum = l => Number(computeStats(pick(l), from.getTime(), to.getTime(), 1).rev) || 0, a = sum(c.local.filter(s => !deletedSaleIds.has(String(s.id)))), b = sum(c.remote);
+                return Math.abs(a - b) > 1e-6 ? 'إجمالي مبيعات ' + from.toLocaleDateString('ar-LY') + ' في الإحصائيات: هنا ' + formatNum(a) + ' د.ل، عند بقية الأجهزة ' + formatNum(b) + ' د.ل' : '';
+            }).filter(Boolean);
+        }
+        async function cloudAutoCheck(force) {
+            if (cloudAutoBusy || !dfCalm()) return;
+            if (!force && (Date.now() < cloudAutoNext || !dfSettled || Date.now() - dfSettled < dfWait(45000))) return;
             const today = localDayKey(Date.now());
             let since = null, last = null; try { since = localStorage.getItem(CLOUD_OK_SINCE); last = localStorage.getItem(CLOUD_CHECK_DAY); } catch (e) {}
-            if (since && last === today) return;
+            if (!force && since && last === today) return;
             cloudAutoBusy = true; cloudAutoNext = Date.now() + 5 * 60000;
             try {
-                const startedAt = Date.now();
-                const c = await cloudWithTimeout(cloudCompareSales(since ? 3 : 7), 60000);
-                const ps = await cloudWithTimeout(cloudProductsCol.get(), 60000);
-                if (cloudAllPendingOps().length) { cloudAutoNext = Date.now() + 20000; return; }   /* something was sold meanwhile: compare again in a moment */
-                const pInfo = cloudPendingProductInfo(), pd = [];
-                ps.docs.forEach(d => { const x = d.data() || {}, l = products.find(p => String(p.id) === String(d.id)); if (l && !x.deleted && x.name !== undefined && !pInfo.has(String(d.id)) && RS_FIELDS.some(f => Math.abs((Number(l[f]) || 0) - (Number(x[f]) || 0)) > 1e-5)) pd.push(l.name); });
-                await cloudApplyComparison(c);
-                cloudApplyProductDocs(ps.docs.map(d => ({ id: d.id, data: d.data() })), false);
-                if (!since) { try { localStorage.setItem(CLOUD_OK_SINCE, String(startedAt)); } catch (e) {} }
-                try { localStorage.setItem(CLOUD_CHECK_DAY, today); } catch (e) {}
-                const n = c.missing.length + c.diff.length + c.undeleted.length + c.gone.length + c.unsent.length + pd.length;
-                try { localStorage.setItem('pos_cloud_check_last', JSON.stringify({ at: Date.now(), n })); } catch (e) {}
-                if (n) {
-                    const L = [], names = a => a.slice(0, 5).map(x => '\n   • ' + saleLabel(x)).join('') + (a.length > 5 ? '\n   … و' + (a.length - 5) + ' أخرى' : '');
-                    if (c.diff.length) L.push('فواتير كانت تظهر هنا بشكل مختلف (' + c.diff.length + ')، وأصبحت كما في السحابة:' + names(c.diff.map(x => x.cloud)));
-                    if (c.missing.length) L.push('فواتير لم تكن ظاهرة هنا وأُضيفت (' + c.missing.length + '):' + names(c.missing));
-                    if (c.undeleted.length) L.push('فواتير حُذفت هنا فقط ولم يصل حذفها إلى السحابة، فرجعت (' + c.undeleted.length + '):' + names(c.undeleted));
-                    if (c.gone.length) L.push('فواتير محذوفة من جهاز آخر وأُزيلت من هنا (' + c.gone.length + '):' + names(c.gone));
-                    if (c.unsent.length) L.push('فواتير كانت على هذا الجهاز فقط، ويجري رفعها الآن (' + c.unsent.length + '):' + names(c.unsent));
-                    if (pd.length) L.push('منتجات صُحّحت أرقامها حسب السحابة (' + pd.length + '): ' + pd.slice(0, 8).join('، ') + (pd.length > 8 ? '…' : ''));
-                    reportSyncConflict('warn', 'فحص المطابقة: وُجدت فروق وصُحّحت', L.join('\n') + '\nإن كان تغيير أجريته هنا غير ظاهر الآن فأعده.');
+                const startedAt = Date.now(), days = since ? 3 : 7;
+                let x = await dfCollect(days), real = [];
+                if (x.items.length) {
+                    const before = new Set(x.items.map(i => i.key));
+                    await new Promise(r => setTimeout(r, dfWait(60000)));
+                    if (!dfCalm()) { cloudAutoNext = Date.now() + 60000; return; }   /* the connection dropped or something was sold: start again later */
+                    x = await dfCollect(days);
+                    real = x.items.filter(i => before.has(i.key));
                 }
+                if (!dfCalm()) { cloudAutoNext = Date.now() + 20000; return; }
+                const totals = real.length ? dfDays(x.c, real) : [];
+                await cloudApplyComparison(x.c);
+                cloudApplyProductDocs(x.ps.docs.map(d => ({ id: d.id, data: d.data() })), false);
+                if (real.some(i => i.key[0] === 'n')) qnMergeFromCloud(x.notes);
+                if (!since) { try { localStorage.setItem(CLOUD_OK_SINCE, String(startedAt)); } catch (e) {} }
+                try { localStorage.setItem(CLOUD_CHECK_DAY, today); localStorage.setItem('pos_cloud_check_last', JSON.stringify({ at: Date.now(), n: real.length })); } catch (e) {}
+                if (real.length) {
+                    const L = totals.concat(real.map(i => i.text)), show = L.slice(0, 15), fixed = '\n' + (real.some(i => /^pl/.test(i.key)) ? 'صُحّح ما أمكن. المنتج الموجود هنا فقط لم يُحذف، راجعه بنفسك.' : 'صُحّح هذا الجهاز، وأصبح مطابقاً لبقية الأجهزة.');
+                    const text = show.map(z => '• ' + z).join('\n') + (L.length > 15 ? '\n… و' + (L.length - 15) + ' أخرى' : ''), id = cloudUuid();
+                    dfSeenAdd(id);
+                    reportSyncConflict('warn', 'هذا الجهاز كان مختلفاً عن بقية الأجهزة (' + real.length + ')', text + fixed, { diff: 1, src: id });
+                    dfShare({ id, at: Date.now(), dev: SYNC_DEVICE_ID, who: String(activeCashier || ''), n: real.length, text }).catch(e => console.error('Differences share', e));
+                }
+                const sec = document.getElementById('more-sec-diffs'); if (sec && sec.style.display !== 'none') renderSyncLog(true);
+                return real.length;
             } catch (e) { console.error('Daily comparison with the cloud', e); }
             finally { cloudAutoBusy = false; }
         }
+        async function dfShare(entry) {
+            await cloudDb.runTransaction(async tr => {
+                const s = await tr.get(dfRef()), d = s.exists ? s.data() || {} : {};
+                let list = []; try { list = JSON.parse(d.list || '[]'); } catch (e) {}
+                tr.set(dfRef(), { list: JSON.stringify([entry].concat(list).filter(x => Date.now() - x.at < 30 * 86400000).slice(0, 30)) }, { merge: true });
+            });
+        }
+        const DF_SEEN_KEY = 'pos_diff_seen';
+        function dfSeenAdd(id) { const l = safeLoad(DF_SEEN_KEY, []) || []; if (!l.includes(id)) { l.push(id); safeSave(DF_SEEN_KEY, l.slice(-80)); } }
+        let dfFetching = false;
+        async function dfFetch() {   /* the manager's phone also learns about differences found on the other phones */
+            if (dfFetching || !isManagerRole || !cloudReady || !cloudDocRef || navigator.onLine === false || document.hidden) return;
+            dfFetching = true;
+            try {
+                const s = await cloudWithTimeout(dfRef().get(), 30000); let list = [];
+                try { list = JSON.parse(((s.exists ? s.data() : null) || {}).list || '[]'); } catch (e) {}
+                const seen = new Set(safeLoad(DF_SEEN_KEY, []) || []);
+                list.filter(x => x.dev !== SYNC_DEVICE_ID && !seen.has(x.id)).sort((a, b) => a.at - b.at).forEach(x => {
+                    dfSeenAdd(x.id);
+                    reportSyncConflict('warn', 'جهاز «' + (x.who || 'آخر') + '» كان مختلفاً عن بقية الأجهزة (' + x.n + ')', 'في ' + new Date(x.at).toLocaleString('ar-LY', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + '. كلمة «هنا» تعني ذلك الجهاز:\n' + x.text + '\nصُحّح ذلك الجهاز من نفسه.', { diff: 1, src: x.id });
+                });
+            } catch (e) { console.error('Differences list', e); }
+            finally { dfFetching = false; }
+        }
+        setTimeout(dfFetch, 12000); setInterval(dfFetch, 600000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(dfFetch, 5000); });
         setInterval(() => { if (cloudReady) { cloudResendUnsent(); cloudAutoCheck(); } }, 10000);
 
         async function mergeSalesFromCloudIdb(remoteSales) {
@@ -11568,6 +12226,7 @@
                     };
                     if (typeof managerName !== 'undefined' && managerName) st.managerName = managerName;
                     if (typeof mgrPass !== 'undefined') st.mgrPass = Object.assign({}, mgrPass);
+                    st.managerPattern = managerPattern || null; st.cats = cloudClone(cats);   /* v96 */
                     transaction.set(cloudStateRef, st);
                     created = true;
                 }
@@ -12269,6 +12928,8 @@
                 cashiers = imp.cashiers || cashiers;
                 managerPin = imp.managerPin || managerPin;
                 if (imp.mgrPass && typeof imp.mgrPass === 'object') { mgrPass = mgrPassNormalize(imp.mgrPass); saveMgrPassLocal(); }   /* v87 */
+                if (imp.managerPattern !== undefined) applyRemotePattern(imp.managerPattern);   /* v96 */
+                if (Array.isArray(imp.cats)) { cats = catsClean(imp.cats); catMemo = new Map(); safeSave(CATS_KEY, cats); }
                 safeSave(KEYS.PRODUCTS, products);
                 persistSalesAfterImport(importedSales);
                 safeSave(KEYS.LOGS, stockLogs);
@@ -12388,6 +13049,7 @@
                     names.add(n); rep.cashiers++;
                 });
                 if (rep.cashiers) safeSave(KEYS.CASHIERS, cashiers);
+                const catN = cats.length; catsClean(imp.cats || []).forEach(c => { if (!cats.some(x => x.id === c.id || x.name === c.name)) cats.push(c); }); if (cats.length > catN) catsSave(false);   /* v96 */
                 /* stock entries and edit history: the ones this phone does not have */
                 const logKey = l => String(l.id || (l.timestamp + '|' + l.name + '|' + l.qty));
                 const haveLogs = new Set(stockLogs.map(logKey));
@@ -12445,7 +13107,7 @@
                         queueInventoryMutation(np.id, {}, c, {}, { createProduct: c });
                     });
                     toAdd.forEach(s => { if (!inCloud.has(String(s.id))) queueSaleForCloud(s); });
-                    if (rep.cashiers) queueSettingsSync();
+                    if (rep.cashiers || cats.length > catN) queueSettingsSync();
                     addedLogs.forEach(l => queueStockLogForCloud(l));
                     addedEdits.forEach(e => queueEditLogForCloud(e));
                 }
@@ -12717,7 +13379,7 @@
     </script>
     <script>
         /* v91: a new version is downloaded in the background; then a message offers to open it, and it stays in More → «تحديث التطبيق» */
-        var APP_VERSION = 94;   /* always the same number as CACHE_NAME in service-worker.js */
+        var APP_VERSION = 96;   /* always the same number as CACHE_NAME in service-worker.js */
         var appUpdateReady = 0;
         (function () {
             const native = !!(window.posNative && window.posNative.on);   /* the installed APK is updated by a new APK, not by the website */
@@ -13184,7 +13846,7 @@
         /* v52: a tap always counts on the product list, the bottom tabs and popup buttons, even if the page shifts
            under the finger (keyboard opening/closing). Without this the browser can drop the first tap after a swipe. */
         (function () {
-            var SEL = '#product-dropdown .item-row, #product-dropdown .pg-cell, .bottom-nav .nav-item, #modal-buttons-box button';
+            var SEL = '#product-dropdown .item-row, #product-dropdown .pg-cell, #pg-home .pg-cell, .bottom-nav .nav-item, #modal-buttons-box button';
             var cand = null, synth = null;
             document.addEventListener('pointerdown', function (e) {
                 if (e.pointerType === 'mouse') { cand = null; return; }
@@ -13430,6 +14092,7 @@
         function qnNotesForList(q) {
             if (typeof salesDebtFilter !== 'undefined' && salesDebtFilter !== 'all') return [];
             let list = quickNotes.slice();
+            if (fltOn(salesFlt)) list = list.filter(n => noteFlt(n, salesFlt));   /* v96 */
             if (q && q.trim()) list = list.filter(n => matchesSearch(n.text + ' ' + qnFmt(n.ts) + ' ملاحظة سريعة ' + (n.cashier || ''), q));
             return list;
         }
@@ -13502,6 +14165,7 @@
             if (convertingNote) {
                 document.getElementById('note-convert-title').textContent = '📝 تحويل ملاحظة سريعة (' + qnFmt(convertingNote.ts) + ')';
                 document.getElementById('note-convert-text').textContent = convertingNote.text;
+                csSpecial();   /* v96 */
             }
         }
         function cancelNoteConvert() { clearCart(); }
@@ -13899,11 +14563,13 @@
             const close = function () { ov.remove(); undock(); };
             const listEl = ov.querySelector('#bk-rp-list');
             const q = ov.querySelector('#bk-rp-q');
+            let rpFlt = {};
             const draw = function () {
-                const arr = drUnpaidDebts().filter(s => !q.value.trim() || matchesSearch([getSaleDebtorNames(s), s.customerName].filter(Boolean).join(' '), q.value)).slice(0, 40);
+                const arr = drUnpaidDebts().filter(s => saleFlt(s, rpFlt) && !q.value.trim() || matchesSearch([getSaleDebtorNames(s), s.customerName].filter(Boolean).join(' '), q.value)).slice(0, 40);
                 listEl.innerHTML = arr.map(s => { const l = drLabel(s); return '<div class="bk-pick-item" data-id="' + escapeHtml(l.id) + '">' + escapeHtml(drText(l)) + '</div>'; }).join('') || '<div class="bk-pick-item">لا توجد ديون غير مسددة</div>';
             };
             q.addEventListener('input', draw);
+            fltAttach(q, 'debts', () => rpFlt, f => { rpFlt = f; draw(); });   /* v96 */
             draw();
             listEl.addEventListener('click', function (e) {
                 const it = e.target.closest('.bk-pick-item[data-id]');
@@ -14947,13 +15613,15 @@
             const close = function () { ov.remove(); undock(); };
             const listEl = ov.querySelector('#bk-pick-list');
             const q = ov.querySelector('#bk-pick-q');
+            let pkFlt = {};
             const draw = function () {
                 const term = q.value;
                 let arr = term.trim() ? products.filter(p => !p.inactive && matchesSearch(p.name, term)) : getMostSoldProducts(); /* v83: inactive products hidden here too */
-                arr = arr.slice(0, 40);
+                arr = arr.filter(p => prodFlt(p, pkFlt)).slice(0, 40);
                 listEl.innerHTML = arr.map(p => '<div class="bk-pick-item" data-id="' + escapeHtml(String(p.id)) + '">' + escapeHtml(p.name) + '</div>').join('') || '<div class="bk-pick-item">لا توجد نتائج</div>';
             };
             q.addEventListener('input', draw);
+            fltAttach(q, 'pos', () => pkFlt, f => { pkFlt = f; draw(); });   /* v96 */
             draw();
             listEl.addEventListener('click', function (e) {
                 const it = e.target.closest('.bk-pick-item[data-id]');
@@ -15146,7 +15814,7 @@
                 showModal('تم تسجيل السداد', 'تم تسجيل ' + paidNow + ' دين كمسدد، وأُضيف إلى مبيعات وأرباح اليوم.\nإذا كان هناك خطأ يمكنك إلغاء هذا السداد الآن (يحتاج الرقم السري للمدير).', false, doneP);
                 return;
             }
-            const done = () => { if (bkState && bkState.ai && aiOpenCount()) openVoiceSales(true); };   /* v93: back to what is still waiting */
+            const done = () => { if (bkState && bkState.ai && aiOpenCount(aiPage)) openVoiceSales(true, aiPage); };   /* v93: back to what is still waiting */
             done.confirmLabel = 'تم';
             done.cancelLabel = 'إلغاء الاستيراد';
             done.onCancel = bkCancelFlow;
@@ -15975,9 +16643,11 @@
             aiState = (d && d.ai && Array.isArray(d.carts) && Array.isArray(d.entries)) ? { ai: true, carts: d.carts, entries: d.entries } : { ai: true, carts: [], entries: [] };
             return aiState;
         }
+        /* leaving the page after clearing a text = it is deleted */
+        function aiPurgeCleared() { const st = aiLoadDraft(); st.entries.forEach(en => { delete en.bk; delete en.held; delete en.at0; if (!String(en.draft || '').trim()) delete en.draft; }); aiTidy(); }
         function aiTidy() {
             const st = aiLoadDraft();
-            const gone = st.entries.filter(en => !st.carts.some(c => c.entryId === en.id && !c.deleted));
+            const gone = st.entries.filter(en => en.bk === undefined && !en.draft && !st.carts.some(c => c.entryId === en.id && !c.deleted));   /* v95: a cleared text waits for undo */
             if (!gone.length) return;
             st.carts = st.carts.filter(c => !c.deleted && !gone.some(g => g.id === c.entryId));
             st.entries = st.entries.filter(en => !gone.includes(en));
@@ -16038,14 +16708,11 @@
         function aiJobGet(id) { return aiTx('readonly', s => s.get(id)); }
         function aiWaiting() { return aiJobs.filter(j => j.status === 'wait' || j.status === 'err'); }
         function aiRedraw() { aiBadge(); const o = document.getElementById('bk-overlay'); if (o && o._aiDraw) o._aiDraw(); }
-        function aiOpenCount() { return aiWaiting().length + aiLoadDraft().carts.filter(c => !c.deleted).length; }
-        function aiBadge() {
-            const b = document.getElementById('ai-pend');
-            if (!b) return;
-            const n = aiOpenCount();
-            b.style.display = n ? '' : 'none';
-            b.textContent = 'راجع ' + n;
-        }
+        /* v96: a sale belongs to the photo page or to the voice page */
+        let aiPage = 'voice';
+        function aiKind(c) { const e = aiLoadDraft().entries.find(x => x.id === c.entryId); return e && e.kind === 'photo' ? 'photo' : 'voice'; }
+        function aiOpenCount(k) { return aiWaiting().filter(j => !k || (j.kind === 'photo') === (k === 'photo')).length + (k === 'photo' ? aiJobs.filter(j => j.status === 'tray').length : 0) + aiLoadDraft().carts.filter(c => !c.deleted && (!k || aiKind(c) === k)).length; }
+        function aiBadge() { [['ai-pend', 'voice'], ['ph-pend', 'photo']].forEach(x => { const b = document.getElementById(x[0]); if (!b) return; const n = aiOpenCount(x[1]); b.style.display = n ? '' : 'none'; b.textContent = 'راجع ' + n; }); }
         function aiQueueRetry() { aiQWait = 0; aiQErr = null; aiJobs.forEach(j => { if (j.status === 'err') { j.status = 'wait'; j.tries = 0; } }); aiPump(); }
         async function aiPump() {
             await aiJobsLoad();
@@ -16135,7 +16802,7 @@
             const today = localDayKey(d.getTime()) === localDayKey(Date.now());
             return (en.kind === 'photo' ? 'صفحة ' + (en.shown || en.page || 1) + ' — ' : 'تسجيل ') + (today ? '' : d.toLocaleDateString('ar-LY') + ' ') + d.toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }) + (sc.by && sc.by !== activeCashier ? ' — ' + cashierDisplay(sc.by) : '');
         }
-        function aiCanJoin(state, ci) { const all = aiLoadDraft().carts; let j = all.indexOf(state.carts[ci]) - 1; while (j >= 0 && all[j].deleted) j--; return j >= 0 && state.carts.includes(all[j]); }
+        function aiCanJoin(state, ci) { const all = aiLoadDraft().carts; let j = all.indexOf(state.carts[ci]) - 1; while (j >= 0 && (all[j].deleted || aiKind(all[j]) !== aiKind(state.carts[ci]))) j--; return j >= 0 && state.carts.includes(all[j]); }
         /* the lines from here on belong to another customer */
         function aiSplitCart(ci, li) {
             const cart = bkState.carts[ci], all = aiLoadDraft().carts, i = all.indexOf(cart);
@@ -16159,7 +16826,7 @@
         /* joins one sale to the sale before it (index in the full list) */
         function aiJoinCart(i) {
             const st = aiLoadDraft(), from = st.carts[i];
-            let j = i - 1; while (j >= 0 && st.carts[j].deleted) j--;
+            let j = i - 1; while (j >= 0 && (st.carts[j].deleted || (from && aiKind(st.carts[j]) !== aiKind(from)))) j--;
             if (!from || j < 0) return 'لا توجد فاتورة قبلها.';
             const to = st.carts[j];
             if ((to.ov && to.ov.cartItems) || (from.ov && from.ov.cartItems)) return 'إحدى الفاتورتين عُدّلت من السلة، فلا يمكن ضمهما.';
@@ -16278,25 +16945,25 @@
         /* ---------- the assistant's page ---------- */
         const AI_MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
         const AI_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
-        function openVoiceSales(quiet) {
+        function openVoiceSales(quiet, page) {
+            const PH = page === 'photo';
             if (document.getElementById('bk-overlay') || document.getElementById('qn-overlay')) return;
             if (editingSaleId || convertingNote) { showModal('تنبيه', 'أنهِ تعديل الفاتورة أو تحويل الملاحظة أولاً.', false, () => {}); return; }
-            if (!aiKey() && !aiOpenCount()) { showModal('المساعد الصوتي', 'المساعد غير مفعّل بعد على هذا الجهاز.\nيضيف المدير مفتاح Gemini من: المزيد ← المساعد الصوتي.', false, () => {}); return; }
-            aiLoadDraft();
+            if (!aiKey() && !aiOpenCount(PH ? 'photo' : 'voice')) { showModal(PH ? 'صور المبيعات' : 'المساعد الصوتي', 'المساعد غير مفعّل بعد على هذا الجهاز.\nيضيف المدير مفتاح Gemini من: المزيد ← المساعد الصوتي.', false, () => {}); return; }
+            aiLoadDraft(); aiPage = PH ? 'photo' : 'voice';
             const ov = document.createElement('div');
-            ov.id = 'bk-overlay'; ov.className = 'qn-overlay';
-            ov.innerHTML = '<div class="qn-box ai-box"><div class="ai-head"><div class="qn-title">المساعد</div><button type="button" class="btn btn-red ai-close" id="ai-close">إغلاق</button></div>' +
-                '<div class="ai-list" id="ai-list"></div><div class="ai-msg" id="ai-msg" aria-live="polite"></div>' +
-                '<div class="ai-type" id="ai-type" style="display:none;"><textarea id="ai-text" placeholder="اكتب البيع كما تقوله"></textarea><button type="button" class="btn btn-teal" id="ai-send">فهم النص</button></div>' +
-                '<div class="ai-type" id="ai-ph" style="display:none;"><button type="button" class="btn btn-teal" data-p="cam">الكاميرا</button><button type="button" class="btn btn-teal" data-p="gal">من المعرض</button></div>' +
-                '<div class="ai-microw"><button type="button" class="ai-side" id="ai-kb">اكتب</button><button type="button" class="ai-mic" id="ai-mic" aria-label="ابدأ الكلام">' + AI_MIC + '</button><button type="button" class="ai-side" id="ai-pic">صورة</button></div>' +
+            ov.id = 'bk-overlay'; ov.className = 'qn-overlay ai-full' + (PH ? ' ai-photo' : '');
+            ov.innerHTML = '<div class="qn-box ai-box"><div class="ai-head"><div class="qn-title">' + (PH ? 'صور المبيعات' : 'البيع بالصوت') + '</div><button type="button" class="btn btn-red ai-close" id="ai-close">إغلاق</button></div>' +
+                '<div class="ai-two" id="ai-ph"' + (PH ? '' : ' style="display:none;"') + '><button type="button" class="btn btn-teal" data-p="cam">الكاميرا</button><button type="button" class="btn" data-p="gal">من المعرض</button></div><div class="ai-list" id="ai-list"></div><div class="ai-msg" id="ai-msg" aria-live="polite"></div>' +
+                '<div class="ai-type" id="ai-type" style="display:none;"><textarea id="ai-text" placeholder="اكتب البيع كما تقوله"></textarea><button type="button" class="qn-x" id="ai-text-x"></button><button type="button" class="btn btn-teal" id="ai-send">فهم النص</button></div>' +
+                                '<div class="ai-microw"' + (PH ? ' style="display:none;"' : '') + '><button type="button" class="ai-mic" id="ai-mic" aria-label="ابدأ الكلام">' + AI_MIC + '</button><div class="ai-under">اضغط وتكلم، أو <button type="button" id="ai-kb">اكتب البيع</button></div></div>' +
                 '<div class="qn-btns" id="ai-foot"></div><input type="file" id="ai-cam" accept="image/*" capture="environment" hidden><input type="file" id="ai-gal" accept="image/*" multiple hidden></div>';
             document.body.appendChild(ov);
             const undock = qnDock(ov), $ = id => ov.querySelector('#' + id);
             let trayDay = '', mode = 'idle', dead = false, saving = 0, player = null, playing = '';
             const say = (t, bad) => { const m = $('ai-msg'); m.textContent = t || ''; m.classList.toggle('bad', !!bad); };
             const hush = () => { if (player) { try { player.pause(); } catch (e) {} player = null; } playing = ''; };
-            const closeNow = () => { dead = true; hush(); if (aiRec) { const R = aiRec; aiRec = null; try { R.mr.stop(); } catch (e) {} aiReleaseMic(R); } aiSaveDraft(); ov.remove(); undock(); };
+            const closeNow = () => { aiPurgeCleared(); dead = true; hush(); if (aiRec) { const R = aiRec; aiRec = null; try { R.mr.stop(); } catch (e) {} aiReleaseMic(R); } aiSaveDraft(); ov.remove(); undock(); };
             ov._bkClose = closeNow;
             ov._aiDraw = draw;
             $('ai-close').onclick = async () => { if (mode === 'rec') await stop(); closeNow(); };   /* closing while speaking keeps what was said */
@@ -16311,7 +16978,7 @@
             }
             async function start() {
                 if (mode !== 'idle') return;
-                hush(); mode = 'open'; $('ai-type').style.display = 'none'; $('ai-ph').style.display = 'none';
+                hush(); mode = 'open'; $('ai-type').style.display = 'none';
                 try {
                     const R = await aiStartRecording((lv, s) => { if (mode !== 'rec') return; $('ai-mic').style.boxShadow = '0 0 0 ' + Math.round(4 + lv * 18) + 'px rgba(213,54,55,.22)'; say('أسمعك… ' + Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') + ' — اضغط عندما تنتهي'); }, () => stop());
                     if (dead) { try { R.mr.stop(); } catch (e) {} aiReleaseMic(R); return; }
@@ -16343,12 +17010,28 @@
                 try { await aiJobAdd({ id: cloudUuid(), kind: 'text', at: Date.now(), by: activeCashier, status: 'wait', text }); say(''); aiPump(); }
                 catch (e) { say('تعذّر الحفظ على الهاتف. أعد المحاولة.', true); }
             }
+            /* v95: X clears the text and the sale made from it; the same button then brings both back, until something new is written */
+            function clearText(en) {
+                if (!en || aiJobs.some(j => j.id === en.id && j.status === 'wait')) return;
+                const st = aiLoadDraft(), a = document.activeElement; if (a && a.classList.contains('ai-tx')) a.blur();
+                ov._late = false;
+                if (en.bk === undefined) {
+                    const mine = st.carts.filter(c => c.entryId === en.id && !c.deleted);
+                    en.bk = en.text; en.held = mine; en.at0 = st.carts.indexOf(mine[0]); en.text = ''; delete en.draft;
+                    st.carts = st.carts.filter(c => c.entryId !== en.id);
+                } else {
+                    en.text = en.bk; st.carts.splice(Math.min(Math.max(en.at0, 0), st.carts.length), 0, ...(en.held || []));
+                    delete en.bk; delete en.held; delete en.at0;
+                }
+                aiSaveDraft(); draw();
+            }
             async function reread(en, text) {
                 const was = en.text;
+                if (!aiLoadDraft().carts.some(c => c.entryId === en.id && !c.deleted)) { const s0 = aiLoadDraft(); s0.entries = s0.entries.filter(x => x !== en); aiSaveDraft(); }   /* written again from nothing: a plain waiting text */
                 try {
                     if (aiJobs.some(j => j.id === en.id)) await aiJobSet(en.id, { status: 'wait', kind: 'text', text, fixed: 1, tries: 0 });
                     else await aiJobAdd({ id: en.id, kind: 'text', at: en.at, by: en.by, status: 'wait', text, fixed: 1 });
-                    if (aiPhrase(was) !== aiPhrase(text)) { aiLearn.examples.push({ t: was.slice(0, 300), out: 'the seller really said: ' + text.slice(0, 300), at: Date.now() }); aiSaveLearn(); }
+                    if (was && aiPhrase(was) !== aiPhrase(text)) { aiLearn.examples.push({ t: was.slice(0, 300), out: 'the seller really said: ' + text.slice(0, 300), at: Date.now() }); aiSaveLearn(); }
                     aiQWait = 0; aiPump();
                 } catch (e) { say('تعذّر الحفظ على الهاتف. أعد المحاولة.', true); }
                 draw();
@@ -16360,7 +17043,6 @@
                 let batch = (aiJobs.find(j => j.status === 'tray') || {}).batch || Date.now();
                 let page = aiJobs.filter(j => j.batch === batch).reduce((m, j) => Math.max(m, j.page || 0), 0);
                 const seen = safeLoad(AI_SEEN_KEY, []) || []; let dup = 0, bad = 0;
-                $('ai-ph').style.display = 'none';
                 say('جاري تجهيز الصور…');
                 for (const f of list) {
                     try {
@@ -16375,12 +17057,11 @@
             }
             $('ai-cam').onchange = e => { addPhotos(e.target.files).finally(() => { e.target.value = ''; }); };
             $('ai-gal').onchange = e => { addPhotos(e.target.files).finally(() => { e.target.value = ''; }); };
-            $('ai-ph').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { $('ai-ph').style.display = 'none'; $(b.dataset.p === 'cam' ? 'ai-cam' : 'ai-gal').click(); } };
-            $('ai-pic').onclick = () => { if (mode !== 'idle') return; $('ai-type').style.display = 'none'; const t = $('ai-ph'); t.style.display = t.style.display === 'none' ? 'flex' : 'none'; };
+            $('ai-ph').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { $(b.dataset.p === 'cam' ? 'ai-cam' : 'ai-gal').click(); } };
             function trayHtml(tray) {
                 return '<div class="ai-entry"><div class="ai-top"><b>صفحات للقراءة (' + tray.length + ')</b></div><div class="ai-tray">' + tray.map((j, i) =>
                     '<div class="ai-pg" data-e="' + j.id + '"><span class="ai-pn">' + (i + 1) + '</span><img alt="صفحة ' + (i + 1) + '" src="' + j.thumb + '" data-a="photo"><div><button type="button" data-a="up" aria-label="قدّمها"' + (i ? '' : ' disabled') + '>→</button><button type="button" data-a="pdel" aria-label="حذف">✕</button><button type="button" data-a="down" aria-label="أخّرها"' + (i < tray.length - 1 ? '' : ' disabled') + '>←</button></div></div>').join('') + '</div>' +
-                    '<div class="ai-ed"><button type="button" data-a="more">+ صفحة أخرى بالكاميرا</button></div><label class="ai-day">تاريخ هذه المبيعات <input type="date" id="ai-day" max="' + aiYmd(Date.now()) + '" value="' + (trayDay || aiYmd(Date.now())) + '"></label></div>';
+                    '<label class="ai-day">تاريخ هذه المبيعات <input type="date" id="ai-day" max="' + aiYmd(Date.now()) + '" value="' + (trayDay || aiYmd(Date.now())) + '"></label></div>';
             }
             function draw() {
                 if (dead) return;
@@ -16392,36 +17073,38 @@
                 const v = view();
                 const tm = t => new Date(t).toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' });
                 let n = 0, h = '';
-                st.entries.forEach(en => {
+                st.entries.filter(en => (en.kind === 'photo') === PH).forEach(en => {
                     const cs = v.carts.filter(cv => st.carts[cv.ci].entryId === en.id), first = st.carts.findIndex(c => c.entryId === en.id && !c.deleted), busy = aiJobs.some(j => j.id === en.id && j.status === 'wait');
                     const ph = en.kind === 'photo', job = aiJobs.find(j => j.id === en.id);
                     const sum = cs.reduce((a, cv) => a + cv.total, 0), chk = cs.reduce((a, cv) => a + cv.lines.filter(l => l.status !== 'ok').length, 0);
-                    const canJoin = !ph && first > 0 && st.carts.slice(0, first).some(c => !c.deleted);
-                    h += '<div class="ai-entry" data-e="' + escapeHtml(en.id) + '"><div class="ai-top"><b>' + (ph ? 'صفحة ' + (en.shown || en.page || 1) : 'تسجيل ' + tm(en.at)) + '</b>' + (en.by && en.by !== activeCashier ? '<small>' + escapeHtml(cashierDisplay(en.by)) + '</small>' : '') + (busy ? '<small>جاري الفهم من جديد…</small>' : '') + '<span class="ai-sum">' + cs.length + ' فاتورة — ' + formatNum(sum) + ' د.ل</span></div>' +
-                        (ph ? (en.ignored && en.ignored.length ? '<div class="ai-ign">سطور ليست بيعاً: ' + escapeHtml(en.ignored.join(' · ')) + '</div>' : '') + (en.drawn === 0 && cs.length > 1 ? '<div class="ai-ign" style="color:#b45f06;">لم أجد خطوطاً تفصل بين الزبائن في هذه الصفحة، فاعتبرت كل سطر فاتورة.</div>' : '') : '<div class="ai-said"><textarea rows="1" class="ai-tx" aria-label="ما سمعته">' + escapeHtml(en.text) + '</textarea></div>') +
-                        '<div class="ai-ed">' + (job && job.kind !== 'photo' && job.sec ? '<button type="button" data-a="play">' + (playing === en.id ? '■ إيقاف' : '▶ استمع') + '</button>' : '') + (ph && job ? '<button type="button" data-a="photo">الصورة</button><button type="button" data-a="page">اقرأها من جديد</button>' : '') + (ph ? '' : '<button type="button" data-a="again" style="display:none;">أعد الفهم بعد تصحيح النص</button>') + (cs.length && !busy ? '<button type="button" data-a="rev">' + (ph ? 'راجع الصفحة' : 'تعديل') + '</button>' : '') + (canJoin ? '<button type="button" data-a="join">نفس الفاتورة السابقة</button>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div>';
-                    if (ph) { h += '<div class="ai-pgs">' + (chk ? '<span class="w">' + chk + ' سطر يحتاج مراجعة</span>' : '<span class="k">كل الأسطر واضحة ✓</span>') + '</div>'; n += cs.length; }
+                    const canJoin = !ph && first > 0 && st.carts.slice(0, first).some(c => !c.deleted && aiKind(c) === 'voice');
+                    h += '<div class="ai-entry" data-e="' + escapeHtml(en.id) + '"><div class="ai-top"><b>' + (ph ? 'صفحة ' + (en.shown || en.page || 1) : cs.length === 1 ? 'زبون ' + (n + 1) : 'تسجيل') + '</b>' + (ph ? '' : '<small>' + tm(en.at) + '</small>') + (en.by && en.by !== activeCashier ? '<small>' + escapeHtml(cashierDisplay(en.by)) + '</small>' : '') + (busy ? '<small>جاري الفهم من جديد…</small>' : '') + '<span class="ai-sum">' + (cs.length ? (cs.length > 1 || ph ? cs.length + ' فاتورة — ' : '') + formatNum(sum) + ' د.ل' : '') + '</span></div>' +
+                        (ph ? (en.ignored && en.ignored.length ? '<div class="ai-ign">سطور ليست بيعاً: ' + escapeHtml(en.ignored.join(' · ')) + '</div>' : '') + (en.drawn === 0 && cs.length > 1 ? '<div class="ai-ign" style="color:#b45f06;">لم أجد خطوطاً تفصل بين الزبائن في هذه الصفحة، فاعتبرت كل سطر فاتورة.</div>' : '') : '<div class="ai-said"><textarea rows="1" class="ai-tx" aria-label="ما سمعته"' + (en.bk !== undefined || en.draft ? ' placeholder="اكتب البيع من جديد"' : '') + '>' + escapeHtml(en.draft || en.text) + '</textarea>' + (busy ? '' : '<button type="button" class="qn-x' + (en.bk !== undefined ? ' undo' : '') + '" data-a="x" aria-label="' + (en.bk !== undefined ? 'تراجع' : 'مسح النص') + '">' + (en.bk !== undefined ? QN_ICON_UNDO : QN_ICON_X) + '</button>') + '</div>' + (en.bk !== undefined ? '<div class="ai-gone">مُسح النص وفاتورته. اضغط زر التراجع لإرجاعهما.</div>' : '')) +
+                        '';
+                    if (ph) { h += '<div class="ai-pgs">' + (chk ? '<span class="w">' + chk + ' سطر يحتاج مراجعة</span>' : cs.length ? '<span class="k">كل الأسطر واضحة ✓</span>' : '') + '</div>'; n += cs.length; }
                     else cs.forEach(cv => { n++; const its = cv.edited ? cv.items.map(it => ({ st: 'ok', it })) : cv.lines.reduce((a, lv) => a.concat(lv.items.length ? lv.items.map(it => ({ st: lv.status, it })) : [{ st: 'bad', raw: lv.ln.raw }]), []);
-                        h += '<div class="ai-sale"><div class="ai-sh"><b>فاتورة ' + n + '</b><b>' + formatNum(cv.total) + ' د.ل</b></div>' + its.map(x => '<div class="ai-it st-' + x.st + '">' + (x.it ? '<span>' + escapeHtml(x.it.name) + ' <small>× ' + formatNum(x.it.qty) + ' ' + bkUnit(x.it) + '</small></span><b>' + (x.it.isFree ? 'مجاني' : formatNum(x.it.total)) + '</b>' : '<span>لم أفهم: ' + escapeHtml(x.raw) + '</span>') + '</div>').join('') + '</div>'; });
+                        h += '<div class="ai-sale">' + (cs.length > 1 ? '<div class="ai-sh"><b>زبون ' + n + '</b><b>' + formatNum(cv.total) + ' د.ل</b></div>' : '') + its.map(x => '<div class="ai-it st-' + x.st + '">' + (x.it ? '<span>' + escapeHtml(x.it.name) + ' <small>× ' + formatNum(x.it.qty) + ' ' + bkUnit(x.it) + '</small></span><b>' + (x.it.isFree ? 'مجاني' : formatNum(x.it.total)) + '</b>' : '<span>لم أفهم: ' + escapeHtml(x.raw) + '</span>') + '</div>').join('') + '</div>'; });
+                    /* v96: always the same row, in the same order: edit, extras, delete */
+                    h += '<div class="ai-ed">' + (cs.length && !busy ? '<button type="button" data-a="rev">' + (ph ? 'راجع الصفحة' : 'تعديل') + '</button>' : '') + (ph ? '' : '<button type="button" data-a="again" style="' + (en.draft ? '' : 'display:none;') + '">أعد الفهم</button>') + (job && job.kind !== 'photo' && job.sec ? '<button type="button" data-a="play">' + (playing === en.id ? 'إيقاف' : 'استمع') + '</button>' : '') + (ph && job ? '<button type="button" data-a="photo">الصورة</button><button type="button" data-a="page">أعد القراءة</button>' : '') + (canJoin ? '<button type="button" data-a="join">ضمّ للسابق</button>' : '') + (chk && !ph ? '<span class="ai-chk">تأكد</span>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div>';
                     h += '</div>';
                 });
-                const wait = aiWaiting().filter(j => !st.entries.some(e => e.id === j.id)), tray = aiJobs.filter(j => j.status === 'tray');
+                const wait = aiWaiting().filter(j => (j.kind === 'photo') === PH && !st.entries.some(e => e.id === j.id)), tray = PH ? aiJobs.filter(j => j.status === 'tray') : [];
                 if (wait.length && aiQErr) h += '<div class="ai-qerr">' + escapeHtml(AI_QERR[aiQErr.kind] || AI_ERR[aiQErr.kind] || AI_ERR.other) + ' <button type="button" data-a="qretry">أعد المحاولة الآن</button></div>';
                 wait.forEach(j => {
                     const bad = j.status === 'err';
                     h += '<div class="ai-entry ai-w" data-e="' + escapeHtml(j.id) + '"><div class="ai-top"><b>' + (j.kind === 'photo' ? 'صفحة ' + j.page : 'تسجيل ' + tm(j.at)) + '</b><small class="' + (bad ? 'bad' : '') + '">' + (bad ? (j.err === 'none' ? (j.kind === 'photo' ? 'لم أجد مبيعات في هذه الصورة' : 'لم أجد فيه بيعاً' + (j.text ? ': «' + escapeHtml(j.text) + '»' : '')) : 'تعذّر فهمه') : aiBusyId === j.id ? (j.kind === 'photo' ? 'جاري القراءة…' : 'جاري الفهم…') : 'محفوظ، بانتظار الفهم') + '</small></div><div class="ai-ed">' + (j.sec ? '<button type="button" data-a="play">' + (playing === j.id ? '■ إيقاف' : '▶ استمع') + '</button>' : '') + (j.kind === 'photo' ? '<button type="button" data-a="photo">الصورة</button>' : '') + (bad ? '<button type="button" data-a="retry">أعد المحاولة</button>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div></div>';
                 });
                 if (tray.length) h += trayHtml(tray);
-                box.innerHTML = h || '<div class="ai-hint"><b>قل البيع كما تتكلم عادة</b><br>مثال: «خمسة المراعي، سبعة حقة قطط بروستار ملون، خمستاشر زبادي»<br><br><b>وقت الزحمة:</b> سجّل زبوناً بعد زبون دون انتظار، وراجعها كلها لاحقاً.<br><br>لديك مبيعات مكتوبة على ورق؟ اضغط <b>«صورة»</b>.</div>';
+                box.innerHTML = h || (PH ? '<div class="ai-hint"><b>صوّر صفحات المبيعات المكتوبة</b><br>في كل سطر: المبلغ، ثم اسم المنتج، ثم القروش الزائدة إن وجدت.<br>ارسم خطاً بعد كل زبون، ورقّم الصفحات.</div>' : '<div class="ai-hint"><b>قل البيع كما تتكلم عادة</b><br>مثال: «خمسة المراعي، سبعة حقة قطط بروستار ملون، خمستاشر زبادي»<br><br>للزبون التالي قل «فاتورة جديدة»، أو سجّل من جديد.<br><b>وقت الزحمة:</b> سجّل زبوناً بعد زبون، وراجعها لاحقاً.</div>');
                 box.scrollTop = keep;
-                box.querySelectorAll('.ai-tx').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }; fit(); t.addEventListener('input', () => { fit(); const e = t.closest('.ai-entry'), en = st.entries.find(x => x.id === e.dataset.e); e.querySelector('[data-a="again"]').style.display = en && t.value.trim() && t.value.trim() !== en.text.trim() ? '' : 'none'; }); });
+                box.querySelectorAll('.ai-tx').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }; fit(); t.addEventListener('input', () => { fit(); const e = t.closest('.ai-entry'), en = st.entries.find(x => x.id === e.dataset.e); if (en && (en.bk !== undefined || en.draft !== undefined)) { if (en.bk !== undefined) { delete en.bk; delete en.held; delete en.at0; const u = e.querySelector('[data-a="x"]'), g = e.querySelector('.ai-gone'); if (u) { u.classList.remove('undo'); u.innerHTML = QN_ICON_X; u.setAttribute('aria-label', 'مسح النص'); } if (g) g.remove(); } en.draft = t.value; aiSaveDraft(); } e.querySelector('[data-a="again"]').style.display = en && t.value.trim() && t.value.trim() !== en.text.trim() ? '' : 'none'; }); });
                 badgeFoot();
             }
-            function view() { const st = aiLoadDraft(); return st.carts.length ? bkCompute(st) : { carts: [], bad: 0, warn: 0, invoices: 0, total: 0 }; }
+            function view() { const st = aiLoadDraft(); if (!st.carts.length) return { carts: [], bad: 0, warn: 0, invoices: 0, total: 0 }; const v = bkCompute(st); v.carts = v.carts.filter(cv => (aiKind(st.carts[cv.ci]) === 'photo') === PH); return v; }
             function busyCart(c) { return aiJobs.some(j => j.id === c.entryId && j.status === 'wait'); }
             function ready(v) { return v.carts.filter(cv => cv.items.length && (cv.edited || cv.lines.every(l => l.status === 'ok'))).map(cv => aiLoadDraft().carts[cv.ci]).filter(c => !busyCart(c)); }
             function badgeFoot() {
-                const foot = $('ai-foot'), v = view(), tray = aiJobs.filter(j => j.status === 'tray');
+                const foot = $('ai-foot'), v = view(), tray = PH ? aiJobs.filter(j => j.status === 'tray') : [];
                 foot.innerHTML = '';
                 const btn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = t; b.onclick = fn; foot.appendChild(b); };
                 if (mode !== 'idle') return;
@@ -16430,10 +17113,10 @@
                 const ok = ready(v), all = v.carts.filter(cv => !busyCart(aiLoadDraft().carts[cv.ci])).length;
                 if (!all) return;
                 if (ok.length) { const sum = v.carts.filter(cv => ok.includes(aiLoadDraft().carts[cv.ci])).reduce((a, cv) => a + cv.total, 0); btn((ok.length === all ? 'تأكيد' : 'أكّد الجاهزة') + ' (' + ok.length + ') — ' + formatNum(sum) + ' د.ل', 'btn-teal', () => { useState(ok); bkRender(); bkConfirm(); }); }
-                btn(ok.length === all ? 'تعديل' : 'راجع الباقي (' + (all - ok.length) + ')', 'btn-orange', () => { useState(ok.length === all ? null : aiLoadDraft().carts.filter(c => !c.deleted && !busyCart(c) && !ok.includes(c))); bkShowReview(); });
+                if (ok.length < all) btn('راجع الباقي (' + (all - ok.length) + ')', 'btn-orange', () => { useState(ok.length === all ? null : aiLoadDraft().carts.filter(c => !c.deleted && (aiKind(c) === 'photo') === PH && !busyCart(c) && !ok.includes(c))); bkShowReview(); });
             }
             /* the review works on the chosen sales; the others stay in the list */
-            function useState(list) { hush(); const st = aiLoadDraft(); bkState = { ai: true, carts: (list || st.carts.filter(c => !c.deleted && !busyCart(c))).slice() }; bkText = ''; bkOpenedAt = new Date(); bkFilter = 'all'; bkIgnOpen = false; bkReviewed = false; bkWhAsked = false; }
+            function useState(list) { hush(); const st = aiLoadDraft(); bkState = { ai: true, carts: (list || st.carts.filter(c => !c.deleted && (aiKind(c) === 'photo') === PH && !busyCart(c))).slice() }; bkText = ''; bkOpenedAt = new Date(); bkFilter = 'all'; bkIgnOpen = false; bkReviewed = false; bkWhAsked = false; }
             async function readPages() {
                 const tray = aiJobs.filter(j => j.status === 'tray');
                 const seen = safeLoad(AI_SEEN_KEY, []) || [], today = aiYmd(Date.now()), day = trayDay && trayDay < today ? trayDay : today;
@@ -16457,7 +17140,8 @@
                     try { const j = await aiJobGet(id); if (dead || !j || !j.data) return; player = new Audio('data:audio/wav;base64,' + j.data); playing = id; player.onended = () => { hush(); draw(); }; await player.play(); } catch (er) { hush(); say('تعذّر تشغيل التسجيل.', true); }
                     draw(); return;
                 }
-                if (mode !== 'idle') return;
+                if (mode !== 'idle' && act !== 'del' && act !== 'x') { say('اضغط زر الميكروفون لإنهاء التسجيل أولاً.', true); return; }   /* v95: never silent */
+                if (act === 'x') { clearText(ent); return; }
                 if (act === 'rev') { useState(st.carts.filter(c => c.entryId === id && !c.deleted)); bkShowReview(); return; }
                 if (act === 'del') { const ph = (ent || aiJobs.find(j => j.id === id) || {}).kind === 'photo'; showModal('حذف', 'هل تريد حذف ' + (ph ? 'هذه الصفحة' : 'هذا التسجيل') + ' وما فُهم منه؟ لم يُحفظ كبيع بعد.', false, () => { const s2 = aiLoadDraft(); s2.carts = s2.carts.filter(c => c.entryId !== id); s2.entries = s2.entries.filter(x => x.id !== id); if (playing === id) hush(); aiJobDelete(id); aiSaveDraft(); draw(); }); }
                 else if (act === 'again') { const t = holder.querySelector('.ai-tx').value.trim(); if (t && ent) { ov._late = false; ent.pendingText = 1; reread(ent, t); } }
@@ -16474,11 +17158,12 @@
                 }
             });
             $('ai-mic').onclick = () => { if (mode === 'rec') stop(); else if (mode === 'idle') start(); };
-            $('ai-kb').onclick = () => { if (mode !== 'idle') return; $('ai-ph').style.display = 'none'; const t = $('ai-type'); t.style.display = t.style.display === 'none' ? 'flex' : 'none'; if (t.style.display === 'flex') $('ai-text').focus(); };
-            $('ai-send').onclick = () => { const t = $('ai-text').value.trim(); if (!t || mode !== 'idle') return; $('ai-text').value = ''; $('ai-type').style.display = 'none'; sendText(t); };
+            $('ai-kb').onclick = () => { if (mode !== 'idle') return; const t = $('ai-type'); t.style.display = t.style.display === 'none' ? 'flex' : 'none'; if (t.style.display === 'flex') $('ai-text').focus(); };
+            qnAttachClear($('ai-text-x'), $('ai-text'));
+            $('ai-send').onclick = () => { const t = $('ai-text').value.trim(); if (!t || mode !== 'idle') return; $('ai-text').value = ''; $('ai-text').dispatchEvent(new Event('input')); $('ai-type').style.display = 'none'; sendText(t); };
             draw();
             aiJobsLoad().then(() => { if (!dead) draw(); aiPump(); });
-            if (!quiet && aiKey()) start();   /* the same tap that opened the page starts listening */
+            if (!PH && !quiet && aiKey()) start();   /* the same tap that opened the page starts listening */
         }
         window.openVoiceSales = openVoiceSales;
         const AI_QERR = {
