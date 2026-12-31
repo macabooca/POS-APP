@@ -999,6 +999,7 @@
         body.home4.cs-up .ai-fab, body.home4.cs-up .ai-pend, body.home4.cs-up .quick-sale-btn { visibility: hidden; } body.home4.pos-active { padding-bottom: 290px; } body.home4.pos-active.panel-open { padding-bottom: 12px; }
         html[data-theme="dark"] .iv-chips button:not(.on), html[data-theme="dark"] #home-chips button:not(.on), html[data-theme="dark"] .sh-x { background: #243749; color: #c4d3de; } html[data-theme="dark"] body.home4 #cart-card { background: #1d3a3e; border-color: #2b5257; } html[data-theme="dark"] body.home4 #cs-head { color: #9fdcdc; } html[data-theme="dark"] .iv-m { background: #2a3d4c; } html[data-theme="dark"] .iv-s.s-ok { color: #7ccf83; } html[data-theme="dark"] .iv-s.s-lo, html[data-theme="dark"] .ai-chk { color: #ffb15c; } html[data-theme="dark"] .iv-s.s-red, html[data-theme="dark"] .iv-s.s-no { color: #ff8a80; } html[data-theme="dark"] .flt-bar button:not(.all) { background: #1d4a4d; color: #b6e6e6; }
         .modal-box.modal-pf .pf-extras .pf-x { background: var(--card-bg); border: 1px solid var(--border-color); padding: 0; color: var(--teal-primary); } .modal-box.modal-pf .pf-extras .pf-x-add { border: 1.5px dashed var(--teal-primary); }
+        .ai-sr { border-bottom: 1px solid #e3ecef; padding: 8px 2px; font-size: 14px; } .ai-sr > div { display: flex; gap: 6px; align-items: center; } .ai-sr > div > b:last-child { margin-inline-start: auto; } .ai-sr .ok { color: #2e7d32; } .ai-sr .no { color: #c62828; } .ai-sr small { display: block; color: var(--muted); font-size: 12px; line-height: 1.7; } html[data-theme="dark"] .ai-sr { border-color: #2a3d4c; } html[data-theme="dark"] .ai-sr .ok { color: #7ccf83; } html[data-theme="dark"] .ai-sr .no { color: #ff8a80; }
         /* v96: the cloud circle never covers the shift button; the header stays on one line */
         .app-header { padding-left: 48px; }
         @media (max-width: 430px) { .app-header { gap: 6px; padding-left: 47px; } .header-text { font-size: 13px; } .header-cashier { gap: 5px; } .header-icon, .header-icon svg { width: 22px; height: 22px; } .pill-btn { font-size: 10.5px; padding: 8px 5px; gap: 3px; } .pill-btn svg { width: 12px; height: 12px; } }
@@ -1006,6 +1007,39 @@
         html[data-theme="dark"] .form-label { color: #a9bac8; }
         .cloud-dot { top: calc(18px + env(safe-area-inset-top, 0px)); }
         @media (max-width: 380px) { .inv-head-r .btn-add-new-product { font-size: 13px !important; padding: 11px 9px !important; } }
+        /* v98: the filter button lives inside the search box, and only while searching or while a filter is on */
+        .flt-row { position: relative; } .flt-row .flt-b { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; min-height: 0; border: none; border-radius: 10px; background: transparent; color: var(--teal-primary); display: none; z-index: 2; } .flt-row:focus-within .flt-b, .flt-row.has .flt-b, .flt-row.txt .flt-b { display: flex; } .flt-row .flt-b.on { background: #dff0f0; color: #0d5a5d; } .flt-row:focus-within input, .flt-row.has input, .flt-row.txt input { padding-left: 50px !important; }
+        .flt-bar { gap: 6px; margin: 0 0 8px; } .flt-bar button { padding: 5px 10px; font-size: 12.5px; }
+        .flt-sh .sh-h { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; } .flt-sh .sh-h b { grid-column: 2; grid-row: 1; text-align: center; } .flt-sh .sh-x { grid-column: 3; grid-row: 1; justify-self: end; } .flt-clr { grid-column: 1; grid-row: 1; justify-self: start; border: none; background: none; color: #d32f2f; font-family: inherit; font-size: 15px; font-weight: 700; padding: 8px 2px; }
+        .flt-g { border-bottom: 1px solid var(--border-color); } .flt-g:last-child { border-bottom: none; } .flt-r { width: 100%; display: flex; align-items: center; gap: 8px; border: none; background: none; font-family: inherit; font-size: 16px; font-weight: 700; color: var(--navy); padding: 15px 2px; text-align: right; } .flt-r .flt-v { margin-inline-start: auto; font-size: 14px; font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; } .flt-r .flt-v.on { color: var(--teal-primary); font-weight: 700; } .flt-r i { flex: none; width: 8px; height: 8px; border-left: 2px solid #90a0ab; border-bottom: 2px solid #90a0ab; transform: rotate(-45deg) translate(2px, -2px); transition: transform .15s; } .flt-g.open .flt-r i { transform: rotate(135deg) translate(-2px, 0); }
+        .flt-sh .flt-c { gap: 8px; padding: 0 0 15px; } .flt-sh .flt-c button { border: none; background: #eef3f5; border-radius: 99px; padding: 9px 15px; font-size: 14px; font-weight: 600; } .flt-sh .flt-c .on { background: var(--teal-primary); color: #fff; } .flt-sh .flt-d { margin: 0 0 14px; } .flt-go { width: 100%; padding: 14px; margin-top: 12px; font-size: 16px; }
+        html[data-theme="dark"] .flt-sh .flt-c button:not(.on) { background: #243749; color: #d5e0e8; } html[data-theme="dark"] .flt-row .flt-b.on { background: #1d4a4d; color: #b6e6e6; } html[data-theme="dark"] .flt-r { color: #e6eef5; }
+        /* v98: pattern first, small circles for the other ways */
+        .pt-alt { display: flex; justify-content: center; gap: 14px; margin: 2px 0 14px; } .pt-c { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(15,118,122,.28); background: #e6f2f2; color: var(--teal-primary); display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; cursor: pointer; } .pt-c svg { width: 25px; height: 25px; } #modal-input-container .pt-alt { margin: 12px 0 2px; } html[data-theme="dark"] .pt-c { background: #1d3a3e; color: #9fdcdc; }
+        /* v98: inventory: one thin line instead of a counter and a row of buttons */
+        #inventory-count { display: none; } .iv-chips { gap: 0 14px; margin: 0 2px 6px; font-size: 13px; align-items: center; flex-wrap: wrap; } .iv-chips button, html[data-theme="dark"] .iv-chips button:not(.on) { background: none; border: none; border-radius: 0; padding: 4px 0; font-size: 13px; font-weight: 600; color: var(--muted); } .iv-chips button b { font-weight: 800; } .iv-chips .c-low { color: #b45f06; } .iv-chips .c-no { color: #c62828; } .iv-chips button.on { background: none; color: var(--teal-primary); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; } html[data-theme="dark"] .iv-chips button.c-low { color: #ffb15c; } html[data-theme="dark"] .iv-chips button.c-no { color: #ff8a80; }
+        /* v98: a page that was read: its picture and its text */
+        .ai-pv { display: flex; gap: 11px; align-items: flex-start; margin-top: 8px; } .ai-pv > img { width: 74px; height: 98px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); flex: none; } .ai-pv > div { flex: 1; min-width: 0; } .ai-tb { border: 1px solid var(--border-color); border-radius: 11px; margin-top: 9px; overflow: hidden; } .ai-th { display: flex; align-items: center; background: #f1f6f7; padding: 2px 11px; } .ai-th button { border: none; background: none; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--teal-primary); padding: 9px 0; } .ai-th button:first-child { color: var(--navy); margin-inline-end: auto; } .ai-tl { display: flex; align-items: center; gap: 8px; padding: 3px 11px; font-size: 15px; min-height: 40px; } .ai-tl span { flex: 1; min-width: 0; user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; } .ai-tl.gone span { text-decoration: line-through; color: var(--muted); } .ai-tl .qn-x { flex: none; position: static; width: 32px; height: 32px; } .ai-ts { height: 0; border-top: 1.5px dashed #a9bcc6; margin: 3px 11px; } html[data-theme="dark"] .ai-th { background: #1d2f3d; } html[data-theme="dark"] .ai-th button:first-child { color: #e6eef5; }
+        .ai-crop { margin: 0 0 8px; } .ai-crop canvas { width: 100%; max-height: 110px; object-fit: contain; object-position: right; background: #fff; } .ai-pgb { border: none; background: none; color: var(--teal-primary); font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 0; }
+        #back-note { position: fixed; left: 50%; bottom: calc(105px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); background: rgba(20,30,32,.94); color: #fff; border-radius: 99px; padding: 11px 19px; font-size: 14px; font-weight: 700; white-space: nowrap; z-index: 2147483200; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; } #back-note.on { opacity: 1; transform: translate(-50%, 0); }
+        /* v98: the frame is measured on the picture itself */
+        .ai-vw { position: relative; width: 100%; } .ai-vw.big { width: 190%; } .ai-view-in .ai-vw img { width: 100%; }
+        /* v99: choice of designs */
+        .ui-w { position: relative; display: flex; } .ui-w .ui-o { flex: 1; } .ui-x { position: absolute; top: 5px; left: 5px; width: 32px; height: 32px; border: none; border-radius: 50%; background: #f3e9e9; color: #c62828; font-size: 13px; font-weight: 800; padding: 0; } .ui-in { position: absolute; top: 7px; left: 7px; width: 28px; height: 28px; border-radius: 50%; background: var(--teal-primary); color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; } .ui-back { display: flex; flex-direction: column; } .ui-back button { display: flex; align-items: center; border: none; border-bottom: 1px solid var(--border-color); background: none; font-family: inherit; font-size: 14.5px; font-weight: 600; color: var(--navy); padding: 13px 2px; text-align: right; } .ui-back b { margin-inline-start: auto; color: var(--teal-primary); } html[data-theme="dark"] .ui-x { background: #3a2224; color: #ff8a80; }
+        .uip s.k { min-height: 8px !important; height: 8px; border-radius: 9px; } .uip s.k.on { background: var(--teal-primary); } .uip.g3 s.k ~ s:not(.k) { min-height: 22px; } .uip s.al { height: 11px; background: #f6d3a5; } .uir { display: flex; gap: 5px; align-items: center; height: 13px; } .uir u { width: 9px; height: 5px; border-radius: 3px; background: #dbe6e9; } .uir.p u { width: 13px; height: 13px; border-radius: 4px; background: #c3d6da; } .uir s { flex: 1; height: 6px; min-height: 0 !important; } .uir em { width: 13px; height: 6px; border-radius: 3px; background: var(--teal-primary); opacity: .6; } .uip s.rc { height: 29px; background: none; border: 1px solid #c3d6da; box-shadow: inset 0 -9px 0 #e3edef; box-sizing: border-box; }
+        /* v99: sales history */
+        .svn #sales-list .day-group-header { background: none; border: none; border-radius: 0; padding: 14px 2px 9px; margin: 0; font-size: 14.5px; font-weight: 700; color: var(--muted); box-shadow: none; border-bottom: 1px solid var(--border-color); } .svn #sales-list .day-group-header .dh-t { margin-inline: auto 9px; color: var(--navy); font-size: 15px; white-space: nowrap; } .svn .oc-wrap { background: none !important; border: none; padding: 0; margin: 0; } .svn .oc-label { display: none; } .svn #sales-list .who-card { background: none; border: none; border-bottom: 1px solid var(--border-color); border-radius: 0; margin: 0; padding: 12px 2px; }
+        .sv-row { position: relative; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; } .sv-row:active { opacity: .65; } .sv-r { display: flex; align-items: center; gap: 11px; padding: 12px 2px; border-bottom: 1px solid var(--border-color); } .sv-tm { flex: none; width: 56px; font-size: 13px; color: var(--muted); } .sv-m { flex: 1; min-width: 0; } .sv-n { display: flex; gap: 5px; font-size: 15px; font-weight: 700; color: var(--navy); } .sv-n > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .sv-n small { font-size: 12.5px; font-weight: 500; color: var(--muted); } .sv-n em { font-style: normal; flex: none; color: var(--muted); font-size: 13.5px; } .sv-i { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 3px; font-size: 12.5px; color: var(--muted); } .sv-a { flex: none; font-size: 18px; font-weight: 800; color: var(--navy); } .sv-a small, .sv-f small, .sv-p small, .sv-big small { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+        .sv-t { font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 1px 8px; line-height: 1.6; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sv-t.d { background: #fdeedd; color: #a85300; } .sv-t.r { background: #fde6e6; color: #c62828; } .sv-t.t { background: #e3eefb; color: #1b5fae; } .sv-t.x { background: #e1f2f2; color: #0d5a5d; } .sv-t.g { background: #e3f3e4; color: #2e7d32; } .sv-t.n { background: #edf1f3; color: #52646f; } .sv-row.ret .sv-n > span, .sv-row.ret .sv-a, .sv-row.ret .sv-l, .sv-row.ret .sv-f b, .sv-big.ret { text-decoration: line-through; color: #8d9aa2; }
+        .sv-ps { display: flex; flex: none; } .sv-ps i, .sv-p > i { flex: none; width: 42px; height: 42px; box-sizing: border-box; border-radius: 11px; overflow: hidden; background: #e7eef0; border: 2px solid var(--card-bg); display: flex; align-items: center; justify-content: center; font-style: normal; color: #9db0ba; } .sv-ps i + i { margin-inline-start: -13px; } .sv-ps i.m { font-size: 12.5px; font-weight: 700; color: #4b5d68; } .sv-ps img, .sv-p > i img { width: 100%; height: 100%; object-fit: cover; } .sv-ps svg, .sv-p > i svg { width: 20px; height: 20px; }
+        .sv-rc { background: #f5f8f9; border: 1px solid var(--border-color); border-radius: 15px; padding: 10px 13px; margin: 9px 0; } .sv-rt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; color: var(--muted); margin-bottom: 5px; } .sv-rt u { margin-inline-start: auto; text-decoration: none; font-size: 18px; } .sv-l { display: flex; gap: 10px; font-size: 15px; color: var(--navy); padding: 3px 0; } .sv-l span { flex: 1; min-width: 0; } .sv-l small { color: var(--muted); font-size: 12.5px; } .sv-f { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px dashed #c9d6dc; margin-top: 6px; padding-top: 7px; font-weight: 800; color: var(--navy); } .sv-f b { font-size: 19px; color: var(--teal-primary); } .sv-c { flex: none; display: flex; padding: 4px; } .sv-c input { width: 22px; height: 22px; margin: 0; accent-color: var(--red-alert); }
+        .sv-big { text-align: center; font-size: 32px; font-weight: 800; color: var(--navy); line-height: 1.3; } .sv-sub { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; } .sv-p { display: flex; align-items: center; gap: 11px; padding: 9px 0; border-top: 1px solid var(--border-color); } .sv-p > div { flex: 1; min-width: 0; } .sv-p > div b { display: block; font-size: 15px; color: var(--navy); } .sv-p > div > small { font-size: 13px; } .sv-p > strong { font-size: 16px; color: var(--navy); white-space: nowrap; } .sv-x { font-size: 12.5px; line-height: 1.6; } .sv-d > div b { color: #b45f06; } .sv-d .btn { padding: 9px 14px; } .sv-o, .sv-e { border-top: 1px solid var(--border-color); padding: 9px 0; font-size: 14px; color: var(--muted); } .sv-o b { color: var(--navy); } .sv-ac { display: flex; gap: 9px; position: sticky; bottom: 0; background: var(--card-bg); padding-top: 12px; } .sv-ac button { flex: 1; border: none; background: #e9f2f3; color: #0d5a5d; border-radius: 13px; padding: 14px 4px; font-family: inherit; font-size: 15px; font-weight: 700; } .sv-ac .r { background: #fdecec; color: #c62828; }
+        html[data-theme="dark"] .sv-rc { background: #1c2d3b; } html[data-theme="dark"] .sv-ac button { background: #1d3a3e; color: #9fdcdc; } html[data-theme="dark"] .sv-ac .r { background: #3a2224; color: #ff8a80; } html[data-theme="dark"] .sv-t.d { background: #46311b; color: #ffc27d; } html[data-theme="dark"] .sv-t.r { background: #432427; color: #ff9d95; } html[data-theme="dark"] .sv-t.t { background: #1d3552; color: #9cc6f5; } html[data-theme="dark"] .sv-t.x { background: #1d4244; color: #9fdcdc; } html[data-theme="dark"] .sv-t.g { background: #1f3d25; color: #8fd896; } html[data-theme="dark"] .sv-t.n { background: #2a3d4c; color: #c4d3de; } html[data-theme="dark"] .sv-ps i, html[data-theme="dark"] .sv-p > i { background: #2a3d4c; }
+        /* v99: inventory */
+        .ivI1 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 9px; } .ivI1 .pg-cell { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; } .ivI1 .pg-im { border-radius: 14px; } .ivI1 .iv-b { padding: 6px 2px 0; } .ivI1 .iv-n { -webkit-line-clamp: 1; } .ivI1 .iv-p { display: none; } .ivN .iv-s.s-ok, .ivI1 .iv-s.s-ok, html[data-theme="dark"] .ivN .iv-s.s-ok, html[data-theme="dark"] .ivI1 .iv-s.s-ok { color: var(--muted); font-weight: 500; }
+        .iv-bar { gap: 7px; overflow-x: auto; margin: 2px -4px 11px; padding: 0 4px; scrollbar-width: none; } .iv-bar::-webkit-scrollbar { display: none; } .iv-bar button { flex: none; border: none; border-radius: 99px; background: #eef3f5; color: #43545f; font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 14px; } .iv-bar .lo { background: #fdeedd; color: #a85300; } .iv-bar .on { background: var(--teal-primary); color: #fff; } html[data-theme="dark"] .iv-bar button:not(.on) { background: #243749; color: #c4d3de; } html[data-theme="dark"] .iv-bar .lo:not(.on) { background: #46311b; color: #ffc27d; }
+        .iv-al button { flex: 1; display: flex; align-items: center; gap: 9px; border: none; border-radius: 12px; background: #fff4e4; color: #8a4b05; font-family: inherit; font-size: 14px; font-weight: 700; padding: 11px 13px; margin-bottom: 6px; } .iv-al i { width: 9px; height: 9px; border-radius: 50%; background: #ee8a1d; } .iv-al b { margin-inline-start: auto; } html[data-theme="dark"] .iv-al button { background: #3d2e1c; color: #ffc27d; }
+        #inv-n { font-size: 13.5px; color: var(--muted); font-weight: 700; margin-inline-start: 7px; } #inv-s { display: none; border: none; background: none; color: var(--muted); width: 42px; height: 42px; padding: 0; align-items: center; justify-content: center; } #inv-s svg { width: 23px; height: 23px; } .inv3 #inv-s { display: flex; } .inv3:not(.inv-find) #view-inventory .flt-row:not(.has):not(.txt) { display: none; }
         .ai-row { display: flex; gap: 8px; margin: 10px 0; } .ai-row .btn { flex: 1; }
         .ai-sel { width: 100%; font-family: inherit; }
         .ai-note { font-size: 12.5px; line-height: 1.8; color: var(--muted); margin: 10px 0; }
@@ -2295,8 +2329,8 @@
     <div id="view-inventory" class="view-page" style="display: none;">
         <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <h3 class="card-title" style="margin-bottom:0;"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>المخزون</h3>
-                <div class="inv-head-r"><button class="btn btn-teal btn-add-new-product" id="btn-add-product" onclick="addProductTap()">+ إضافة منتج جديد</button><button type="button" class="kebab-btn kebab-inline" onclick="openInvMenu(this)" aria-label="خيارات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+                <h3 class="card-title" style="margin-bottom:0;"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>المخزون<span id="inv-n"></span></h3>
+                <div class="inv-head-r"><button type="button" id="inv-s" onclick="invFind()" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="kebab-btn kebab-inline" onclick="openInvMenu(this)" aria-label="خيارات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
             </div>
             <input id="inventory-search" type="search" placeholder="ابحث عن منتج في المخزون..." oninput="renderInventory()" style="margin-bottom:8px;">
             <div id="inventory-count" style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px;"></div>
@@ -5407,7 +5441,7 @@
         function promptManagerPassword(action) {
             const bioOn = isManagerBiometricEnabled();
             const ptUse = ptOn() && ptFails() < 5;
-            const text = 'أدخل الرقم السري الخاص بالمدير' + (bioOn && ptUse ? ' أو استخدم البصمة أو النمط' : bioOn ? ' أو استخدم البصمة' : ptUse ? ' أو ارسم النمط' : '') + ':';
+            const text = 'أدخل الرقم السري الخاص بالمدير:';
             showModal('التحقق من المدير', text, 'password', (pin) => {
                 if (pin === managerPin) {
                     if (isManagerRole) managerUnlocked = true;
@@ -5418,21 +5452,9 @@
                     showModal('خطأ', 'الرقم السري غير صحيح!', false, () => {});
                 }
             }, true);
-            if (bioOn) {
-                const container = document.getElementById('modal-input-container');
-                if (container) {
-                    const bioBtn = document.createElement('button');
-                    bioBtn.type = 'button';
-                    bioBtn.style.cssText = 'display:flex; align-items:center; justify-content:center; gap:8px; margin:12px auto 0; padding:10px 22px; border-radius:999px; border:1px solid rgba(15,118,122,0.25); background:#e6f2f2; color:var(--teal-primary); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;';
-                    bioBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg><span>الدخول بالبصمة</span>';
-                    prepareBiometricOptions();
-                    /* v66: fire the moment the finger touches the button (pointerdown), not when it is lifted */
-                    bioBtn.addEventListener('pointerdown', (e) => { if (e.button === 0 || e.pointerType === 'touch') { e.preventDefault(); runManagerBiometric(action); } });
-                    bioBtn.onclick = () => runManagerBiometric(action);
-                    container.appendChild(bioBtn);
-                }
-            }
-            if (ptUse) ptButton(() => ptAsk(action));
+            /* v98: the pattern opens first when there is one; PIN and fingerprint are small circles beside each other */
+            ptRow(ptUse ? () => ptAsk(action, bioOn) : null, bioOn ? action : null);
+            if (ptUse) ptAsk(action, bioOn);
         }
 
 
@@ -5456,12 +5478,12 @@
         async function ptIs(o, dots) { return !!o && !!o.h && o.h === await ptHash(o.s, dots, /^f:/.test(o.h)); }
         /* whose pattern is this? 'm' = the manager, a cashier account, or null */
         async function ptWho(dots) { if (await ptIs(managerPattern, dots)) return 'm'; for (const c of cashiers) if (await ptIs(c.pattern, dots)) return c; return null; }
-        function ptBox(title, hint, onDraw) {
+        function ptBox(title, hint, onDraw, alt) {   /* v98: alt = the other ways to open, as small circles */
             const old = document.getElementById('pt-ov'); if (old) old.remove();
             try { if (document.activeElement) document.activeElement.blur(); } catch (e) {}
             const ov = document.createElement('div'); ov.id = 'pt-ov'; ov.className = 'pt-ov';
             const C = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => [50 + (i % 3) * 100, 50 + Math.floor(i / 3) * 100]);
-            ov.innerHTML = '<div class="pt-in"><div class="pt-t"></div><div class="pt-h" aria-live="polite"></div><svg viewBox="0 0 300 300" class="pt-g" dir="ltr"><polyline class="pt-l" points=""/>' + C.map(c => '<circle class="pt-d" cx="' + c[0] + '" cy="' + c[1] + '" r="11"/>').join('') + '</svg><button type="button" class="btn btn-red">إلغاء</button></div>';
+            ov.innerHTML = '<div class="pt-in"><div class="pt-t"></div><div class="pt-h" aria-live="polite"></div><svg viewBox="0 0 300 300" class="pt-g" dir="ltr"><polyline class="pt-l" points=""/>' + C.map(c => '<circle class="pt-d" cx="' + c[0] + '" cy="' + c[1] + '" r="11"/>').join('') + '</svg>' + (alt ? '<div class="pt-alt"></div>' : '') + (alt && alt.locked ? '' : '<button type="button" class="btn btn-red" id="pt-x">إلغاء</button>') + '</div>';
             document.body.appendChild(ov);
             const g = ov.querySelector('.pt-g'), line = ov.querySelector('.pt-l'), dots = ov.querySelectorAll('.pt-d'), h = ov.querySelector('.pt-h');
             ov.querySelector('.pt-t').textContent = title; h.textContent = hint;
@@ -5475,7 +5497,8 @@
             g.addEventListener('pointermove', e => { if (!on || e.pointerId !== pid) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (l.length ? l : [e]).forEach(x => hit(at(x))); paint(at(e)); });
             const end = async e => { if (!on || (e.pointerId !== pid)) return; on = false; paint(); if (!path.length) return; busy = true; const r = await onDraw(path.slice(), t => { h.textContent = t; }); busy = false; if (ov.isConnected) reset(r === false); };
             g.addEventListener('pointerup', end); g.addEventListener('pointercancel', () => { on = false; reset(false); });
-            ov.querySelector('button').onclick = () => ov.remove();
+            const x = ov.querySelector('#pt-x'); if (x) x.onclick = () => { ov.remove(); if (alt) cancelModalAction(); };
+            if (alt) { const a = ov.querySelector('.pt-alt'); if (alt.bio) a.appendChild(ptBioCircle(alt.bio)); a.appendChild(ptCircle('pt-pin', 'الدخول بالرقم السري', PT_IC_PIN, () => { ov.remove(); const f = document.getElementById('modal-field'); if (f) { try { f.focus(); } catch (e) {} } })); }
             return ov;
         }
         function ptMiss(say) {
@@ -5483,19 +5506,34 @@
             const ov = document.getElementById('pt-ov'), b = document.getElementById('pt-btn'), m = document.getElementById('modal-body'); if (ov) ov.remove(); if (b) b.remove();
             if (m) m.textContent = 'أخطأت في النمط 5 مرات. أدخل الرقم السري:'; return true;
         }
-        function ptButton(fn) { const c = document.getElementById('modal-input-container'); if (!c) return; const b = document.createElement('button'); b.type = 'button'; b.id = 'pt-btn'; b.className = 'pt-btn'; b.textContent = 'رسم النمط'; b.onclick = fn; c.appendChild(b); }
-        function ptAsk(action) {
-            const ov = ptBox('نمط المدير', 'ارسم النمط', async (dots, say) => {
+        const PT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+        const PT_IC_PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + [6, 12, 18].map(y => [6, 12, 18].map(x => '<rect x="' + (x - 2) + '" y="' + (y - 2) + '" width="4" height="4" rx="1.2"/>').join('')).join('') + '</svg>';
+        const PT_IC_BIO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>';
+        const PT_IC_PAT = PT_SVG + '<path d="M5 5h14L5 19h14"/><circle cx="5" cy="5" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><circle cx="19" cy="19" r="1.6" fill="currentColor"/></svg>';
+        function ptCircle(id, label, icon, fn) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'pt-c'; b.setAttribute('aria-label', label); b.innerHTML = icon; if (fn) b.onclick = fn; return b; }
+        function ptBioCircle(action) {
+            const b = ptCircle('pt-bio', 'الدخول بالبصمة', PT_IC_BIO), go = () => runManagerBiometric(() => { const o = document.getElementById('pt-ov'); if (o) o.remove(); action(); });
+            prepareBiometricOptions();
+            /* v66: fire the moment the finger touches the button (pointerdown), not when it is lifted */
+            b.addEventListener('pointerdown', e => { if (e.button === 0 || e.pointerType === 'touch') { e.preventDefault(); go(); } }); b.onclick = go; return b;
+        }
+        /* the circles under the PIN box: back to the pattern, or the fingerprint */
+        function ptRow(pattern, bio) {
+            const c = document.getElementById('modal-input-container'); if (!c || (!pattern && !bio)) return;
+            const d = document.createElement('div'); d.className = 'pt-alt'; if (bio) d.appendChild(ptBioCircle(bio)); if (pattern) d.appendChild(ptCircle('pt-btn', 'الدخول بالنمط', PT_IC_PAT, pattern)); c.appendChild(d);
+        }
+        function ptAsk(action, bio) {
+            const ov = ptBox('التحقق من المدير', 'ارسم النمط', async (dots, say) => {
                 if (!(await ptIs(managerPattern, dots))) return ptMiss(say);
                 ptFails(0); ov.remove(); if (isManagerRole) managerUnlocked = true; closeModal(); action(); return true;
-            });
+            }, { bio: bio ? action : null });
         }
         /* starting a shift: the pattern itself says whose account it is */
         function ptLogin(login) {
             const ov = ptBox('تسجيل الشفت', 'ارسم نمط حسابك', async (dots, say) => {
                 const w = await ptWho(dots); if (!w) return ptMiss(say);
                 ov.remove(); closeModal(); login({ pt: w }); return true;
-            });
+            }, { locked: modalLocked });
         }
         function ptSetup(k) {
             const acc = () => k === 'm' ? null : cashiers.find(c => String(c.name) === k), label = k === 'm' ? managerLabel() : k;
@@ -6249,8 +6287,8 @@
                 }
             };
             if (mustRegister) onLogin.nonDismissible = true;
-            showModal('تسجيل الشفت', ptOn('any') && ptFails() < 5 ? 'أدخل الرقم السري الخاص بالكاشير أو ارسم النمط:' : 'أدخل الرقم السري الخاص بالكاشير:', 'password', onLogin);
-            if (ptOn('any') && ptFails() < 5) ptButton(() => ptLogin(onLogin));   /* v96 */
+            showModal('تسجيل الشفت', 'أدخل الرقم السري الخاص بالكاشير:', 'password', onLogin);
+            if (ptOn('any') && ptFails() < 5) { ptRow(() => ptLogin(onLogin), null); ptLogin(onLogin); }   /* v98: pattern first */
         }
 
         function switchTab(tab, element) {
@@ -7736,6 +7774,7 @@
         }
 
         function renderSaleCard(s, timeStr) {
+            if (uiSales !== 'now') return saleCard99(s, timeStr);   /* v99 */
             let h = renderSaleCardBase(s, timeStr);
             let extra = '';
             if (s.fromNote && s.fromNote.saleId) {
@@ -7974,7 +8013,7 @@
                 const open = searching ? !dateSearch : (salesDayToggled.has(g.key) ? salesDayToggled.get(g.key) : g.isToday);
                 return `
                     <div class="day-group-header" onclick="toggleSalesDay(${idx})">
-                        <span>${salesSelectMode && g.items.length ? `<label class="sel-day" onclick="event.stopPropagation()"><input type="checkbox" ${g.items.every(x => isSaleMonthSelected(x.s) || selSaleIds.has(String(x.s.id))) ? 'checked' : ''} onchange="toggleDaySel(${idx}, this.checked)"></label>` : ''}${g.key}</span>
+                        <span>${salesSelectMode && g.items.length ? `<label class="sel-day" onclick="event.stopPropagation()"><input type="checkbox" ${g.items.every(x => isSaleMonthSelected(x.s) || selSaleIds.has(String(x.s.id))) ? 'checked' : ''} onchange="toggleDaySel(${idx}, this.checked)"></label>` : ''}${uiSales !== 'now' && g.isToday ? 'اليوم، ' : ''}${g.key}</span>${uiSales !== 'now' && g.items.length ? `<b class="dh-t">${formatNum(g.items.reduce((a, x) => a + (x.s.returnedAt ? 0 : Number(x.s.total || 0)), 0))} د.ل</b>` : ''}
                         <span class="day-arrow" id="sales-day-arrow-${idx}">${open ? '▴' : '▾'}</span>
                     </div>
                     <div id="sales-day-body-${idx}" data-lazy="${open ? '' : '1'}" style="display:${open ? 'block' : 'none'};">${open ? renderGroupRows(g, idx) : ''}</div>
@@ -8760,26 +8799,107 @@
 
         /* ===================== v96 =====================
            page designs (chosen per phone), categories, low-stock numbers, search filters, best sellers always on the main page */
-        var UI_INV_KEY = 'pos_inv_style', UI_HOME_KEY = 'pos_home_style';
-        function uiRead(k, ok, d) { try { const v = localStorage.getItem(k); return ok.includes(v) ? v : d; } catch (e) { return d; } }
-        var uiInv = uiRead(UI_INV_KEY, ['now', 'A', 'B', 'C'], 'now'), uiHome = uiRead(UI_HOME_KEY, ['now', '4'], 'now');
+        /* v99: every design in one list; a design that is not wanted can be deleted from the choice on this phone (and brought back) */
+        var UI_ALL = {
+            home: [['now', 'الأصلي', 'h0'], ['4', 'الأكثر مبيعاً ظاهرة', 'h4']],
+            inv: [['now', 'الأصلي', 'now'], ['A', 'بطاقات', 'A'], ['B', 'قائمة', 'B'], ['C', 'صور كبيرة', 'C'], ['I1', 'شريط التصنيفات', 'I1'], ['I2', 'قائمة مع تنبيه', 'I2'], ['I3', 'المنتجات فقط', 'I3']],
+            sales: [['now', 'الأصلي', 'S0'], ['S1', 'قائمة بسيطة', 'S1'], ['S2', 'قائمة بالصور', 'S2'], ['S3', 'فواتير صغيرة', 'S3']]
+        };
+        var UI_KEYS = { inv: 'pos_inv_style', home: 'pos_home_style', sales: 'pos_sales_style' }, UI_GONE_KEY = 'pos_ui_gone';
+        function uiRead(k) { try { const v = localStorage.getItem(UI_KEYS[k]); return UI_ALL[k].some(x => x[0] === v) ? v : 'now'; } catch (e) { return 'now'; } }
+        var uiInv = uiRead('inv'), uiHome = uiRead('home'), uiSales = uiRead('sales');
+        var uiGone = (function () { try { const l = JSON.parse(localStorage.getItem(UI_GONE_KEY) || '[]'); return Array.isArray(l) ? l.filter(x => typeof x === 'string') : []; } catch (e) { return []; } })();
+        function uiNow(k) { return k === 'inv' ? uiInv : k === 'sales' ? uiSales : uiHome; }
         function homeOn() { return uiHome === '4'; }
+        function uiBody() { const c = document.body.classList; c.toggle('svn', uiSales !== 'now'); c.toggle('inv3', uiInv === 'I3'); if (uiInv !== 'I3') c.remove('inv-find'); }
         function uiPick(kind, v) {
-            try { localStorage.setItem(kind === 'inv' ? UI_INV_KEY : UI_HOME_KEY, v); } catch (e) {}
-            if (kind === 'inv') { uiInv = v; renderInventory(); }
-            else { uiHome = v; homeSig = ''; document.body.classList.toggle('home4', homeOn()); if (!homeOn()) csClose(true); homeRefresh(); csLayout(); }
+            try { localStorage.setItem(UI_KEYS[kind], v); } catch (e) {}
+            if (kind === 'inv') { uiInv = v; uiBody(); fltPaint('inventory-search'); renderInventory(); }
+            else if (kind === 'sales') { uiSales = v; uiBody(); renderSales(); }
+            else { uiHome = v; homeSig = ''; document.body.classList.toggle('home4', homeOn()); if (!homeOn()) csClose(true); homeRefresh(); csLayout(); fltPaint('pos-search'); }
             renderUiSec();
         }
+        function uiSaveGone() { try { localStorage.setItem(UI_GONE_KEY, JSON.stringify(uiGone)); } catch (e) {} renderUiSec(); }
+        function uiDelete(kind, v) {
+            if (uiNow(kind) === v) return;
+            const d = UI_ALL[kind].find(x => x[0] === v);
+            showModal('حذف التصميم', 'سيُحذف تصميم «' + d[1] + '» من القائمة على هذا الجهاز. لن تتأثر أي بيانات، ويمكنك إرجاعه لاحقاً من أسفل هذه الصفحة. هل تريد المتابعة؟', false, () => { if (uiNow(kind) !== v && !uiGone.includes(kind + ':' + v)) { uiGone.push(kind + ':' + v); uiSaveGone(); } });
+        }
+        function uiRestore(id) { uiGone = uiGone.filter(x => x !== id); uiSaveGone(); }
         function renderUiSec() {
             const v = document.getElementById('ml-v-ui'); if (v) v.textContent = '';
             const box = document.getElementById('ui-sec-body'); if (!box) return;
-            const bars = (n, c, h) => '<i class="uip g' + c + '">' + Array.from({ length: n }, () => '<s style="height:' + h + 'px"></s>').join('') + '</i>';
-            const P = { now: bars(6, 3, 17), A: '<i class="uip g3">' + '<s class="w" style="height:17px"></s>'.repeat(6) + '</i>', B: '<i class="uip g1">' + '<s class="r"></s>'.repeat(4) + '</i>', C: bars(4, 2, 17), h0: '<i class="uip g1"><s style="height:9px"></s><s style="height:9px"></s></i>', h4: '<i class="uip g3"><s class="f"></s>' + '<s style="height:11px"></s>'.repeat(6) + '</i>' };
-            const o = (k, v, on, p, t) => '<button type="button" class="ui-o' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="uiPick(\'' + k + '\',\'' + v + '\')">' + P[p] + '<span>' + t + '</span></button>';
-            box.innerHTML = '<div class="ai-lt" style="margin-top:4px;">الصفحة الرئيسية</div><div class="ui-g">' + o('home', 'now', uiHome === 'now', 'h0', 'الأصلي') + o('home', '4', uiHome === '4', 'h4', 'الأكثر مبيعاً ظاهرة') + '</div>' +
-                '<div class="ai-lt">صفحة المخزون</div><div class="ui-g">' + o('inv', 'now', uiInv === 'now', 'now', 'الأصلي') + o('inv', 'A', uiInv === 'A', 'A', 'بطاقات') + o('inv', 'B', uiInv === 'B', 'B', 'قائمة') + o('inv', 'C', uiInv === 'C', 'C', 'صور كبيرة') + '</div>' +
-                '<div class="ai-note">يتغير الشكل فقط، وكل الوظائف تبقى كما هي. الاختيار لهذا الجهاز وحده.</div>';
+            const s = (n, c, a) => '<i class="uip g' + c + '">' + ('<s' + (a || '') + '></s>').repeat(n) + '</i>', row = '<b class="uir"><u></u><s></s><em></em></b>', rowP = '<b class="uir p"><u></u><s></s><em></em></b>';
+            const P = { now: s(6, 3, ' style="height:17px"'), A: s(6, 3, ' class="w" style="height:17px"'), B: s(4, 1, ' class="r"'), C: s(4, 2, ' style="height:17px"'), h0: s(2, 1, ' style="height:9px"'), h4: '<i class="uip g3"><s class="f"></s>' + '<s style="height:11px"></s>'.repeat(6) + '</i>',
+                I1: '<i class="uip g3"><s class="k on"></s><s class="k"></s><s class="k"></s>' + '<s></s>'.repeat(6) + '</i>', I2: '<i class="uip g1"><s class="al"></s></i>'.replace('</i>', rowP.repeat(3) + '</i>'), I3: '<i class="uip g1">' + rowP.repeat(4) + '</i>',
+                S0: s(2, 1, ' style="height:29px"'), S1: '<i class="uip g1">' + row.repeat(4) + '</i>', S2: '<i class="uip g1">' + rowP.repeat(4) + '</i>', S3: '<i class="uip g1"><s class="rc"></s><s class="rc"></s></i>' };
+            const TT = { home: 'الصفحة الرئيسية', sales: 'سجل المبيعات', inv: 'صفحة المخزون' };
+            const sec = k => { const l = UI_ALL[k].filter(d => uiNow(k) === d[0] || !uiGone.includes(k + ':' + d[0])); return '<div class="ai-lt">' + TT[k] + '</div><div class="ui-g">' + l.map(d => { const on = uiNow(k) === d[0]; return '<div class="ui-w"><button type="button" class="ui-o' + (on ? ' on' : '') + '" data-ui="' + k + ':' + d[0] + '" aria-pressed="' + on + '" onclick="uiPick(\'' + k + '\',\'' + d[0] + '\')">' + P[d[2]] + '<span>' + d[1] + '</span></button>' + (on ? '<span class="ui-in" aria-hidden="true">✓</span>' : '<button type="button" class="ui-x" aria-label="حذف تصميم ' + d[1] + '" onclick="uiDelete(\'' + k + '\',\'' + d[0] + '\')">✕</button>') + '</div>'; }).join('') + '</div>'; };
+            const back = []; Object.keys(UI_ALL).forEach(k => UI_ALL[k].forEach(d => { const id = k + ':' + d[0]; if (uiGone.includes(id) && uiNow(k) !== d[0]) back.push('<button type="button" onclick="uiRestore(\'' + id + '\')">' + TT[k] + ': ' + d[1] + ' <b>إرجاع</b></button>'); }));
+            box.innerHTML = sec('home') + sec('sales') + sec('inv') + (back.length ? '<div class="ai-lt">التصاميم المحذوفة</div><div class="ui-back">' + back.join('') + '</div>' : '') +
+                '<div class="ai-note">اضغط على تصميم لاستخدامه، أو ✕ لحذفه من القائمة. التصميم المستخدم لا يُحذف. يتغير الشكل فقط، والاختيار لهذا الجهاز وحده.</div>';
         }
+
+        /* ---------- v99: sales history: simple list, list with pictures, small receipts. A tap shows everything about the sale ---------- */
+        function svTags(s) {
+            const bd = getSaleBreakdown(s), it = s.items || [], t = [], add = (c, x) => t.push('<span class="sv-t ' + c + '">' + escapeHtml(x) + '</span>');
+            if (s.returnedAt) add('r', 'مرتجعة');
+            else if (bd.debtAmount > 1e-7) { const n = getSaleDebtorNames(s); add(s.debtPaidAt ? 'g' : 'd', (s.debtPaidAt ? 'دين مسدد' : bd.debtAmount < Number(s.total) - 1e-7 ? 'دين ' + formatNum(bd.debtAmount) : 'دين') + (n ? ': ' + n : '')); }
+            if (s.transferAll || Number(s.transferAmount) > 0) add('t', s.transferAll ? 'تحويل' : 'تحويل ' + formatNum(s.transferAmount));
+            const disc = (Number(s.globalDiscount) || 0) + it.reduce((a, i) => a + (Number(i.discount) || 0), 0); if (disc > 0) add('x', 'خصم ' + formatNum(disc));
+            if (it.some(i => i.isFree)) add('x', 'مجاني'); if (it.some(i => Number(i.customPrice) > 0)) add('x', 'سعر مخصص'); if (it.some(i => i.isNegativeSale)) add('r', 'بالسالب');
+            if ((s.amendmentHistory || []).length) add('n', 'معدّلة'); if (s.customerName) add('n', s.customerName);
+            if (s.note || s.cartNote || it.some(i => i.note) || (salesAttachedNotes.get(String(s.id)) || []).length) add('n', 'ملاحظة');
+            return t.join('');
+        }
+        function svQty(i) { return formatNum(i.qty) + ' ' + (i.unitType === 'weight' ? 'كجم' : i.unitType === 'unit' ? 'قطعة' : 'شكارة'); }
+        function svPic(i) { const p = products.find(x => String(x.id) === String(i.productId || i.id || '')) || products.find(x => x.name === i.name), d = p && productPics[String(p.id)]; return d ? '<i><img src="' + d + '" alt="" decoding="async"></i>' : '<i>' + PG_BOX + '</i>'; }
+        function saleCard99(s, timeStr) {
+            const it = s.items || [], id = JSON.stringify(String(s.id)).replace(/'/g, '&#39;'), who = escapeHtml(cashierDisplay(s.cashier)), tags = svTags(s), cur = ' <small>د.ل</small>', month = salesSelectMode && isSaleMonthSelected(s), on = salesSelectMode && (month || selSaleIds.has(String(s.id)));
+            const sel = salesSelectMode ? '<label class="sv-c" onclick="event.stopPropagation()"><input type="checkbox" ' + (on ? 'checked' : '') + (month ? ' disabled' : '') + ' onchange=\'toggleSaleSel(' + id + ', this.checked)\'></label>' : '';
+            const open = '<div class="' + (uiSales === 'S3' ? 'sv-rc' : 'sv-r') + ' sv-row' + (s.returnedAt ? ' ret' : '') + '" role="button" tabindex="0" data-sale="' + escapeHtml(String(s.id)) + '" onclick=\'svTap(' + id + ', this)\'>';
+            const notes = qnSelectMode ? (salesAttachedNotes.get(String(s.id)) || []).map(renderNoteCard).join('') : '';
+            if (uiSales === 'S3') return open + '<div class="sv-rt">' + sel + '<span>' + timeStr + ' · ' + who + '</span>' + tags + '<u aria-hidden="true">⋮</u></div>' + it.map(i => '<div class="sv-l"><span>' + escapeHtml(i.name) + ' <small>× ' + svQty(i) + '</small></span><b>' + (i.isFree ? 'مجاني' : formatNum(i.total)) + '</b></div>').join('') + '<div class="sv-f"><span>الإجمالي</span><b>' + formatNum(s.total) + cur + '</b></div></div>' + notes;
+            const names = it.length === 1 ? escapeHtml(it[0].name) + ' <small>× ' + svQty(it[0]) + '</small>' : it.slice(0, 3).map(i => escapeHtml(i.name)).join('، '), more = it.length > 3 ? '<em>+' + (it.length - 3) + '</em>' : '';
+            const pics = uiSales === 'S2' ? '<div class="sv-ps">' + it.slice(0, it.length > 3 ? 2 : 3).map(svPic).join('') + (it.length > 3 ? '<i class="m">+' + (it.length - 2) + '</i>' : '') + '</div>' : '';
+            return open + sel + (pics || '<span class="sv-tm">' + timeStr + '</span>') + '<div class="sv-m"><div class="sv-n"><span>' + (names || '—') + '</span>' + (pics ? '' : more) + '</div><div class="sv-i"><span>' + (pics ? timeStr + ' · ' : '') + who + '</span>' + tags + '</div></div><b class="sv-a">' + formatNum(s.total) + cur + '</b></div>' + notes;
+        }
+        function svTap(id, el) {
+            if (salesSelectMode) { const c = el.querySelector('.sv-c input'); if (c && !c.disabled) { c.checked = !c.checked; toggleSaleSel(id, c.checked); } return; }
+            svOpen(id);
+        }
+        function svOpen(id) {
+            const s = sales.find(x => String(x.id) === String(id)); if (!s) return;
+            const J = JSON.stringify(s.id).replace(/'/g, '&#39;'), it = s.items || [], bd = getSaleBreakdown(s), ov = sheetOpen('تفاصيل البيع'); ov.el.classList.add('sv-sh');
+            /* everything the original card says about this sale is taken from it, so nothing can be missing here */
+            const box = document.createElement('div'); box.innerHTML = renderSaleCardBase(s, saleTimeLabel(s)); const card = box.querySelector('.sale-card'), lines = Array.from(card.querySelectorAll('.hist-line'));
+            const extra = Array.from(card.children).filter((c, i, a) => i > 0 && i < a.length - 1 && !c.classList.contains('sel-box') && !c.querySelector('.hist-line') && !c.classList.contains('hist-line') && !/^\s*ملاحظة الفاتورة:/.test(c.textContent) && c.textContent.trim() && !c.querySelector('button')).map(c => c.outerHTML).join('');
+            const tagOf = n => { const x = lines[n] && lines[n].querySelector('.hist-name .hist-dim'); return x ? Array.from(x.children).filter(e => e.tagName === 'SPAN').map(e => e.outerHTML).join(' ') : ''; };
+            const att = salesAttachedNotes.get(String(s.id)) || [], names = getSaleDebtorNames(s), d = new Date(saleTimeMs(s)), cur = ' <small>د.ل</small>';
+            ov.body.innerHTML = '<div class="sv-big' + (s.returnedAt ? ' ret' : '') + '">' + formatNum(s.total) + cur + '</div><div class="sv-sub">' + escapeHtml((s.dayName ? s.dayName + ' ' : '') + d.toLocaleDateString('ar-LY')) + ' · ' + saleTimeLabel(s) + ' · ' + escapeHtml(cashierDisplay(s.cashier)) + '</div>' +
+                it.map((i, n) => '<div class="sv-p">' + svPic(i) + '<div><b>' + escapeHtml(i.name) + '</b><small>' + svQty(i) + (Number(i.price) > 0 ? ' × ' + formatNum(i.price) : '') + '</small><div class="sv-x">' + tagOf(n) + '</div></div><strong>' + (i.isFree ? 'مجاني' : formatNum(i.total) + cur) + '</strong></div>').join('') +
+                (!s.returnedAt && !s.debtPaidAt && bd.debtAmount > 1e-7 ? '<div class="sv-p sv-d"><div><b>' + (names ? 'دين على ' + escapeHtml(names) : 'دين') + '</b><small>' + formatNum(bd.debtAmount) + ' د.ل لم تُسدد</small></div><button type="button" class="btn btn-green" onclick=\'markSaleDebtPaid(' + J + ')\'>تسديد الدين</button></div>' : '') +
+                (s.note ? '<div class="sv-o">ملاحظة الفاتورة: <b>' + escapeHtml(s.note) + '</b></div>' : '') + (extra ? '<div class="sv-e">' + extra + '</div>' : '') +
+                (s.fromNote && s.fromNote.saleId ? (() => { const src = sales.find(x => String(x.id) === String(s.fromNote.saleId)); return '<div class="sv-o">حُوّلت من ملاحظة سريعة تابعة لفاتورة' + (src ? ' ' + escapeHtml(saleTimeLabel(src)) + ' (' + formatNum(src.total) + ' د.ل)' : ' سابقة') + '</div>'; })() : '') +
+                (att.length ? '<div class="att-notes"><div class="att-t">ملاحظة سريعة من هذه الفاتورة</div>' + att.map(renderNoteCard).join('') + '</div>' : '') +
+                '<div class="sv-ac"><button type="button" onclick=\'editSaleNote(' + J + ')\'>ملاحظة</button>' + (s.returnedAt ? '<button type="button" class="r" onclick=\'deleteSale(' + J + ')\'>حذف البيع</button>' : '<button type="button" onclick=\'editSale(' + J + ')\'>تعديل</button><button type="button" class="r" onclick=\'returnSale(' + J + ')\'>إرجاع</button>') + '</div>';
+            /* the window closes first, then the action runs exactly as in the original card */
+            ov.body.addEventListener('click', e => { const b = e.target.closest('button[onclick]'); if (b) ov.close(); }, true);
+        }
+
+        /* ---------- v99: inventory with a category bar, with one alert line, or only the products ---------- */
+        function invNeed(p) { return !p.inactive && lowState(p).k !== 'ok'; }
+        function invTop99(el) {
+            const n = products.filter(invNeed).length, st = invFlt.st || '', on = st === 'need', t = document.getElementById('inv-n'); if (t) t.textContent = uiInv === 'I3' ? products.filter(p => !p.inactive).length : '';
+            el.className = uiInv === 'I1' ? 'iv-bar' : 'iv-al'; el.style.display = uiInv === 'I3' || (uiInv === 'I2' && !n && !on) ? 'none' : 'flex';
+            if (uiInv === 'I1') {
+                const x = el.scrollLeft, used = new Set(products.filter(p => !p.inactive).map(catOf)), c = (k, v, tx, cl) => '<button type="button" class="' + cl + '" onclick="invBar(\'' + k + '\',' + JSON.stringify(v).replace(/"/g, '&quot;') + ')">' + escapeHtml(tx) + '</button>';
+                el.innerHTML = c('', '', 'الكل', !on && !invFlt.cat ? 'on' : '') + (n || on ? c('st', 'need', 'ناقصة ' + n, 'lo' + (on ? ' on' : '')) : '') + catList().filter(z => used.has(z.id)).map(z => c('cat', z.id, z.name, invFlt.cat === z.id ? 'on' : '')).join(''); el.scrollLeft = x;
+            } else if (uiInv === 'I2') el.innerHTML = '<button type="button" onclick="invBar(\'' + (on ? '' : 'st') + '\',\'need\')"><i></i><span>' + (on ? 'المنتجات الناقصة فقط (' + n + ')' : n === 1 ? 'منتج واحد يحتاج شراء' : n === 2 ? 'منتجان يحتاجان شراء' : n + (n <= 10 ? ' منتجات تحتاج شراء' : ' منتجاً يحتاج شراء')) + '</span><b>' + (on ? 'عرض الكل' : 'عرض ›') + '</b></button>';
+        }
+        function invBar(k, v) { invFlt = Object.assign({}, invFlt); delete invFlt.st; delete invFlt.cat; if (k) invFlt[k] = v; fltPaint('inventory-search'); renderInventory(); const o = document.querySelector('.iv-bar .on'); if (o && o.scrollIntoView) o.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+        function invFind() { const c = document.body.classList, i = document.getElementById('inventory-search'); c.add('inv-find'); try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } }
+        document.addEventListener('DOMContentLoaded', () => { uiBody(); const i = document.getElementById('inventory-search'); if (i) i.addEventListener('blur', () => setTimeout(() => { if (!i.value && document.activeElement !== i && !fltOn(invFlt)) document.body.classList.remove('inv-find'); }, 250)); });
 
         /* ---------- categories ---------- */
         var CATS_KEY = 'pos_cats', CAT_DEF = [['cf', 'طعام القطط'], ['df', 'طعام الكلاب'], ['lt', 'رمل ونظافة'], ['bd', 'طيور'], ['fs', 'أسماك'], ['ac', 'إكسسوارات وألعاب'], ['cr', 'عناية وشامبو'], ['gr', 'مواد غذائية']];
@@ -8867,6 +8987,7 @@
             if (f.st === 'inactive') return !!p.inactive;
             if (f.st === 'low') return !p.inactive && isLow(p);
             if (f.st === 'no') return !p.inactive && lowState(p).k === 'no';
+            if (f.st === 'need') return invNeed(p);
             return true;
         }
         function fltRange(f) {   /* [from, to) in ms, or null */
@@ -8903,7 +9024,7 @@
         const FLT_G = {
             sales: () => [FLT_P, ['who', 'الحساب', fltWho()], ['t', 'النوع', [['unpaid', 'دين غير مسدد'], ['paid', 'دين مسدد'], ['ret', 'مرتجعة'], ['disc', 'فيها خصم'], ['trans', 'تحويل مصرفي'], ['free', 'فيها مجاني'], ['cust', 'سعر مخصص'], ['note', 'فيها ملاحظة']]]],
             debts: () => [FLT_P, ['who', 'الحساب', fltWho()]],
-            inv: () => [['cat', 'التصنيف', catList().map(c => [c.id, c.name])], ['type', 'نوع البيع', [['unit', 'بالقطعة'], ['weight', 'بالوزن']]], ['st', 'الحالة', [['low', 'أوشك ينفد'], ['no', 'نفد'], ['inactive', 'غير نشط']]]],
+            inv: () => [['cat', 'التصنيف', catList().map(c => [c.id, c.name])], ['type', 'نوع البيع', [['unit', 'بالقطعة'], ['weight', 'بالوزن']]], ['st', 'الحالة', [['low', 'أوشك ينفد'], ['no', 'نفد'], ['need', 'ناقصة أو نفدت'], ['inactive', 'غير نشط']]]],
             pos: () => FLT_G.inv().map(g => g[0] === 'st' ? [g[0], g[1], g[2].slice(0, 2)] : g)
         };
         function sheetOpen(title) {
@@ -8915,29 +9036,40 @@
             document.body.appendChild(o); try { if (document.activeElement) document.activeElement.blur(); } catch (e) {}
             return { el: o, body: o.querySelector('.sh-b'), close };
         }
+        function fltCount(kind, S) {   /* how many results this choice gives, together with what is written in the search box */
+            const v = id => ((document.getElementById(id) || {}).value || '').trim();
+            try {
+                if (kind === 'sales') { const keep = salesFlt; salesFlt = S; try { return sales.filter(s => saleMatchesSearch(s, v('sales-search'))).length; } finally { salesFlt = keep; } }
+                if (kind === 'inv' || kind === 'pos') { const q = v(kind === 'inv' ? 'inventory-search' : 'pos-search'); return products.filter(p => (kind === 'inv' || !p.inactive) && (!q || matchesSearch(p.name, q)) && prodFlt(p, S)).length; }
+            } catch (e) {}
+            return -1;
+        }
+        function fltDay(s) { return s.split('-').reverse().map(Number).join('/'); }
+        function fltPText(f) { return f.p === 'custom' ? (!f.d1 && !f.d2 ? 'تاريخ محدد' : f.d1 === f.d2 || !f.d2 ? fltDay(f.d1) : (f.d1 ? 'من ' + fltDay(f.d1) : '') + ' إلى ' + fltDay(f.d2)) : ''; }
+        /* v98: one short row for each kind of filter with its present choice; a tap opens only that one */
         function fltOpen(kind, f, done) {
-            const S = Object.assign({}, f), ov = sheetOpen('تصفية النتائج');
+            const S = Object.assign({}, f), ov = sheetOpen('تصفية'), G = FLT_G[kind](); let open = (G.find(g => S[g[0]]) || G[0])[0], hrs = !!(S.h1 || S.h2);
+            ov.el.classList.add('flt-sh'); const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'flt-clr'; clr.textContent = 'مسح'; ov.el.querySelector('.sh-h').appendChild(clr);
+            const val = g => { const o = g[2].find(x => x[0] === S[g[0]]); let t = g[0] === 'p' && S.p === 'custom' ? fltPText(S) : o ? o[1] : ''; if (g[0] === 'p' && (S.h1 || S.h2)) t = (t ? t + '، ' : '') + (S.h1 || '00:00') + '–' + (S.h2 || '23:59'); return t; };
+            const clean = () => { const o = Object.assign({}, S); if (o.p !== 'custom') { delete o.d1; delete o.d2; } else { if (o.d1 && o.d2 && o.d1 > o.d2) { const x = o.d1; o.d1 = o.d2; o.d2 = x; } if (o.d1 && !o.d2) o.d2 = o.d1; if (!o.d1 && !o.d2) delete o.p; } Object.keys(o).forEach(k => { if (!o[k]) delete o[k]; }); return o; };
+            const foot = () => { const o = clean(), n = fltCount(kind, o); ov.body.querySelector('[data-go]').textContent = n < 0 || !fltOn(o) ? 'عرض النتائج' : n ? 'عرض النتائج (' + n + ')' : 'لا توجد نتائج'; clr.style.visibility = fltOn(o) ? '' : 'hidden'; G.forEach(g => { const e = ov.body.querySelector('[data-r="' + g[0] + '"] .flt-v'), t = val(g); if (e) { e.textContent = t || 'الكل'; e.classList.toggle('on', !!t); } }); };
             const draw = () => {
-                ov.body.innerHTML = FLT_G[kind]().map(g => '<div class="flt-t">' + g[1] + '</div><div class="flt-c">' + g[2].map(o => '<button type="button" data-k="' + g[0] + '" data-v="' + escapeHtml(o[0]) + '" class="' + (S[g[0]] === o[0] ? 'on' : '') + '" aria-pressed="' + (S[g[0]] === o[0]) + '">' + escapeHtml(o[1]) + '</button>').join('') + '</div>' +
-                    (g[0] !== 'p' ? '' : (S.p === 'custom' ? '<div class="flt-d"><label>من يوم<input type="date" data-i="d1" value="' + (S.d1 || '') + '"></label><label>إلى يوم<input type="date" data-i="d2" value="' + (S.d2 || '') + '"></label></div>' : '') + '<div class="flt-d"><label>من الساعة<input type="time" data-i="h1" value="' + (S.h1 || '') + '"></label><label>إلى الساعة<input type="time" data-i="h2" value="' + (S.h2 || '') + '"></label></div>')).join('') +
-                    '<div class="flt-err" aria-live="polite"></div><div class="flt-f"><button type="button" class="btn btn-teal" data-go="1">عرض النتائج</button><button type="button" class="btn btn-red" data-clr="1">مسح التصفية</button></div>';
+                ov.body.innerHTML = '<div class="flt-l">' + G.map(g => '<div class="flt-g' + (open === g[0] ? ' open' : '') + '"><button type="button" class="flt-r" data-r="' + g[0] + '" aria-expanded="' + (open === g[0]) + '"><span>' + g[1] + '</span><span class="flt-v"></span><i aria-hidden="true"></i></button>' + (open !== g[0] ? '' : '<div class="flt-c">' + g[2].map(o => '<button type="button" data-k="' + g[0] + '" data-v="' + escapeHtml(o[0]) + '" class="' + (S[g[0]] === o[0] ? 'on' : '') + '" aria-pressed="' + (S[g[0]] === o[0]) + '">' + escapeHtml(o[1]) + '</button>').join('') + (g[0] === 'p' ? '<button type="button" data-h="1" class="' + (hrs ? 'on' : '') + '" aria-pressed="' + hrs + '">ساعات محددة</button>' : '') + '</div>' +
+                    (g[0] !== 'p' ? '' : (S.p === 'custom' ? '<div class="flt-d"><label>من يوم<input type="date" data-i="d1" value="' + (S.d1 || '') + '"></label><label>إلى يوم<input type="date" data-i="d2" value="' + (S.d2 || '') + '"></label></div>' : '') + (hrs ? '<div class="flt-d"><label>من الساعة<input type="time" data-i="h1" value="' + (S.h1 || '') + '"></label><label>إلى الساعة<input type="time" data-i="h2" value="' + (S.h2 || '') + '"></label></div>' : ''))) + '</div>').join('') + '</div><button type="button" class="btn btn-teal flt-go" data-go="1"></button>';
+                foot();
             };
             draw();
-            ov.body.addEventListener('input', e => { const k = e.target.dataset.i; if (k) S[k] = e.target.value; });
+            clr.addEventListener('click', e => { e.stopPropagation(); ov.close(); done({}); });
+            ov.body.addEventListener('input', e => { const k = e.target.dataset.i; if (k) { S[k] = e.target.value; foot(); } });
             ov.body.addEventListener('click', e => {
                 const b = e.target.closest('button'); if (!b) return;
-                if (b.dataset.k) { S[b.dataset.k] = S[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; const y = ov.body.scrollTop; draw(); ov.body.scrollTop = y; return; }
-                if (b.dataset.clr) { ov.close(); done({}); return; }
-                if (S.p === 'custom') {
-                    if (!S.d1 && !S.d2) { ov.body.querySelector('.flt-err').textContent = 'اختر التاريخ'; return; }
-                    if (S.d1 && S.d2 && S.d1 > S.d2) { const x = S.d1; S.d1 = S.d2; S.d2 = x; }
-                    if (S.d1 && !S.d2) S.d2 = S.d1;   /* one day */
-                } else { S.d1 = ''; S.d2 = ''; }
-                Object.keys(S).forEach(k => { if (!S[k]) delete S[k]; });
-                ov.close(); done(S);
+                if (b.dataset.r) { open = open === b.dataset.r ? '' : b.dataset.r; draw(); return; }
+                if (b.dataset.h) { hrs = !hrs; if (!hrs) { S.h1 = ''; S.h2 = ''; } draw(); return; }
+                if (b.dataset.k) { S[b.dataset.k] = S[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; draw(); return; }
+                if (b.dataset.go) { ov.close(); done(clean()); }
             });
         }
-        const FLT_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
+        const FLT_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8.5M17.5 8H20M4 16h2.5M11.5 16H20"/><circle cx="15" cy="8" r="2.5"/><circle cx="9" cy="16" r="2.5"/></svg>';
         /* puts the filter button beside a search box and the chosen filters under it */
         function fltAttach(input, kind, get, set) {
             if (!input || input._flt) return;
@@ -8946,15 +9078,17 @@
             w.parentNode.insertBefore(row, w); row.appendChild(w); row.appendChild(b); row.parentNode.insertBefore(bar, row.nextSibling);
             const paint = () => {
                 const f = get(), t = [];
-                FLT_G[kind]().forEach(g => { if (f[g[0]]) { const o = g[2].find(x => x[0] === f[g[0]]), d = s => s.split('-').reverse().map(Number).join('/'); t.push([g[0], g[0] === 'p' && f.p === 'custom' ? (f.d1 === f.d2 ? d(f.d1) : (f.d1 ? 'من ' + d(f.d1) : '') + (f.d2 ? ' إلى ' + d(f.d2) : '')) : o ? o[1] : f[g[0]]]); } });
+                const bar99 = k => kind === 'inv' && (uiInv === 'I1' ? k === 'cat' || (k === 'st' && f.st === 'need') : uiInv === 'I2' && k === 'st' && f.st === 'need');   /* v99: already shown by the page itself */
+                FLT_G[kind]().forEach(g => { if (f[g[0]] && !bar99(g[0])) { const o = g[2].find(x => x[0] === f[g[0]]), d = s => s.split('-').reverse().map(Number).join('/'); t.push([g[0], g[0] === 'p' && f.p === 'custom' ? (f.d1 === f.d2 ? d(f.d1) : (f.d1 ? 'من ' + d(f.d1) : '') + (f.d2 ? ' إلى ' + d(f.d2) : '')) : o ? o[1] : f[g[0]]]); } });
                 if (f.h1 || f.h2) t.push(['h', (f.h1 || '00:00') + ' – ' + (f.h2 || '23:59')]);
-                b.classList.toggle('on', t.length > 0); bar.style.display = t.length ? 'flex' : 'none';
+                b.classList.toggle('on', t.length > 0); row.classList.toggle('has', t.length > 0); bar.style.display = t.length ? 'flex' : 'none';
                 bar.innerHTML = t.map(x => '<button type="button" data-k="' + x[0] + '">' + escapeHtml(x[1]) + ' <span aria-hidden="true">✕</span></button>').join('') + (t.length > 1 ? '<button type="button" class="all" data-k="*">مسح الكل</button>' : '');
             };
             b.addEventListener('mousedown', e => e.preventDefault());
             b.addEventListener('click', e => { e.stopPropagation(); fltOpen(kind, get(), f => { set(f); paint(); }); });
             bar.addEventListener('click', e => { e.stopPropagation(); const x = e.target.closest('[data-k]'); if (!x) return; const f = Object.assign({}, get()); if (x.dataset.k === '*') set({}); else { if (x.dataset.k === 'h') { delete f.h1; delete f.h2; } else { delete f[x.dataset.k]; if (x.dataset.k === 'p') { delete f.d1; delete f.d2; } } set(f); } paint(); });
             input._flt = paint; paint();
+            const tx = () => row.classList.toggle('txt', !!input.value); input.addEventListener('input', tx); input.addEventListener('blur', tx); tx();
         }
         function fltPaint(id) { const i = document.getElementById(id); if (i && i._flt) i._flt(); }
 
@@ -8969,7 +9103,7 @@
         var invPlain = false;
         function invHtml(from, to) {
             const key = p => p.inactive ? '~' : catOf(p); let h = '';
-            for (let i = from; i < to; i++) { const p = invItems[i]; if (!invPlain && (i === 0 || key(invItems[i - 1]) !== key(p))) h += '<div class="iv-h">' + escapeHtml(p.inactive ? 'غير نشطة' : catName(catOf(p))) + '</div>'; h += pgInvCell(p); }
+            for (let i = from; i < to; i++) { const p = invItems[i]; if (!invPlain && !/^I/.test(uiInv) && (i === 0 || key(invItems[i - 1]) !== key(p))) h += '<div class="iv-h">' + escapeHtml(p.inactive ? 'غير نشطة' : catName(catOf(p))) + '</div>'; h += pgInvCell(p); }
             return h;
         }
         function invCell96(p) {
@@ -8979,10 +9113,12 @@
         }
         function invChips() {
             const el = document.getElementById('inv-chips'); if (!el) return;
+            if (/^I/.test(uiInv)) { invTop99(el); return; }   /* v99 */
+            el.className = 'iv-chips'; { const n = document.getElementById('inv-n'); if (n) n.textContent = ''; }
             let lo = 0, no = 0, all = 0; products.forEach(p => { if (p.inactive) return; all++; const k = lowState(p).k; if (k === 'no') no++; else if (k !== 'ok') lo++; });
-            const c = (v, t, n) => '<button type="button" class="' + ((invFlt.st || '') === v ? 'on' : '') + '" onclick="invChip(\'' + v + '\')">' + t + ' <b>' + n + '</b></button>';
-            el.style.display = (lo || no || invFlt.st) ? 'flex' : 'none';
-            el.innerHTML = c('', 'الكل', all) + (lo || invFlt.st === 'low' ? c('low', 'أوشك ينفد', lo) : '') + (no || invFlt.st === 'no' ? c('no', 'نفد', no) : '');
+            const now = invFlt.st || '', c = (v, t, k) => '<button type="button" class="' + k + (v && now === v ? ' on' : '') + '" onclick="invChip(\'' + (now === v ? '' : v) + '\')">' + t + '</button>';
+            el.style.display = products.length ? 'flex' : 'none';
+            el.innerHTML = c('', '<b>' + all + '</b> منتج', '') + (lo || now === 'low' ? c('low', '<b>' + lo + '</b> أوشك ينفد', 'c-low') : '') + (no || now === 'no' ? c('no', '<b>' + no + '</b> نفد', 'c-no') : '');
         }
         function invChip(v) { invFlt = Object.assign({}, invFlt); if (v) invFlt.st = v; else delete invFlt.st; fltPaint('inventory-search'); renderInventory(); }
 
@@ -9108,6 +9244,7 @@
             /* v96: grouped by category, best sellers first; a search shows the best matches together. Inactive products always last */
             invPlain = !!query;
             const visibleProducts = invOrder(products.filter(p => (!query || matchesSearch(p.name, query)) && prodFlt(p, invFlt)), invPlain);
+            if (uiInv === 'I3' && !invPlain) { const a = visibleProducts.filter(invNeed), b = visibleProducts.filter(p => !invNeed(p)); visibleProducts.splice(0, visibleProducts.length, ...a, ...b); }   /* v99: what is running out comes first */
             const narrowed = query || fltOn(invFlt);
             shownProductIds = visibleProducts.map(p => String(p.id));
             if (countEl) countEl.textContent = narrowed ? `عدد المنتجات: ${products.length} — النتائج: ${visibleProducts.length}` : `عدد المنتجات: ${products.length}`;
@@ -9125,7 +9262,7 @@
             const sameList = renderInventory._q === sameKey;
             renderInventory._q = sameKey;
             invShown = Math.min(Math.max(PG_CHUNK, sameList ? invShown : 0), visibleProducts.length);
-            container.innerHTML = `<div class="pg-grid ${uiInv === 'now' ? 'g3' : 'iv iv' + uiInv}" id="pg-inv">${invHtml(0, invShown)}</div><div id="pg-inv-end" style="height:1px;"></div><div id="pg-inv-spacer"></div>`;
+            container.innerHTML = `<div class="pg-grid ${uiInv === 'now' ? 'g3' : 'iv ' + (uiInv === 'I2' || uiInv === 'I3' ? 'ivB ivN' : 'iv' + uiInv)}" id="pg-inv">${invHtml(0, invShown)}</div><div id="pg-inv-end" style="height:1px;"></div><div id="pg-inv-spacer"></div>`;
             invUpdateSpacer();
             setupInvMore();
             if (invOnScreen && sameList && Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
@@ -9330,6 +9467,7 @@
                     cancel();
                     addPressAt = Date.now();
                     try { if (navigator.vibrate && getVibrationLevel() > 0) navigator.vibrate(VIBRATION_MS[getVibrationLevel()] || 30); } catch (er) {}
+                    { const m = document.getElementById('kb-menu-ov'); if (m) m.remove(); }
                     managerGate('prodAdd', () => openBulkProducts());
                 }, 1500);
             }, true);
@@ -9560,7 +9698,7 @@
             ov.className = 'kb-menu-ov';
             const r = btn.getBoundingClientRect();
             ov.innerHTML = '<div class="kb-menu" style="top:' + Math.round(r.bottom + 4) + 'px; left:' + Math.max(8, Math.round(r.left)) + 'px;">' +
-                items.map((it, i) => '<button type="button" class="kb-item' + (it.red ? ' red' : '') + '" data-i="' + i + '">' + it.label + '</button>').join('') + '</div>';
+                items.map((it, i) => '<button type="button"' + (it.id ? ' id="' + it.id + '"' : '') + ' class="kb-item' + (it.red ? ' red' : '') + '" data-i="' + i + '">' + it.label + '</button>').join('') + '</div>';
             ov.addEventListener('click', e => {
                 const b = e.target.closest('[data-i]');
                 ov.remove();
@@ -9576,6 +9714,7 @@
         }
         function openInvMenu(btn) {
             openKebabMenu(btn, [
+                { id: 'btn-add-product', label: '+ إضافة منتج جديد', fn: () => addProductTap() },   /* v98: moved here; a long press on it adds several products */
                 { label: invSelectMode ? 'إنهاء التحديد' : 'تحديد منتجات', fn: () => toggleInvSelectMode() },
                 { label: 'إضافة عدة منتجات من نص', fn: () => managerGate('prodAdd', () => openBulkProducts()) }
             ]);
@@ -13379,7 +13518,7 @@
     </script>
     <script>
         /* v91: a new version is downloaded in the background; then a message offers to open it, and it stays in More → «تحديث التطبيق» */
-        var APP_VERSION = 96;   /* always the same number as CACHE_NAME in service-worker.js */
+        var APP_VERSION = 99;   /* always the same number as CACHE_NAME in service-worker.js */
         var appUpdateReady = 0;
         (function () {
             const native = !!(window.posNative && window.posNative.on);   /* the installed APK is updated by a new APK, not by the website */
@@ -13482,7 +13621,7 @@
                 if (!c || e.pointerId !== c.id) return;
                 /* v88: a long press (finger held down) is not a tap: it already vibrated once when it triggered, so lifting the finger does not vibrate again */
                 if (Date.now() - (c.at || 0) > 450) return;
-                var t = e.target && e.target.closest ? e.target.closest('button, .btn, .mode-btn, .qty-btn, .nav-item, .item-row[onclick], .pg-cell[onclick], .day-group-header, a[onclick]') : null;
+                var t = e.target && e.target.closest ? e.target.closest('button, .btn, .mode-btn, .qty-btn, .nav-item, .item-row[onclick], .pg-cell[onclick], .day-group-header, .sv-row, a[onclick]') : null;
                 if (t !== c.el || t.disabled) return;
                 try {
                     var vibMs = (typeof window.getVibrationMs === 'function') ? window.getVibrationMs() : 30;
@@ -13492,7 +13631,7 @@
             document.addEventListener('touchstart', function () {}, { passive: true });
             document.addEventListener('pointerdown', function (e) {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
-                var t = e.target && e.target.closest ? e.target.closest('button, .btn, .mode-btn, .qty-btn, .nav-item, .item-row[onclick], .pg-cell[onclick], .day-group-header, a[onclick]') : null;
+                var t = e.target && e.target.closest ? e.target.closest('button, .btn, .mode-btn, .qty-btn, .nav-item, .item-row[onclick], .pg-cell[onclick], .day-group-header, .sv-row, a[onclick]') : null;
                 if (!t || t.disabled) return;
                 tapCand = { el: t, x: e.clientX, y: e.clientY, id: e.pointerId, at: Date.now() };
                 if (t.id === 'cloud-dot') return;
@@ -15430,7 +15569,7 @@
         }
         function bkLineHtml(lv) {
             const d = ' data-c="' + lv.ci + '" data-l="' + lv.li + '"';
-            let h = '<div class="bk-line st-' + lv.status + '">';
+            let h = '<div class="bk-line st-' + lv.status + '">' + (lv.ln.ai ? aiLineCrop(lv, d) : '');
             if (lv.attached) h += '<div class="bk-main bk-att">↑ ' + (lv.targetName ? 'يخص «' + escapeHtml(lv.targetName) + '»' : 'تعديل على الفاتورة') + '</div>';
             if (lv.slots) lv.slots.forEach(sl => {
                 const dk = d + ' data-k="' + sl.k + '"';
@@ -16440,42 +16579,21 @@
                     const v = id => parseFloat((/^gemini-(\d+(?:\.\d+)?)/.exec(id) || [])[1]) || 0;
                     return list.slice().sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (/lite/.test(a) - /lite/.test(b)) || (v(b) - v(a)));
                 },
-                async ask(key, model, prompt, media, schema) {
-                    const parts = [{ text: prompt }];
+                /* v97: the answer is read while it is being written (streaming), so the app sees at once whether the service is working or stuck */
+                async ask(key, model, prompt, media, o) {
+                    const parts = [{ text: prompt }], lite = /lite/.test(model), v3 = /^gemini-[3-9]/.test(model);
                     if (media) parts.push({ inlineData: { mimeType: media.mime, data: media.data } });
-                    const body = { contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema || AI_SCHEMA } };
-                    const url = this.base + 'models/' + encodeURIComponent(model) + ':generateContent';
-                    const send = b => aiFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(b) }, schema ? 110000 : 50000);
-                    let j;
-                    if (!schema && /^gemini-[3-9]/.test(model)) {   /* speech: quick answer; handwriting: let it think */
-                        const fast = JSON.parse(JSON.stringify(body)); fast.generationConfig.thinkingConfig = { thinkingLevel: 'low' };
-                        try { j = await send(fast); } catch (e) { if (e.status !== 400 || e.kind === 'key') throw e; j = await send(body); }
-                    } else j = await send(body);
-                    const c = (j.candidates || [])[0];
-                    const text = ((c && c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('');
+                    const cfg = { maxOutputTokens: o.lines ? 16000 : 8000 };
+                    const url = this.base + 'models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse';
+                    const send = level => aiStream(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: level ? Object.assign({ thinkingConfig: { thinkingLevel: level } }, cfg) : cfg }) }, o);
+                    let text;
+                    try { text = await send(!v3 ? '' : o.careful ? 'medium' : lite ? 'minimal' : 'low'); }
+                    catch (e) { if (e.status !== 400 || e.kind === 'key' || !v3) throw e; text = await send(''); }   /* a model that does not know this setting */
                     if (!text) { const e = new Error('empty answer'); e.kind = 'empty'; throw e; }
                     return text;
                 }
             }
         };
-        const AI_SCHEMA = (function () {
-            const S = { type: 'STRING' }, N = { type: 'NUMBER' }, I = { type: 'INTEGER' }, B = { type: 'BOOLEAN' };
-            return { type: 'OBJECT', required: ['transcript', 'sales'], properties: {
-                transcript: S,
-                sales: { type: 'ARRAY', items: { type: 'OBJECT', required: ['said', 'items'], properties: {
-                    said: S,
-                    items: { type: 'ARRAY', items: { type: 'OBJECT', required: ['heard', 'product', 'kind', 'quantity', 'unit_said', 'unsure'], properties: {
-                        heard: S, product: I, other_products: { type: 'ARRAY', items: I }, kind: { type: 'STRING', enum: ['pieces', 'dinars', 'kilos', 'grams', 'bag', 'halfbag'] },
-                        quantity: N, unit_said: B, said_total: N, free: B, discount: N, debt: B, partial_debt: N, debtor: S, extra_gurush: N, unsure: B } } },
-                    whole_discount: N, whole_debt: B, debtor: S, transfer_all: B, transfer_amount: N, buyer: S, unused: S } } }
-            } };
-        })();
-        const AI_PAGE_SCHEMA = (function () {
-            const S = { type: 'STRING' }, N = { type: 'NUMBER' }, I = { type: 'INTEGER' }, B = { type: 'BOOLEAN' };
-            return { type: 'OBJECT', required: ['lines'], properties: { page_number: I, lines: { type: 'ARRAY', items: { type: 'OBJECT', required: ['type', 'text'], properties: {
-                type: { type: 'STRING', enum: ['sale', 'separator', 'hour', 'unreadable', 'crossed_out', 'other'] }, text: S, column: I, hour: N, amount: N, name: S, product: I, other_products: { type: 'ARRAY', items: I }, last_number: N, count: N,
-                bag: { type: 'STRING', enum: ['none', 'bag', 'halfbag'] }, same_sale: B, free: B, discount: N, debt: B, partial_debt: N, debtor: S, unsure: B, box: { type: 'ARRAY', items: I } } } } } };
-        })();
         async function aiFetch(url, opt, ms) {
             const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
             let res;
@@ -16485,15 +16603,12 @@
             let j = null;
             try { j = await res.json(); } catch (e) { j = null; }
             if (res.ok && j) return j;
-            const er = (j && j.error) || {}, x = new Error(er.message || ('http ' + res.status));
-            x.status = res.status;
-            x.kind = (res.status === 401 || res.status === 403 || /API[ _]key/i.test(er.message || '')) ? 'key' : res.status === 429 ? 'limit' : res.status === 404 ? 'model' : res.status >= 500 ? 'busy' : 'other';
-            if (x.kind === 'limit') x.daily = /per ?day|PerDay|daily/i.test(JSON.stringify(er));
-            throw x;
+            throw aiHttpError(res.status, j);
         }
         const AI_ERR = {
             net: 'لا يوجد اتصال بالإنترنت. التسجيل محفوظ هنا، اضغط «أعد المحاولة» عندما يرجع الاتصال.',
             slow: 'تأخر الرد كثيراً. التسجيل محفوظ هنا، أعد المحاولة.',
+            cut: 'وصل الرد ناقصاً فلم أستخدمه. أعد المحاولة.',
             key: 'مفتاح الذكاء الاصطناعي غير صحيح أو غير مسموح. راجعه في: المزيد ← المساعد الصوتي.',
             limit: 'انتهى الحد المجاني حالياً. التسجيل محفوظ هنا؛ أعد المحاولة بعد قليل، أو سجّل البيع يدوياً.',
             busy: 'خدمة الذكاء الاصطناعي مشغولة الآن. التسجيل محفوظ هنا، أعد المحاولة.',
@@ -16501,26 +16616,93 @@
             empty: 'لم يصل رد مفهوم. أعد المحاولة أو تكلم من جديد.',
             other: 'حدث خطأ من خدمة الذكاء الاصطناعي. أعد المحاولة.'
         };
-        const aiRest = new Map();   /* model -> not before (its free limit was reached) */
-        async function aiAsk(prompt, media, schema) {
-            const P = AI_PROVIDERS[aiCfg.provider], key = aiKey();
+        function aiHttpError(status, j) {
+            const er = (j && j.error) || {}, x = new Error(er.message || ('http ' + status));
+            x.status = status;
+            x.kind = (status === 401 || status === 403 || /API[ _]key/i.test(er.message || '')) ? 'key' : status === 429 ? 'limit' : status === 404 ? 'model' : status >= 500 ? 'busy' : 'other';
+            if (x.kind === 'limit') x.daily = /per ?day|PerDay|daily/i.test(JSON.stringify(er));
+            return x;
+        }
+        /* v97: reads the answer piece by piece. o.signal stops it, o.onText gets the text written so far */
+        async function aiStream(url, opt, o) {
+            const net = () => { const x = new Error('network'); x.kind = o.signal && o.signal.aborted ? 'stopped' : 'net'; return x; };
+            let res;
+            try { res = await fetch(url, Object.assign({}, opt, { signal: o.signal, cache: 'no-store', referrerPolicy: 'strict-origin-when-cross-origin' })); } catch (e) { throw net(); }
+            if (!res.ok) { let j = null; try { j = await res.json(); } catch (e) {} throw aiHttpError(res.status, Array.isArray(j) ? j[0] : j); }
+            let text = '', rest = '', cut = '';
+            const take = line => {
+                if (line.indexOf('data:') !== 0) return;
+                let j; try { j = JSON.parse(line.slice(5)); } catch (e) { return; }
+                if (j.error) throw aiHttpError(Number(j.error.code) || 500, j);
+                const c = (j.candidates || [])[0]; if (!c) return;
+                if (c.finishReason && c.finishReason !== 'STOP') cut = c.finishReason;
+                const t = ((c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('');
+                if (t) { text += t; if (o.onText) o.onText(text); }
+            };
+            const eat = s => { rest += s; const l = rest.split(/\r?\n/); rest = l.pop(); l.forEach(take); };
+            if (res.body && res.body.getReader && typeof TextDecoder !== 'undefined') {
+                const rd = res.body.getReader(), dec = new TextDecoder();
+                for (;;) { let r; try { r = await rd.read(); } catch (e) { throw net(); } if (r.done) break; eat(dec.decode(r.value, { stream: true })); }
+                eat(dec.decode());
+            } else { let s; try { s = await res.text(); } catch (e) { throw net(); } eat(s); }
+            take(rest);
+            if (cut) { const x = new Error('cut: ' + cut); x.kind = 'cut'; throw x; }   /* an answer that stopped in the middle is never used */
+            return text;
+        }
+        const aiRest = new Map();   /* model -> not before (its free limit was reached, or it was slow) */
+        const AI_LOG_KEY = 'pos_ai_log';
+        let aiLog = safeLoad(AI_LOG_KEY, []); if (!Array.isArray(aiLog)) aiLog = [];
+        function aiLogAdd(x) { aiLog.unshift(x); aiLog = aiLog.slice(0, 12); try { localStorage.setItem(AI_LOG_KEY, JSON.stringify(aiLog)); } catch (e) {} }
+        /* strongest first, then a light one, then the next strong one: models of different kinds are rarely busy together */
+        function aiOrder(list) { const a = list.filter(m => !/lite/.test(m)), b = list.filter(m => /lite/.test(m)), out = []; while (a.length || b.length) { if (a.length) out.push(a.shift()); if (b.length) out.push(b.shift()); } return out; }
+        /* v97: never waits for one slow model. If the first has written nothing after a few seconds, a second one starts beside it, then a third.
+           The first complete answer is used, the others are stopped. After o.max it stops and says so. */
+        const AI_T = { photo: { wait: 9000, stall: 9000, max: 60000 }, voice: { wait: 4000, stall: 5000, max: 35000 } };
+        async function aiAsk(prompt, media, o) {
+            const P = AI_PROVIDERS[aiCfg.provider], key = aiKey(); o = o || {};
             if (!P || !key) { const e = new Error('no key'); e.kind = 'key'; throw e; }
             let list = aiCfg.models[aiCfg.provider] || [];
             if (!list.length) { list = P.rank(await P.listModels(key)); aiCfg.models[aiCfg.provider] = list; aiSaveCfg(); }
-            if (aiCfg.model && aiCfg.model !== 'auto') list = [aiCfg.model];
+            list = aiCfg.model && aiCfg.model !== 'auto' ? [aiCfg.model] : aiOrder(list);
             if (!list.length) { const e = new Error('no model'); e.kind = 'model'; throw e; }
-            const ready = list.filter(m => !(aiRest.get(m) > Date.now()));
-            let last = null, net = 0;
-            for (const m of (ready.length ? ready : list).slice(0, 6)) {
-                try { const text = await P.ask(key, m, prompt, media, schema); return { text, model: m }; }
-                catch (e) {
-                    last = e;
-                    if (e.kind === 'key' || e.kind === 'net') throw e;
-                    if (e.kind === 'slow' && ++net > 1) throw e;
-                    aiRest.set(m, Date.now() + (e.kind === 'limit' ? (e.daily ? 3 * 3600000 : 60000) : e.kind === 'model' ? 6 * 3600000 : 20000));
-                }
-            }
-            throw last;
+            const free = list.filter(m => !(aiRest.get(m) > Date.now())), todo = (free.length ? free : list).slice(0, 6), T = AI_T[o.lines ? 'photo' : 'voice'];
+            const t0 = Date.now(), runs = [], log = { at: t0, kind: o.lines ? 'photo' : media ? 'voice' : 'text', kb: media ? Math.round(media.data.length / 1024) : 0, tries: [] };
+            return new Promise((done, fail) => {
+                let over = false, timer = 0, last = null;
+                const end = (fn, v, res) => {
+                    if (over) return; over = true; clearInterval(timer);
+                    runs.forEach(r => { if (!r.end) { r.end = 1; r.ctl.abort(); log.tries.push([r.m, 'stopped', Date.now() - r.t]); } });
+                    log.ms = Date.now() - t0; log.res = res; aiLogAdd(log); fn(v);
+                };
+                const start = () => {
+                    const m = todo.shift(); if (!m || over) return false;
+                    const r = { m, t: Date.now(), mark: Date.now(), n: 0, ctl: new AbortController(), end: 0 }; runs.push(r);
+                    if (o.onTry) o.onTry(runs.length, m);
+                    P.ask(key, m, prompt, media, { lines: o.lines, careful: o.careful, signal: r.ctl.signal, onText: t => { r.mark = Date.now(); if (!r.n) r.first = Date.now() - r.t; r.n = t.length; if (!over && o.onText) o.onText(t, r); } }).then(text => {
+                        if (over || r.end) return;
+                        if (o.check && !o.check(text)) { const e = new Error('incomplete'); e.kind = 'cut'; throw e; }
+                        r.end = 1; log.tries.push([m, 'ok', Date.now() - r.t, r.first || 0]);
+                        /* a model that wrote nothing while a later one finished rests for a few minutes */
+                        runs.forEach(x => { if (!x.end && !x.n) aiRest.set(x.m, Date.now() + 5 * 60000); });
+                        end(done, { text, model: m }, 'ok');
+                    }).catch(e => {
+                        if (over || r.end) return;
+                        r.end = 1; last = e; const k = e.kind || 'other'; log.tries.push([m, k, Date.now() - r.t]);
+                        if (k === 'key' || k === 'net') return end(fail, e, k);
+                        if (k !== 'cut' && k !== 'empty') aiRest.set(m, Date.now() + (k === 'limit' ? (e.daily ? 3 * 3600000 : 60000) : k === 'model' ? 6 * 3600000 : 2 * 60000));
+                        if (!start() && runs.every(x => x.end)) end(fail, last, k);
+                    });
+                    return true;
+                };
+                timer = setInterval(() => {
+                    const now = Date.now();
+                    const writing = runs.some(r => !r.end && r.n && now - r.mark < T.stall);   /* a long page that is still being written is not cut */
+                    if (now - t0 > (writing ? 170000 : o.careful ? T.max * 1.5 : T.max)) { const e = new Error('slow'); e.kind = 'slow'; runs.forEach(r => { if (!r.end) aiRest.set(r.m, now + 60000); }); return end(fail, e, 'slow'); }
+                    const live = runs.filter(r => !r.end);
+                    if (live.length < 3 && live.every(r => now - r.mark > (r.n ? T.stall : o.careful ? T.wait * 2 : T.wait)) && now - runs[runs.length - 1].t > T.wait) start();
+                }, 500);
+                start();
+            });
         }
         function aiPrompt(typed) {
             const list = products.filter(p => !p.inactive), idx = new Map();
@@ -16528,21 +16710,29 @@
             const learned = Object.values(aiLearn.map).filter(e => idx.has(String(e.pid))).sort((a, b) => (b.fixed || 0) - (a.fixed || 0) || (b.n || 0) - (a.n || 0)).slice(0, 150)
                 .map(e => '"' + e.heard + '" = ' + idx.get(String(e.pid)) + (e.mode ? ' (a bare number with it means ' + (e.mode === 'money' ? 'dinars' : 'pieces') + ')' : ''));
             const ex = aiLearn.examples.slice(-12).map(x => 'heard: ' + x.t + '\ncorrect: ' + x.out);
-            const text = 'You turn a shop seller\'s ' + (typed ? 'text' : 'speech') + ' into sales. The seller is Libyan (Benghazi dialect) in a pet shop that also sells some groceries. Answer only with the JSON.\n\n' +
+            const text = 'You turn a shop seller\'s ' + (typed ? 'text' : 'speech') + ' into sales. The seller is Libyan (Benghazi dialect) in a pet shop that also sells some groceries. Answer only in the form given at the end of the rules.\n\n' +
                 'PRODUCTS (number|name|type). P = sold by piece, W = sold by weight or by bag, PK = by piece or by kilo:\n' + lines.join('\n') + '\n\n' +
                 'RULES\n' +
                 '1. Everything said belongs to ONE sale, until the seller says that another one starts: "بيعة جديدة", "فاتورة جديدة", "بيعة ثانية", "زبون ثاني", "زبون جديد" or similar words. Then start another sale. Never split for any other reason.\n' +
                 '2. A new item starts at each quantity: "5 المراعي 7 حقة قطط بروستار ملون" is 2 items. Numbers may be words (خمسة، خمستاشر، زوز = 2، نص = 0.5، ربع = 0.25).\n' +
-                '3. product = the number of the product that is meant. Match by sound and meaning, the names are often shortened or mispronounced. If nothing fits, product = 0. Never guess a product that does not fit. If other products fit almost as well, put them in other_products and set unsure = true.\n' +
+                '3. product = the number of the product that is meant. Match by sound and meaning, the names are often shortened or mispronounced. If nothing fits, product = 0. Never guess a product that does not fit. If other products fit almost as well, put them in others and add ? to the extras.\n' +
                 '4. heard = the exact words said for the product, without the quantity and unit.\n' +
-                '5. kind: pieces (حبة، علبة، حقة، حكة، ظرف، كيس، قطعة), dinars (دينار، جنيه، جني), kilos, grams, bag (شكارة، شوال), halfbag (نص شكارة). unit_said = true only if the unit or the currency was really said. A number without a unit: pieces for type P and PK, dinars for type W.\n' +
+                '5. kind: pieces (حبة، علبة، حقة، حكة، ظرف، كيس، قطعة), dinars (دينار، جنيه، جني), kilos, grams, bag (شكارة، شوال), halfbag (نص شكارة). unit_said = 1 only if the unit or the currency was really said. A number without a unit: pieces for type P and PK, dinars for type W.\n' +
                 '6. quantity = the number for that kind. 0 if no number was said.\n' +
-                '7. said_total = only when both a quantity and a price in dinars were said for the same item.\n' +
-                '8. free = given for nothing (بلاش، هدية). discount = dinars taken off that item (سامحته في، خصم). debt / partial_debt / debtor = دين، سلف. extra_gurush = extra given on top (زيادة), in gurush; 100 gurush = 1 dinar. whole_discount, whole_debt, transfer_all, transfer_amount (تحويل), buyer only when said about the whole sale.\n' +
+                '7. total = only when both a quantity and a price in dinars were said for the same item.\n' +
+                '8. free = given for nothing (بلاش، هدية). discount = dinars taken off that item (سامحته في، خصم). debt = دين، سلف. extra = extra given on top (زيادة), in gurush; 100 gurush = 1 dinar. A discount, debt, bank transfer (تحويل) or buyer said about the whole sale goes in the C line.\n' +
                 '9. If the seller corrects himself ("لا لا خليها 3"), keep only the final version.\n' +
                 '10. unused = words that matter but that you did not use, else empty. Ignore greetings, coughs and other people talking.\n' +
-                '11. transcript = everything said, written as it was said in Arabic. said = the part of it that belongs to that sale. If nothing about a sale was said, sales = [].\n' +
-                '12. Never invent anything that was not said.\n' +
+                '11. Everything said is written as it was said in Arabic. If nothing about a sale was said, give only the T and END lines.\n' +
+                '12. Never invent anything that was not said.\n\n' +
+                'THE ANSWER: plain text only, no JSON, no explanation. Fields separated by |, exactly in these forms:\n' +
+                'T|everything that was said        (always the first line)\n' +
+                'N|the part of it that belongs to this sale        (starts each sale; leave the part empty if there is only one sale)\n' +
+                'I|heard|product|kind|quantity|unit_said 1 or 0|others|extras        (one for each item)\n' +
+                'C|extras of the whole sale        (only if there are any)\n' +
+                'END        (always the last line)\n' +
+                'others: product numbers separated by commas, or empty. extras of an item, separated by ; : ? (not sure), total=N, free, discount=N, debt=NAME (the name may be empty), part=N (the amount of a partial debt), extra=N. extras of the whole sale: discount=N, debt=NAME, transfer (all of it), transfer=N (a part), buyer=NAME, unused=WORDS.\n' +
+                'Example:\nT|5 المراعي 7 حقة قطط بروستار فاتورة جديدة 3 زبادي دين على سالم\nN|5 المراعي 7 حقة قطط بروستار\nI|المراعي|7|pieces|5|0||\nI|قطط بروستار|14|pieces|7|1|15|?\nN|3 زبادي دين على سالم\nI|زبادي|21|pieces|3|0||debt=سالم\nEND\n' +
                 (learned.length ? '\nTHIS SELLER\'S WORDS, confirmed before. They are always right:\n' + learned.join('\n') + '\n' : '') +
                 (ex.length ? '\nEARLIER CORRECTIONS BY THE SELLER. Learn the pattern:\n' + ex.join('\n') + '\n' : '') +
                 (typed ? '\nTHE SELLER WROTE:\n' + typed : '\nThe speech is in the audio.');
@@ -16551,7 +16741,7 @@
         /* checks the answer strictly: anything strange becomes empty or red, never a silent sale */
         function aiParse(text, ids) {
             let j;
-            try { j = JSON.parse(String(text).replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '')); } catch (e) { const x = new Error('bad json'); x.kind = 'empty'; throw x; }
+            try { j = /^\s*(```(?:json)?\s*)?\{/.test(text) ? JSON.parse(String(text).replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '')) : aiVoiceLines(text); } catch (e) { const x = new Error('bad json'); x.kind = 'empty'; throw x; }
             const num = v => { const n = Number(v); return isFinite(n) && n > 0 && n < 100000 ? Math.round(n * 1000) / 1000 : 0; };
             const str = v => String(v === undefined || v === null ? '' : v).trim().slice(0, 200);
             const id = n => (Number.isInteger(Number(n)) && Number(n) >= 1 && Number(n) <= ids.length) ? ids[Number(n) - 1] : '';
@@ -16572,24 +16762,105 @@
             return { ids: base.ids, text: 'The picture is one page of a shop\'s HANDWRITTEN sales in Arabic (Benghazi, Libya; a pet shop that also sells some groceries). Read it into the JSON.\n\n' + list +
                 'HOW THE PAGE IS WRITTEN\n' +
                 '1. Reading order: start at the RIGHT column and read it top to bottom, then the next column to its left top to bottom, then the next. Give the lines in exactly this order. If there is only one column, read it top to bottom.\n' +
-                '2. A sale line is, from right to left: the amount in dinars, then the product name, then sometimes one more number. Example: "10 رويال 6". amount = 10, name = "رويال", last_number = 6. Do not decide what last_number means; just give it.\n' +
-                '3. The name is usually only one or two words of the product name, not the full name. product = the number of the product that is most likely meant. If several products fit, put the others in other_products and set unsure = true. If nothing fits, product = 0. Never force a product.\n' +
-                '4. name = the word or words exactly as written, without numbers.\n' +
-                '5. type hour = a time of day written alone between the sales ("10", "الساعة 10", "10:00", often underlined or in the middle). hour = that number as written. A lone number with no product name is an hour, not a sale.\n' +
-                '6. ONE SALE = ALL THE LINES WRITTEN UNDER EACH OTHER UNTIL A DRAWN LINE. The seller writes one customer\'s products under each other (one or many lines), then draws a horizontal line by hand, small or long, then writes the next customer. For EVERY such drawn line give an entry of type separator, in its exact place in the reading order (text can be empty). Never skip one and never invent one: a wrong separator mixes two customers or splits one.\n' +
-                '   Not separators: the printed lines or squares of the notebook paper (they repeat evenly over the whole page and are thinner and paler than the pen), vertical lines between columns, a line drawn THROUGH words (that is crossed_out), and the strokes of letters. If the lines of the paper are printed, only the lines drawn with the pen count.\n' +
-                '   column = the number of the column the line is in, 1 = the right one. same_sale = true only when a bracket, an arrow or a plus sign joins a line to the one above it in spite of a separator or a new column.\n' +
-                '7. count = only if a number of pieces is written with a word such as حبة, علبة, حكة. bag = bag or halfbag only if شكارة / شوال / نص شكارة is written.\n' +
-                '8. دين or سلف = debt (partial_debt if an amount is written for it, debtor = the name). بلاش or هدية = free. خصم or سامحته = discount in dinars. If such words are alone on their own line, put them on the product line above them (the same sale).\n' +
-                '9. A line you cannot read: type unreadable, with what you can make out in text. NEVER skip a line silently and never invent one. A crossed-out line: type crossed_out. Titles, dates, totals and notes: type other.\n' +
-                '10. Digits may be Arabic (٠١٢٣٤٥٦٧٨٩) or 0-9. Read them carefully: ٢ and ٣, ٧ and ٨, 1 and 7. A decimal such as 2.5 or ٢٫٥ stays a decimal. If a digit is unclear, set unsure = true.\n' +
-                '11. page_number = the page number written at the edge or top of the page, 0 if none.\n' +
-                '12. text = the whole line as written. box = [ymin, xmin, ymax, xmax] of the line in the picture, 0 to 1000.\n' + words };
+                '2. A sale line is, from right to left: the amount in dinars, then the product name, then sometimes one more number (last). Example: "10 رويال 6": amount 10, name رويال, last 6. Do not decide what the last number means; just give it.\n' +
+                '3. The name is usually only one or two words of the product name, not the full name. product = the number of the product that is most likely meant. If several products fit, put the others in others and add ? to the extras. If nothing fits, product = 0. Never force a product.\n' +
+                '4. An hour = a time of day written alone between the sales ("10", "الساعة 10", "10:00", often underlined or in the middle). A lone number with no product name is an hour, not a sale.\n' +
+                '5. ONE SALE = ALL THE LINES WRITTEN UNDER EACH OTHER UNTIL A DRAWN LINE. The seller writes one customer\'s products under each other (one or many lines), then draws a horizontal line by hand, small or long, then writes the next customer. For EVERY such drawn line (separator) give an L line, in its exact place in the reading order. Never skip one and never invent one: a wrong separator mixes two customers or splits one.\n' +
+                '   Not separators: the printed lines or squares of the notebook paper (they repeat evenly over the whole page and are thinner and paler than the pen), vertical lines between columns, a line drawn THROUGH words (that is crossed out), and the strokes of letters. If the lines of the paper are printed, only the lines drawn with the pen count.\n' +
+                '6. A line you cannot read: U. NEVER skip a line silently and never invent one. Titles, dates, totals and notes: O.\n' +
+                '7. Digits may be Arabic (٠١٢٣٤٥٦٧٨٩) or 0-9; answer with 0-9. Read them carefully: ٢ and ٣, ٧ and ٨, 1 and 7. A decimal such as 2.5 or ٢٫٥ stays a decimal. If a digit is unclear, add ? to the extras.\n\n' +
+                'THE ANSWER: plain text only, no JSON, no explanation. One line for each line of the page, fields separated by |, exactly in these forms:\n' +
+                'P|page number written at the edge or top of the page, 0 if none        (always the first line)\n' +
+                'S|column|amount|name|product|last|others|extras|ymin xmin ymax xmax\n' +
+                'L|column\n' +
+                'H|hour as written\n' +
+                'U|column|what you can make out|ymin xmin ymax xmax\n' +
+                'X|text of a crossed-out line\n' +
+                'O|text of any other line\n' +
+                'END        (always the last line)\n' +
+                'column: 1 = the right one. name: the word or words exactly as written, without numbers. last: empty if there is none. others: product numbers separated by commas, or empty. The four position numbers are 0 to 1000 in the picture.\n' +
+                'extras: empty, or some of these separated by ; : ? (not sure), count=N (only if a number of pieces is written with a word such as حبة, علبة, حكة), bag or halfbag (only if شكارة / شوال / نص شكارة is written), same (a bracket, arrow or plus sign joins this line to the one above in spite of a separator or a new column), free (بلاش, هدية), discount=N (خصم, سامحته), debt=NAME (دين, سلف; the name may be empty), part=N (the amount written for the debt). If such words are alone on their own line, put them on the product line above them.\n' +
+                'Example:\nP|2\nS|1|10|رويال|14|6|||120 700 150 930\nS|1|3|المراعي|7||9,12|?|160 710 190 930\nL|1\nH|11\nS|2|5|زبادي|21|||debt=علي|125 380 155 600\nEND\n' + words };
+        }
+        /* v98: speech comes back as short lines too (like a page), instead of long JSON */
+        function aiVoiceLines(text) {
+            const n = v => { const x = Number(String(v || '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/, '.')); return isFinite(x) ? x : 0; };
+            const ex = s => { const o = {}; String(s || '').split(';').forEach(x => { const i = x.indexOf('='), k = (i < 0 ? x : x.slice(0, i)).trim().toLowerCase(); if (k) o[k] = i < 0 ? '' : x.slice(i + 1).trim(); }); return o; };
+            const out = { transcript: '', sales: [] }; let cur = null; const open = said => { cur = { said, items: [] }; out.sales.push(cur); };
+            String(text).split(/\r?\n/).forEach(row => {
+                const f = row.trim().split('|').map(x => x.trim()), k = f[0].toUpperCase();
+                if (!row.trim() || k === 'END' || /^```/.test(k)) return;
+                if (k === 'T') out.transcript = f.slice(1).join(' ');
+                else if (k === 'N') open(f[1] || '');
+                else if (k === 'I' && f.length >= 5) {
+                    if (!cur) open('');
+                    const e = ex(f[7]), i = { heard: f[1], product: n(f[2]), kind: f[3].toLowerCase(), quantity: n(f[4]), unit_said: f[5] === '1', other_products: (String(f[6] || '').match(/\d+/g) || []).map(Number) };
+                    if ('?' in e) i.unsure = true; if ('free' in e) i.free = true; if ('total' in e) i.said_total = n(e.total); if ('discount' in e) i.discount = n(e.discount); if ('extra' in e) i.extra_gurush = n(e.extra);
+                    if ('debt' in e) { i.debt = true; i.debtor = e.debt; } if ('part' in e) i.partial_debt = n(e.part);
+                    cur.items.push(i);
+                } else if (k === 'C') {
+                    if (!cur) open(''); const e = ex(f[1]);
+                    if ('discount' in e) cur.whole_discount = n(e.discount); if ('debt' in e) { cur.whole_debt = true; cur.debtor = e.debt; } if ('transfer' in e) { if (e.transfer) cur.transfer_amount = n(e.transfer); else cur.transfer_all = true; }
+                    if ('buyer' in e) cur.buyer = e.buyer; if ('unused' in e) cur.unused = e.unused;
+                } else { if (!cur) open(''); cur.unused = [cur.unused, row.trim()].filter(Boolean).join('، '); }   /* a strange line is shown to the seller, never dropped */
+            });
+            out.sales = out.sales.filter(s => s.items.length || s.unused); if (out.sales.length === 1 && !out.sales[0].said) out.sales[0].said = out.transcript;
+            return out;
+        }
+        /* the silence before, after and between the words is not sent: less to upload and to listen to. The words themselves are untouched */
+        function aiTrimSilence(d, rate) {
+            const F = Math.round(rate * 0.02), n = Math.floor(d.length / F); if (n < 40) return d;
+            const e = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let j = i * F; j < (i + 1) * F; j++) s += d[j] * d[j]; e[i] = Math.sqrt(s / F); }
+            const o = Array.from(e).sort((a, b) => a - b), lo = o[Math.floor(n * 0.1)], hi = o[Math.floor(n * 0.95)];
+            if (hi < lo * 4) return d;   /* noisy place: words and noise cannot be told apart, everything is sent */
+            const th = Math.min(Math.max(lo * 2, 0.002), hi * 0.08), keep = new Uint8Array(n), PAD = 15;   /* 0.3 s around every word */
+            for (let i = 0; i < n; i++) if (e[i] > th) for (let j = Math.max(0, i - PAD); j <= Math.min(n - 1, i + PAD); j++) keep[j] = 1;
+            const k = keep.reduce((a, b) => a + b, 0); if (k < 20 || k > n * 0.93) return d;
+            const out = new Float32Array(k * F); let p = 0; for (let i = 0; i < n; i++) if (keep[i]) { out.set(d.subarray(i * F, (i + 1) * F), p); p += F; } return out;
+        }
+        /* opens the line to the service while the person is still speaking or taking the picture */
+        let aiWarmAt = 0;
+        function aiWarm() { const P = AI_PROVIDERS[aiCfg.provider]; if (!P || !aiKey() || Date.now() - aiWarmAt < 50000) return; aiWarmAt = Date.now(); const l = document.createElement('link'); l.rel = 'preconnect'; l.href = new URL(P.base).origin; l.crossOrigin = 'anonymous'; document.head.appendChild(l); setTimeout(() => l.remove(), 60000); }
+        function copyText(t) {
+            const old = () => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0;'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok; };
+            return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).then(() => true, old) : Promise.resolve(old());
+        }
+        /* a page as text: its lines, a line of dashes between customers */
+        function aiPageCarts(id) { return aiLoadDraft().carts.filter(c => c.entryId === id && (!c.deleted || c.tdel)); }
+        function aiPageText(id) { return aiPageCarts(id).map(c => c.lines.filter(l => !(l.ov && l.ov.deleted)).map(l => l.raw).join('\n')).filter(Boolean).join('\n———\n'); }
+        /* v97: the page comes back as short lines instead of long JSON: about a third of the writing, so about a third of the waiting.
+           The last line must be END; without it the answer is not complete and is not used. */
+        function aiPageDone(text) { return /(^|\n)\s*END\s*(```\s*)?$/.test(String(text).trim()) || /^\s*(```(?:json)?\s*)?\{/.test(text); }
+        function aiPageLines(text) {
+            const out = { page_number: 0, lines: [] }, n = v => { const x = Number(String(v || '').trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/, '.')); return isFinite(x) ? x : 0; };
+            const box = s => { const b = (String(s || '').match(/\d+/g) || []).map(Number); return b.length === 4 ? b : null; };
+            String(text).split(/\r?\n/).forEach(row => {
+                const f = row.trim().split('|').map(x => x.trim()), k = f[0].toUpperCase();
+                if (!row.trim() || k === 'END' || /^```/.test(k)) return;
+                if (k === 'P') out.page_number = n(f[1]);
+                else if (k === 'L') out.lines.push({ type: 'separator', text: '', column: n(f[1]) });
+                else if (k === 'H') out.lines.push({ type: 'hour', text: f[1] || '', hour: /\d|[٠-٩]/.test(f[1] || '') ? n(String(f[1]).split(':')[0]) : -1 });
+                else if (k === 'X') out.lines.push({ type: 'crossed_out', text: f[1] || '' });
+                else if (k === 'O') out.lines.push({ type: 'other', text: f[1] || '' });
+                else if (k === 'U') out.lines.push({ type: 'unreadable', column: n(f[1]), text: f[2] || '', box: box(f[3]) });
+                else if (k === 'S' && f.length >= 5) {
+                    const l = { type: 'sale', column: n(f[1]), amount: n(f[2]), name: f[3], product: n(f[4]), last_number: n(f[5]), other_products: (String(f[6] || '').match(/\d+/g) || []).map(Number), box: box(f[8]) };
+                    l.text = [f[2], f[3], f[5]].filter(x => x && x !== '0').join(' ');
+                    String(f[7] || '').split(';').forEach(x => {
+                        const p = x.split('='), a = p[0].trim().toLowerCase(), v = (p[1] || '').trim();
+                        if (a === '?') l.unsure = true; else if (a === 'bag' || a === 'halfbag') l.bag = a; else if (a === 'count') l.count = n(v); else if (a === 'same') l.same_sale = true; else if (a === 'free') l.free = true;
+                        else if (a === 'discount') l.discount = n(v); else if (a === 'debt') { l.debt = true; l.debtor = v; } else if (a === 'part') l.partial_debt = n(v);
+                    });
+                    out.lines.push(l);
+                }
+                else out.lines.push({ type: 'unreadable', column: 0, text: row.trim().slice(0, 160) });   /* a line in a strange form is shown to the seller, never dropped */
+            });
+            return out;
         }
         /* one page -> sales, in reading order; hours and lines that are not sales are kept apart, nothing disappears */
         function aiParsePage(text, ids) {
             let j;
-            try { j = JSON.parse(String(text).replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '')); } catch (e) { const x = new Error('bad json'); x.kind = 'empty'; throw x; }
+            try { j = /^\s*(```(?:json)?\s*)?\{/.test(text) ? JSON.parse(String(text).replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '')) : aiPageLines(text); } catch (e) { const x = new Error('bad json'); x.kind = 'empty'; throw x; }
             const num = v => { const n = Number(v); return isFinite(n) && n > 0 && n < 100000 ? Math.round(n * 1000) / 1000 : 0; };
             const str = v => String(v === undefined || v === null ? '' : v).trim().slice(0, 160);
             const id = n => (Number.isInteger(Number(n)) && Number(n) >= 1 && Number(n) <= ids.length) ? ids[Number(n) - 1] : '';
@@ -16662,7 +16933,7 @@
 
         /* ---------- v93: the queue. A recording or a photo is written to the phone's storage the moment it is taken, then read in
            the background, one after another. It stays there (to listen or look again) until its sales are confirmed or deleted. ---------- */
-        let aiDbP = null, aiJobs = [], aiJobsReady = null, aiBusyId = '', aiQWait = 0, aiQErr = null;
+        let aiDbP = null, aiJobs = [], aiJobsReady = null, aiQWait = 0, aiQErr = null;
         function aiDb() {
             if (!aiDbP) aiDbP = new Promise((ok, no) => {
                 const q = indexedDB.open('pos-ai-db', 1);
@@ -16714,18 +16985,32 @@
         function aiOpenCount(k) { return aiWaiting().filter(j => !k || (j.kind === 'photo') === (k === 'photo')).length + (k === 'photo' ? aiJobs.filter(j => j.status === 'tray').length : 0) + aiLoadDraft().carts.filter(c => !c.deleted && (!k || aiKind(c) === k)).length; }
         function aiBadge() { [['ai-pend', 'voice'], ['ph-pend', 'photo']].forEach(x => { const b = document.getElementById(x[0]); if (!b) return; const n = aiOpenCount(x[1]); b.style.display = n ? '' : 'none'; b.textContent = 'راجع ' + n; }); }
         function aiQueueRetry() { aiQWait = 0; aiQErr = null; aiJobs.forEach(j => { if (j.status === 'err') { j.status = 'wait'; j.tries = 0; } }); aiPump(); }
+        /* v97: up to three at the same time, so a page that is being read never holds back the other pages or a recording */
+        const aiRun = new Map();   /* job -> how it is going */
+        function aiRunText(id) {
+            const r = aiRun.get(id); if (!r) return '';
+            const s = Math.round((Date.now() - r.t0) / 1000);
+            return (r.photo ? 'جاري القراءة… ' : 'جاري الفهم… ') + s + ' ث' + (r.lines ? ' · قرأ ' + r.lines + (r.lines > 10 ? ' سطراً' : ' أسطر') : r.tries > 1 ? ' · الخدمة بطيئة، يجرّب نموذجاً آخر' : '');
+        }
+        setInterval(() => { if (aiRun.size) document.querySelectorAll('[data-run]').forEach(el => { const t = aiRunText(el.dataset.run); if (t && el.textContent !== t) el.textContent = t; }); }, 500);
         async function aiPump() {
             await aiJobsLoad();
-            if (aiBusyId || !aiKey() || Date.now() < aiQWait) return;
-            const job = aiJobs.find(j => j.status === 'wait');
-            if (!job) return;
-            if (navigator.onLine === false) { aiQErr = { kind: 'net' }; aiRedraw(); return; }
-            aiBusyId = job.id; aiRedraw();
+            while (aiRun.size < 3 && aiKey() && Date.now() >= aiQWait) {
+                const job = aiJobs.find(j => j.status === 'wait' && !aiRun.has(j.id));
+                if (!job) return;
+                if (navigator.onLine === false) { aiQErr = { kind: 'net' }; aiRedraw(); return; }
+                aiRun.set(job.id, { t0: Date.now(), photo: job.kind === 'photo', tries: 0, lines: 0 });
+                aiRunJob(job); aiRedraw();
+            }
+        }
+        async function aiRunJob(job) {
+            const run = aiRun.get(job.id);
             try {
                 const full = await aiJobGet(job.id);
                 if (!full) { aiJobs = aiJobs.filter(x => x.id !== job.id); return; }
                 const photo = job.kind === 'photo', pr = photo ? aiPagePrompt() : aiPrompt(job.kind === 'text' ? full.text : '');
-                const a = await aiAsk(pr.text, photo ? { mime: 'image/jpeg', data: full.data } : (full.data ? { mime: 'audio/wav', data: full.data } : null), photo ? AI_PAGE_SCHEMA : null);
+                const a = await aiAsk(pr.text, photo ? { mime: 'image/jpeg', data: full.data } : (full.data ? { mime: 'audio/wav', data: full.data } : null), { lines: photo, careful: photo && !!full.careful, check: aiPageDone,
+                    onTry: n => { run.tries = n; }, onText: s => { if (photo) run.lines = Math.max(run.lines, (s.match(/(^|\n)[SU]\|/g) || []).length); } });
                 aiQErr = null;
                 const st = aiLoadDraft();
                 if (!aiJobs.some(x => x.id === job.id)) return;   /* deleted while it was being read */
@@ -16750,14 +17035,15 @@
                 st.carts = st.carts.map((c, i) => [c, i]).sort((x, y) => (pos.get(x[0].entryId) - pos.get(y[0].entryId)) || x[1] - y[1]).map(x => x[0]);
                 if (photo) aiHours(job.batch);
                 aiSaveDraft();
-                await aiJobSet(job.id, { status: 'done' });
+                await aiJobSet(job.id, { status: 'done', err: '', careful: 0 });
             } catch (e) {
                 console.error('Assistant queue', e);
                 const k = (e && e.kind) || 'other';
                 job.tries = (job.tries || 0) + 1;
-                if (k === 'empty' || k === 'other' || k === 'model') { if (job.tries >= 2) { try { await aiJobSet(job.id, { status: 'err', err: k }); } catch (x) {} } else aiQWait = Date.now() + 3000; }
-                else { aiQErr = { kind: k }; aiQWait = Date.now() + (k === 'limit' ? 90000 : k === 'key' ? 600000 : 15000); }
-            } finally { aiBusyId = ''; aiRedraw(); }
+                if (!aiJobs.some(x => x.id === job.id)) { /* deleted meanwhile */ }
+                else if (k === 'empty' || k === 'other' || k === 'model' || k === 'cut' || k === 'slow' || k === 'busy') { if (job.tries >= 2) { try { await aiJobSet(job.id, { status: aiLoadDraft().entries.some(x => x.id === job.id) ? 'done' : 'err', err: k, careful: 0 }); } catch (x) {} } else aiQWait = Date.now() + 3000; }
+                else { aiQErr = { kind: k }; aiQWait = Date.now() + (k === 'limit' ? (e.daily ? 900000 : 90000) : k === 'key' ? 600000 : 15000); }
+            } finally { aiRun.delete(job.id); aiRedraw(); }
             if (Date.now() >= aiQWait) setTimeout(aiPump, 50);
         }
         function aiQueueStart() {
@@ -16817,11 +17103,14 @@
             const days = Array.from(new Set(v.carts.filter(cv => !cv.wholeNote).map(cv => aiYmd((state.carts[cv.ci] || {}).at || Date.now())))).sort(), today = aiYmd(Date.now());
             return days.every(d => d === today) ? 'سيُسجَّل كل شيء بتاريخ اليوم.' : 'سيُسجَّل كل بيع بتاريخه: ' + days.map(d => d === today ? 'اليوم' : d.split('-').reverse().map(Number).join('/')).join('، ') + '.';
         }
+        /* v98: above each line of a review, the exact piece of the page it was read from. A tap shows it in the whole page */
+        function aiLineCrop(lv, d) {
+            const a = lv.ln.ai, sc = bkState.carts[lv.ci] || {}; if (!a.photo) return '';
+            return a.box ? '<div class="ai-crop" data-act="ai-crop"' + d + ' data-crop="' + escapeHtml(sc.entryId) + '" data-box="' + JSON.stringify(a.box) + '"></div>' : '<button type="button" class="ai-pgb" data-act="ai-crop"' + d + '>لم يُحدَّد مكان هذا السطر — اعرض الصفحة</button>';
+        }
         /* under a review line: the handwriting it was read from, and similar products one tap away */
         function aiLineExtra(lv, d) {
-            const a = lv.ln.ai, sc = bkState.carts[lv.ci] || {};
-            return (a.photo && a.box ? '<div class="ai-crop" data-act="ai-crop"' + d + ' data-crop="' + escapeHtml(sc.entryId) + '" data-box="' + JSON.stringify(a.box) + '"></div>' : '') +
-                (lv.status !== 'ok' && lv.alts && lv.alts.length ? '<div class="ai-alts">' + lv.alts.map(x => '<button type="button" data-act="ai-alt" data-id="' + escapeHtml(x.id) + '"' + d + '>' + escapeHtml(x.name) + '</button>').join('') + '</div>' : '');
+            return (lv.status !== 'ok' && lv.alts && lv.alts.length ? '<div class="ai-alts">' + lv.alts.map(x => '<button type="button" data-act="ai-alt" data-id="' + escapeHtml(x.id) + '"' + d + '>' + escapeHtml(x.name) + '</button>').join('') + '</div>' : '');
         }
         /* joins one sale to the sale before it (index in the full list) */
         function aiJoinCart(i) {
@@ -16848,10 +17137,11 @@
             if (!j || !j.data) { showModal('الصورة', 'لم تعد صورة هذه الصفحة محفوظة على هذا الجهاز.', false, () => {}); return; }
             const o = document.createElement('div');
             o.className = 'ai-view';
-            o.innerHTML = '<div class="ai-view-in"><img alt="صفحة المبيعات" src="data:image/jpeg;base64,' + j.data + '">' + (box ? '<i style="top:' + box[0] / 10 + '%;left:' + box[1] / 10 + '%;height:' + (box[2] - box[0]) / 10 + '%;width:' + (box[3] - box[1]) / 10 + '%"></i>' : '') + '</div><button type="button" class="btn btn-red">إغلاق</button>';
+            o.innerHTML = '<div class="ai-view-in"><div class="ai-vw' + (box ? ' big' : '') + '"><img alt="صفحة المبيعات" src="data:image/jpeg;base64,' + j.data + '">' + (box ? '<i style="top:' + box[0] / 10 + '%;left:' + box[1] / 10 + '%;height:' + (box[2] - box[0]) / 10 + '%;width:' + (box[3] - box[1]) / 10 + '%"></i>' : '') + '</div></div><button type="button" class="btn btn-red">إغلاق</button>';
             o.addEventListener('click', e => { if (e.target === o || e.target.closest('button')) o.remove(); });
             document.body.appendChild(o);
             const mark = o.querySelector('i'), img = o.querySelector('img');
+            img.addEventListener('click', e => { const w = img.parentNode, v = w.parentNode, a = img.getBoundingClientRect(), b = v.getBoundingClientRect(), fx = (e.clientX - a.left) / a.width, fy = (e.clientY - a.top) / a.height; w.classList.toggle('big'); const c = img.getBoundingClientRect(); v.scrollLeft += c.left + fx * c.width - (b.left + b.width / 2); v.scrollTop += c.top + fy * c.height - (b.top + b.height / 2); });   /* a tap makes it bigger there, another tap shows the whole page */
             if (mark) (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => mark.scrollIntoView({ block: 'center', inline: 'center' }));
         }
         /* the piece of the page a line was read from, shown under that line in the review */
@@ -16862,23 +17152,23 @@
                 try {
                     if (!aiPicUrls.has(id)) { const j = await aiJobGet(id); if (!j || !j.data) { el.remove(); continue; } const im = new Image(); im.src = 'data:image/jpeg;base64,' + j.data; await im.decode(); if (aiPicUrls.size > 6) aiPicUrls.clear(); aiPicUrls.set(id, im); }
                     const im = aiPicUrls.get(id), W = im.naturalWidth, H = im.naturalHeight;
-                    const y = Math.max(0, (b[0] - 8) / 1000 * H), x = Math.max(0, (b[1] - 10) / 1000 * W), h = Math.min(H - y, (b[2] - b[0] + 16) / 1000 * H), w = Math.min(W - x, (b[3] - b[1] + 20) / 1000 * W);
-                    const cv = document.createElement('canvas'), k = Math.min(1, 640 / w); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+                    const mv = Math.min(12, Math.max(4, (b[2] - b[0]) * 0.22)), y = Math.max(0, (b[0] - mv) / 1000 * H), x = Math.max(0, (b[1] - 18) / 1000 * W), h = Math.min(H - y, (b[2] - b[0] + mv * 2) / 1000 * H), w = Math.min(W - x, (b[3] - b[1] + 36) / 1000 * W);
+                    const cv = document.createElement('canvas'), k = Math.min(2, 720 / w); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
                     cv.getContext('2d').drawImage(im, x, y, w, h, 0, 0, cv.width, cv.height);
                     el.innerHTML = ''; el.appendChild(cv);
                 } catch (e) { el.remove(); }
             }
         }
-        function aiPhotoFile(file) {   /* turned the right way up and made smaller: about 300-600 KB, still sharp enough to read */
+        function aiPhotoFile(file) {   /* turned the right way up and made smaller. v97: about 150-300 KB; the AI looks at every picture in the same limited detail, so a bigger one only takes longer to send */
             return new Promise((ok, no) => {
                 const u = URL.createObjectURL(file), im = new Image();
                 im.onload = () => {
                     try {
-                        const k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+                        const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
                         c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
                         const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
                         const t = document.createElement('canvas'), tk = 150 / Math.max(c.width, c.height); t.width = Math.round(c.width * tk); t.height = Math.round(c.height * tk); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
-                        ok({ data: c.toDataURL('image/jpeg', 0.85).split(',')[1], thumb: t.toDataURL('image/jpeg', 0.7) });
+                        ok({ data: c.toDataURL('image/jpeg', 0.8).split(',')[1], thumb: t.toDataURL('image/jpeg', 0.7) });
                     } catch (e) { no(e); } finally { URL.revokeObjectURL(u); }
                 };
                 im.onerror = () => { URL.revokeObjectURL(u); no(new Error('picture')); };
@@ -16910,7 +17200,7 @@
                     if (s >= AI_MAX_SEC) onAutoStop();
                 }, 100);
             } catch (e) { R.timer = setInterval(() => { const s = (Date.now() - R.t0) / 1000; onLevel(0.3, s); if (s >= AI_MAX_SEC) onAutoStop(); }, 250); }
-            mr.start(1000);
+            mr.start(1000); aiWarm();
             return R;
         }
         function aiReleaseMic(R) {
@@ -16933,7 +17223,7 @@
             finally { try { ctx.close(); } catch (e) {} }
             const rate = 16000, n = Math.max(1, Math.ceil(au.duration * rate)), off = new OfflineAudioContext(1, n, rate), src = off.createBufferSource();
             src.buffer = au; src.connect(off.destination); src.start();
-            const d = (await off.startRendering()).getChannelData(0);
+            const d = aiTrimSilence((await off.startRendering()).getChannelData(0), rate);
             let sum = 0; for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
             const out = new DataView(new ArrayBuffer(44 + d.length * 2)), w = (o, s) => { for (let i = 0; i < s.length; i++) out.setUint8(o + i, s.charCodeAt(i)); };
             w(0, 'RIFF'); out.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
@@ -16950,7 +17240,7 @@
             if (document.getElementById('bk-overlay') || document.getElementById('qn-overlay')) return;
             if (editingSaleId || convertingNote) { showModal('تنبيه', 'أنهِ تعديل الفاتورة أو تحويل الملاحظة أولاً.', false, () => {}); return; }
             if (!aiKey() && !aiOpenCount(PH ? 'photo' : 'voice')) { showModal(PH ? 'صور المبيعات' : 'المساعد الصوتي', 'المساعد غير مفعّل بعد على هذا الجهاز.\nيضيف المدير مفتاح Gemini من: المزيد ← المساعد الصوتي.', false, () => {}); return; }
-            aiLoadDraft(); aiPage = PH ? 'photo' : 'voice';
+            aiLoadDraft(); aiPage = PH ? 'photo' : 'voice'; aiWarm();
             const ov = document.createElement('div');
             ov.id = 'bk-overlay'; ov.className = 'qn-overlay ai-full' + (PH ? ' ai-photo' : '');
             ov.innerHTML = '<div class="qn-box ai-box"><div class="ai-head"><div class="qn-title">' + (PH ? 'صور المبيعات' : 'البيع بالصوت') + '</div><button type="button" class="btn btn-red ai-close" id="ai-close">إغلاق</button></div>' +
@@ -17078,27 +17368,40 @@
                     const ph = en.kind === 'photo', job = aiJobs.find(j => j.id === en.id);
                     const sum = cs.reduce((a, cv) => a + cv.total, 0), chk = cs.reduce((a, cv) => a + cv.lines.filter(l => l.status !== 'ok').length, 0);
                     const canJoin = !ph && first > 0 && st.carts.slice(0, first).some(c => !c.deleted && aiKind(c) === 'voice');
-                    h += '<div class="ai-entry" data-e="' + escapeHtml(en.id) + '"><div class="ai-top"><b>' + (ph ? 'صفحة ' + (en.shown || en.page || 1) : cs.length === 1 ? 'زبون ' + (n + 1) : 'تسجيل') + '</b>' + (ph ? '' : '<small>' + tm(en.at) + '</small>') + (en.by && en.by !== activeCashier ? '<small>' + escapeHtml(cashierDisplay(en.by)) + '</small>' : '') + (busy ? '<small>جاري الفهم من جديد…</small>' : '') + '<span class="ai-sum">' + (cs.length ? (cs.length > 1 || ph ? cs.length + ' فاتورة — ' : '') + formatNum(sum) + ' د.ل' : '') + '</span></div>' +
+                    h += '<div class="ai-entry" data-e="' + escapeHtml(en.id) + '"><div class="ai-top"><b>' + (ph ? 'صفحة ' + (en.shown || en.page || 1) : cs.length === 1 ? 'زبون ' + (n + 1) : 'تسجيل') + '</b>' + (ph ? '' : '<small>' + tm(en.at) + '</small>') + (en.by && en.by !== activeCashier ? '<small>' + escapeHtml(cashierDisplay(en.by)) + '</small>' : '') + (busy ? '<small data-run="' + escapeHtml(en.id) + '">' + (aiRunText(en.id) || 'بانتظار القراءة من جديد') + '</small>' : job && job.err ? '<small class="bad">لم تنجح إعادة القراءة، بقيت السابقة</small>' : '') + '<span class="ai-sum">' + (cs.length ? (cs.length > 1 || ph ? cs.length + ' فاتورة — ' : '') + formatNum(sum) + ' د.ل' : '') + '</span></div>' +
                         (ph ? (en.ignored && en.ignored.length ? '<div class="ai-ign">سطور ليست بيعاً: ' + escapeHtml(en.ignored.join(' · ')) + '</div>' : '') + (en.drawn === 0 && cs.length > 1 ? '<div class="ai-ign" style="color:#b45f06;">لم أجد خطوطاً تفصل بين الزبائن في هذه الصفحة، فاعتبرت كل سطر فاتورة.</div>' : '') : '<div class="ai-said"><textarea rows="1" class="ai-tx" aria-label="ما سمعته"' + (en.bk !== undefined || en.draft ? ' placeholder="اكتب البيع من جديد"' : '') + '>' + escapeHtml(en.draft || en.text) + '</textarea>' + (busy ? '' : '<button type="button" class="qn-x' + (en.bk !== undefined ? ' undo' : '') + '" data-a="x" aria-label="' + (en.bk !== undefined ? 'تراجع' : 'مسح النص') + '">' + (en.bk !== undefined ? QN_ICON_UNDO : QN_ICON_X) + '</button>') + '</div>' + (en.bk !== undefined ? '<div class="ai-gone">مُسح النص وفاتورته. اضغط زر التراجع لإرجاعهما.</div>' : '')) +
                         '';
-                    if (ph) { h += '<div class="ai-pgs">' + (chk ? '<span class="w">' + chk + ' سطر يحتاج مراجعة</span>' : cs.length ? '<span class="k">كل الأسطر واضحة ✓</span>' : '') + '</div>'; n += cs.length; }
+                    if (ph) { h += '<div class="ai-pv">' + (job && job.thumb ? '<img alt="صورة الصفحة" data-a="photo" src="' + job.thumb + '">' : '') + '<div><div class="ai-pgs">' + (chk ? '<span class="w">' + chk + ' سطر يحتاج مراجعة</span>' : cs.length ? '<span class="k">كل الأسطر واضحة ✓</span>' : '') + '</div></div></div>' + pageText(en, busy); n += cs.length; }
                     else cs.forEach(cv => { n++; const its = cv.edited ? cv.items.map(it => ({ st: 'ok', it })) : cv.lines.reduce((a, lv) => a.concat(lv.items.length ? lv.items.map(it => ({ st: lv.status, it })) : [{ st: 'bad', raw: lv.ln.raw }]), []);
                         h += '<div class="ai-sale">' + (cs.length > 1 ? '<div class="ai-sh"><b>زبون ' + n + '</b><b>' + formatNum(cv.total) + ' د.ل</b></div>' : '') + its.map(x => '<div class="ai-it st-' + x.st + '">' + (x.it ? '<span>' + escapeHtml(x.it.name) + ' <small>× ' + formatNum(x.it.qty) + ' ' + bkUnit(x.it) + '</small></span><b>' + (x.it.isFree ? 'مجاني' : formatNum(x.it.total)) + '</b>' : '<span>لم أفهم: ' + escapeHtml(x.raw) + '</span>') + '</div>').join('') + '</div>'; });
                     /* v96: always the same row, in the same order: edit, extras, delete */
-                    h += '<div class="ai-ed">' + (cs.length && !busy ? '<button type="button" data-a="rev">' + (ph ? 'راجع الصفحة' : 'تعديل') + '</button>' : '') + (ph ? '' : '<button type="button" data-a="again" style="' + (en.draft ? '' : 'display:none;') + '">أعد الفهم</button>') + (job && job.kind !== 'photo' && job.sec ? '<button type="button" data-a="play">' + (playing === en.id ? 'إيقاف' : 'استمع') + '</button>' : '') + (ph && job ? '<button type="button" data-a="photo">الصورة</button><button type="button" data-a="page">أعد القراءة</button>' : '') + (canJoin ? '<button type="button" data-a="join">ضمّ للسابق</button>' : '') + (chk && !ph ? '<span class="ai-chk">تأكد</span>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div>';
+                    h += '<div class="ai-ed">' + (cs.length && !busy ? '<button type="button" data-a="rev">' + (ph ? 'راجع الصفحة' : 'تعديل') + '</button>' : '') + (ph ? '' : '<button type="button" data-a="again" style="' + (en.draft ? '' : 'display:none;') + '">أعد الفهم</button>') + (job && job.kind !== 'photo' && job.sec ? '<button type="button" data-a="play">' + (playing === en.id ? 'إيقاف' : 'استمع') + '</button>' : '') + (!ph && en.text ? '<button type="button" data-a="copy">نسخ</button>' : '') + (ph && job ? '<button type="button" data-a="photo">الصورة</button><button type="button" data-a="page">أعد القراءة</button>' : '') + (canJoin ? '<button type="button" data-a="join">ضمّ للسابق</button>' : '') + (chk && !ph ? '<span class="ai-chk">تأكد</span>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div>';
                     h += '</div>';
                 });
                 const wait = aiWaiting().filter(j => (j.kind === 'photo') === PH && !st.entries.some(e => e.id === j.id)), tray = PH ? aiJobs.filter(j => j.status === 'tray') : [];
                 if (wait.length && aiQErr) h += '<div class="ai-qerr">' + escapeHtml(AI_QERR[aiQErr.kind] || AI_ERR[aiQErr.kind] || AI_ERR.other) + ' <button type="button" data-a="qretry">أعد المحاولة الآن</button></div>';
                 wait.forEach(j => {
                     const bad = j.status === 'err';
-                    h += '<div class="ai-entry ai-w" data-e="' + escapeHtml(j.id) + '"><div class="ai-top"><b>' + (j.kind === 'photo' ? 'صفحة ' + j.page : 'تسجيل ' + tm(j.at)) + '</b><small class="' + (bad ? 'bad' : '') + '">' + (bad ? (j.err === 'none' ? (j.kind === 'photo' ? 'لم أجد مبيعات في هذه الصورة' : 'لم أجد فيه بيعاً' + (j.text ? ': «' + escapeHtml(j.text) + '»' : '')) : 'تعذّر فهمه') : aiBusyId === j.id ? (j.kind === 'photo' ? 'جاري القراءة…' : 'جاري الفهم…') : 'محفوظ، بانتظار الفهم') + '</small></div><div class="ai-ed">' + (j.sec ? '<button type="button" data-a="play">' + (playing === j.id ? '■ إيقاف' : '▶ استمع') + '</button>' : '') + (j.kind === 'photo' ? '<button type="button" data-a="photo">الصورة</button>' : '') + (bad ? '<button type="button" data-a="retry">أعد المحاولة</button>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div></div>';
+                    h += '<div class="ai-entry ai-w" data-e="' + escapeHtml(j.id) + '"><div class="ai-top"><b>' + (j.kind === 'photo' ? 'صفحة ' + j.page : 'تسجيل ' + tm(j.at)) + '</b><small class="' + (bad ? 'bad' : '') + '"' + (aiRun.has(j.id) ? ' data-run="' + escapeHtml(j.id) + '"' : '') + '>' + (bad ? (j.err === 'none' ? (j.kind === 'photo' ? 'لم أجد مبيعات في هذه الصورة' : 'لم أجد فيه بيعاً' + (j.text ? ': «' + escapeHtml(j.text) + '»' : '')) : j.err === 'slow' || j.err === 'busy' ? 'الخدمة بطيئة أو مشغولة الآن' : j.err === 'cut' ? 'وصل الرد ناقصاً' : 'تعذّر فهمه') : aiRun.has(j.id) ? aiRunText(j.id) : j.kind === 'photo' ? 'محفوظة، بانتظار القراءة' : 'محفوظ، بانتظار الفهم') + '</small></div><div class="ai-ed">' + (j.sec ? '<button type="button" data-a="play">' + (playing === j.id ? '■ إيقاف' : '▶ استمع') + '</button>' : '') + (j.kind === 'photo' ? '<button type="button" data-a="photo">الصورة</button>' : '') + (bad ? '<button type="button" data-a="retry">أعد المحاولة</button>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div></div>';
                 });
                 if (tray.length) h += trayHtml(tray);
                 box.innerHTML = h || (PH ? '<div class="ai-hint"><b>صوّر صفحات المبيعات المكتوبة</b><br>في كل سطر: المبلغ، ثم اسم المنتج، ثم القروش الزائدة إن وجدت.<br>ارسم خطاً بعد كل زبون، ورقّم الصفحات.</div>' : '<div class="ai-hint"><b>قل البيع كما تتكلم عادة</b><br>مثال: «خمسة المراعي، سبعة حقة قطط بروستار ملون، خمستاشر زبادي»<br><br>للزبون التالي قل «فاتورة جديدة»، أو سجّل من جديد.<br><b>وقت الزحمة:</b> سجّل زبوناً بعد زبون، وراجعها لاحقاً.</div>');
                 box.scrollTop = keep;
                 box.querySelectorAll('.ai-tx').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }; fit(); t.addEventListener('input', () => { fit(); const e = t.closest('.ai-entry'), en = st.entries.find(x => x.id === e.dataset.e); if (en && (en.bk !== undefined || en.draft !== undefined)) { if (en.bk !== undefined) { delete en.bk; delete en.held; delete en.at0; const u = e.querySelector('[data-a="x"]'), g = e.querySelector('.ai-gone'); if (u) { u.classList.remove('undo'); u.innerHTML = QN_ICON_X; u.setAttribute('aria-label', 'مسح النص'); } if (g) g.remove(); } en.draft = t.value; aiSaveDraft(); } e.querySelector('[data-a="again"]').style.display = en && t.value.trim() && t.value.trim() !== en.text.trim() ? '' : 'none'; }); });
                 badgeFoot();
+            }
+            /* v98: the page as text: copy all of it, or remove a line (and bring it back) */
+            const txOpen = new Map();
+            function pageText(en, busy) {
+                const cs = aiPageCarts(en.id), n = cs.reduce((a, c) => a + c.lines.length, 0); if (!n) return '';
+                const op = txOpen.has(en.id) ? txOpen.get(en.id) : aiLoadDraft().entries.filter(x => x.kind === 'photo').length === 1, all = aiLoadDraft().carts;
+                return '<div class="ai-tb"><div class="ai-th"><button type="button" data-a="topen">النص (' + n + ' سطر) ' + (op ? '▴' : '▾') + '</button><button type="button" data-a="copy">نسخ النص</button></div>' + (!op ? '' : cs.map(c => c.lines.map((l, i) => { const g = !!(l.ov && l.ov.deleted); return '<div class="ai-tl' + (g ? ' gone' : '') + '"><span>' + escapeHtml(l.raw) + '</span>' + (busy || (c.ov && c.ov.cartItems) ? '' : '<button type="button" class="qn-x' + (g ? ' undo' : '') + '" data-a="ldel" data-c="' + all.indexOf(c) + '" data-l="' + i + '" aria-label="' + (g ? 'إرجاع السطر' : 'حذف السطر') + '">' + (g ? QN_ICON_UNDO : QN_ICON_X) + '</button>') + '</div>'; }).join('')).join('<div class="ai-ts"></div>')) + '</div>';
+            }
+            function lineDel(b) {
+                const c = aiLoadDraft().carts[+b.dataset.c], l = c && c.lines[+b.dataset.l]; if (!l) return;
+                l.ov = l.ov || {}; if (l.ov.deleted) delete l.ov.deleted; else l.ov.deleted = true;
+                const none = c.lines.every(x => x.ov && x.ov.deleted); if (none) { c.deleted = true; c.tdel = 1; } else if (c.tdel) { c.deleted = false; delete c.tdel; }
+                aiSaveDraft(); draw();
             }
             function view() { const st = aiLoadDraft(); if (!st.carts.length) return { carts: [], bad: 0, warn: 0, invoices: 0, total: 0 }; const v = bkCompute(st); v.carts = v.carts.filter(cv => (aiKind(st.carts[cv.ci]) === 'photo') === PH); return v; }
             function busyCart(c) { return aiJobs.some(j => j.id === c.entryId && j.status === 'wait'); }
@@ -17134,6 +17437,9 @@
                 if (act === 'more') { $('ai-cam').click(); return; }
                 const holder = e.target.closest('[data-e]'), id = holder.dataset.e, st = aiLoadDraft(), ent = st.entries.find(x => x.id === id);
                 if (act === 'photo') { aiShowPhoto(id); return; }
+                if (act === 'topen') { const y = txOpen.has(id) ? txOpen.get(id) : aiLoadDraft().entries.filter(x => x.kind === 'photo').length === 1; txOpen.set(id, !y); draw(); return; }
+                if (act === 'ldel') { lineDel(e.target.closest('[data-a]')); return; }
+                if (act === 'copy') { const en = aiLoadDraft().entries.find(x => x.id === id), x = en && en.kind === 'photo' ? aiPageText(id) : en ? en.text : ''; if (x) copyText(x).then(ok => say(ok ? 'تم نسخ النص ✓' : 'تعذّر النسخ. اضغط مطولاً على النص لنسخه.', !ok)); return; }
                 if (act === 'play') {
                     if (playing === id) { hush(); draw(); return; }
                     hush();
@@ -17145,7 +17451,7 @@
                 if (act === 'rev') { useState(st.carts.filter(c => c.entryId === id && !c.deleted)); bkShowReview(); return; }
                 if (act === 'del') { const ph = (ent || aiJobs.find(j => j.id === id) || {}).kind === 'photo'; showModal('حذف', 'هل تريد حذف ' + (ph ? 'هذه الصفحة' : 'هذا التسجيل') + ' وما فُهم منه؟ لم يُحفظ كبيع بعد.', false, () => { const s2 = aiLoadDraft(); s2.carts = s2.carts.filter(c => c.entryId !== id); s2.entries = s2.entries.filter(x => x.id !== id); if (playing === id) hush(); aiJobDelete(id); aiSaveDraft(); draw(); }); }
                 else if (act === 'again') { const t = holder.querySelector('.ai-tx').value.trim(); if (t && ent) { ov._late = false; ent.pendingText = 1; reread(ent, t); } }
-                else if (act === 'page') { showModal('قراءة الصفحة من جديد', 'ستُقرأ الصورة مرة أخرى، وتُلغى التعديلات التي أجريتها على فواتير هذه الصفحة. هل تريد المتابعة؟', false, async () => { try { await aiJobSet(id, { status: 'wait', tries: 0 }); } catch (er) {} aiQWait = 0; draw(); aiPump(); }); }
+                else if (act === 'page') { showModal('قراءة الصفحة من جديد', 'ستُقرأ الصورة مرة أخرى بتدقيق أكثر (أبطأ قليلاً)، وتُلغى التعديلات التي أجريتها على فواتير هذه الصفحة. هل تريد المتابعة؟', false, async () => { try { await aiJobSet(id, { status: 'wait', tries: 0, careful: 1 }); } catch (er) {} aiQWait = 0; draw(); aiPump(); }); }
                 else if (act === 'retry') { try { await aiJobSet(id, { status: 'wait', tries: 0, err: '' }); } catch (er) {} aiQWait = 0; draw(); aiPump(); }
                 else if (act === 'join') { const m = aiJoinCart(st.carts.findIndex(c => c.entryId === id && !c.deleted)); say(m, !!m); draw(); }
                 else if (act === 'pdel') { aiJobDelete(id).then(draw); draw(); }
@@ -17178,6 +17484,27 @@
             const el = document.getElementById('ml-v-ai');
             if (el) el.textContent = aiKey() ? (AI_PROVIDERS[aiCfg.provider] || {}).name || 'مفعّل' : 'غير مفعّل';
         }
+        /* v97: what really happened in the last readings, and a small test of each model with this key */
+        const AI_WHY = { ok: 'نجح', stopped: 'أُوقف', slow: 'بطيء جداً', busy: 'مشغول', limit: 'انتهى حدّه المجاني', net: 'انقطع الاتصال', cut: 'رد ناقص', empty: 'رد فارغ', model: 'غير متوفر', key: 'المفتاح مرفوض', other: 'خطأ' };
+        function aiSec(ms) { return (Math.round((ms || 0) / 100) / 10) + ' ث'; }
+        function aiLogHtml() {
+            if (!aiLog.length) return '<div class="ai-note">بعد أول قراءة تظهر هنا مدتها والنموذج الذي أجاب.</div>';
+            return '<div class="ai-note">آخر القراءات:</div>' + aiLog.map(x => '<div class="ai-sr"><div><b>' + (x.kind === 'photo' ? 'صورة' : x.kind === 'voice' ? 'صوت' : 'نص') + '</b> ' + new Date(x.at).toLocaleTimeString('ar-LY-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) + '<b class="' + (x.res === 'ok' ? 'ok' : 'no') + '">' + (x.res === 'ok' ? '' : (AI_WHY[x.res] || AI_WHY.other) + ' · ') + aiSec(x.ms) + '</b></div><small>' + (x.tries || []).map(r => '<span dir="ltr">' + escapeHtml(String(r[0]).replace('gemini-', '')) + '</span>: ' + (AI_WHY[r[1]] || AI_WHY.other) + ' ' + aiSec(r[2])).join(' · ') + '</small></div>').join('');
+        }
+        async function aiSpeedTest(btn) {
+            const P = AI_PROVIDERS[aiCfg.provider], key = aiKey(), out = document.getElementById('ai-sp'), list = aiOrder((aiCfg.models[aiCfg.provider] || []).slice()).slice(0, 5);
+            if (!key || !out || btn.disabled) return;
+            btn.disabled = true; btn.textContent = 'جاري الفحص…';
+            out.innerHTML = list.map((m, i) => '<div class="ai-sr"><div><span dir="ltr">' + escapeHtml(m.replace('gemini-', '')) + '</span><b id="ai-sp' + i + '">…</b></div></div>').join('');
+            await Promise.all(list.map(async (m, i) => {
+                const ctl = new AbortController(), t = Date.now(), stop = setTimeout(() => ctl.abort(), 25000);
+                let s = '', good = false;
+                try { await P.ask(key, m, 'Answer with one word: OK', null, { lines: true, signal: ctl.signal }); good = true; s = aiSec(Date.now() - t); aiRest.delete(m); }
+                catch (e) { s = AI_WHY[e.kind === 'stopped' ? 'slow' : e.kind] || AI_WHY.other; }
+                clearTimeout(stop); const el = document.getElementById('ai-sp' + i); if (el) { el.textContent = s; el.className = good ? 'ok' : 'no'; }
+            }));
+            btn.disabled = false; btn.textContent = 'افحص سرعة الخدمة الآن';
+        }
         function renderAiSec() {
             const box = document.getElementById('ai-sec-body');
             if (!box) return;
@@ -17189,6 +17516,7 @@
                 '<div class="ai-msg" id="ai-st" aria-live="polite"></div>' +
                 (models.length ? '<label class="form-label">النموذج</label><select id="ai-model" class="ai-sel"><option value="auto">تلقائي (الأفضل، ثم غيره عند انتهاء حدّه المجاني)</option>' + models.map(m => '<option value="' + escapeHtml(m) + '"' + (m === aiCfg.model ? ' selected' : '') + '>' + escapeHtml(m) + '</option>').join('') + '</select>' : '') +
                 '<div class="ai-note">المفتاح يُحفظ على هذا الجهاز فقط: لا يدخل في النسخ الاحتياطية ولا في السحابة، فأضفه في كل جهاز على حدة.<br>يُرسل إلى ' + P.name + ' صوتك أو نصك أو صور الصفحات، وأسماء المنتجات، وما تعلّمه منك. لا تُرسل الأسعار ولا التكلفة ولا المبيعات. في الخطة المجانية قد تستخدم Google ما يُرسل لتحسين منتجاتها.</div>' +
+                (has ? '<div class="ai-lt">السرعة</div><div class="ai-row"><button type="button" class="btn btn-teal" id="ai-speed">افحص سرعة الخدمة الآن</button></div><div id="ai-sp"></div>' + aiLogHtml() : '') +
                 '<div class="ai-lt">ما تعلّمه منك (' + L.length + ')</div>' +
                 (L.length ? L.slice(0, 200).map(x => '<div class="ai-lr"><span>«' + escapeHtml(x.e.heard) + '» ← <b>' + escapeHtml(x.p.name) + '</b> <small>' + (x.e.n >= 2 ? 'مؤكد ' + x.e.n + ' مرات' : 'مرة واحدة') + '</small></span><button type="button" data-k="' + escapeHtml(x.k) + '" aria-label="حذف">✕</button></div>').join('') + '<button type="button" class="btn btn-red" id="ai-forget" style="width:100%; margin-top:10px;">مسح كل ما تعلّمه</button>'
                     : '<div class="ai-note">لا شيء بعد. كل مرة تؤكد فيها بيعاً أو تصحّح منتجاً، يتذكر كلامك ومعناه.</div>');
@@ -17208,6 +17536,7 @@
                     const m = document.getElementById('ai-st'); if (m) m.textContent = '✓ المفتاح يعمل، والمساعد جاهز (' + list.length + ' نماذج).';
                 } catch (e) { st(e && e.kind === 'net' ? 'لا يوجد اتصال بالإنترنت.' : e && e.kind === 'key' ? 'المفتاح غير صحيح أو غير مسموح.' : AI_ERR[e && e.kind] || AI_ERR.other, true); }
             };
+            const sp = document.getElementById('ai-speed'); if (sp) sp.onclick = () => aiSpeedTest(sp);
             const del = document.getElementById('ai-del');
             if (del) del.onclick = () => showModal('حذف المفتاح', 'سيتوقف المساعد الصوتي على هذا الجهاز حتى تضيف مفتاحاً. ما تعلّمه يبقى. هل تريد المتابعة؟', false, () => { delete aiCfg.keys[aiCfg.provider]; aiCfg.models[aiCfg.provider] = []; aiSaveCfg(); renderAiSec(); });
             const fg = document.getElementById('ai-forget');
@@ -17855,6 +18184,60 @@
                     localStorage.setItem('pos_wh_baseline_v85', '1');
                 } catch (e) { console.error('warehouse first upload', e); }
             })();
+        })();
+    </script>
+    <script>
+        /* ===== v98: the phone's back button =====
+           It closes what is on top (popup, window, product panel, a section, a page) one step at a time. On the main page with nothing
+           open it takes two presses to leave the app. A few empty steps are kept in the browser's history for this; they hold no data. */
+        (function () {
+            if (typeof IS_IOS !== 'undefined' && IS_IOS) return;   /* the iPhone has no back button */
+            const DEPTH = 5; let depth = (history.state && history.state.posBack) || 0, leaving = false, warned = null, noteT = 0;
+            const arm = () => { if (leaving) return; while (depth < DEPTH) { depth++; try { history.pushState({ posBack: depth }, ''); } catch (e) { return; } } };
+            const seen = el => { if (!el) return false; const c = getComputedStyle(el); return c.display !== 'none' && c.visibility !== 'hidden' && el.getClientRects().length > 0; };
+            const q = (r, s) => Array.from(r.querySelectorAll(s)).find(seen);
+            const say = t => { let d = document.getElementById('back-note'); if (!d) { d = document.createElement('div'); d.id = 'back-note'; document.body.appendChild(d); } d.textContent = t; d.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => d.classList.remove('on'), 2400); };
+            /* something typed is not thrown away by one press */
+            const twice = (el, t) => { if (warned && warned.el === el && Date.now() - warned.t < 2600) { warned = null; return false; } warned = { el, t: Date.now() }; say(t); return true; };
+            const WIN = '#custom-modal,.act-ov,.dp-overlay,.pc-ov,.bp-ov,.kb-menu-ov,.sync-cf-ov,.pfc-ov,.qn-overlay,.bk-review,.sh-ov,.pt-ov,.ai-view,.pic-viewer,#pa-ov.open,#nb-ov';
+            const CLOSE = '#pt-x,.sh-x,[data-a="x"],[data-a="close"],#pc-close,#ai-close,#bk-back,#bk-pick-close,#bk-rp-close,#bk-close,#qn-close,#rs-cancel,#sync-cf-ok,.pfc-fix,#nb-close-btn,.ps-cancel,.act-b.cancel,[onclick="bpClose()"],[onclick="closeCloudCheck()"]';
+            function top() { let best = null, z = -1; document.querySelectorAll(WIN).forEach(el => { if (!seen(el)) return; const n = parseInt(getComputedStyle(el).zIndex, 10) || 0; if (n >= z) { z = n; best = el; } }); return best; }
+            function changed(root) { return Array.from(root.querySelectorAll('input:not([type=hidden]):not([type=file]),textarea,select')).some(i => seen(i) && (/checkbox|radio/.test(i.type) ? i.checked !== i.defaultChecked : i.tagName === 'SELECT' ? Array.from(i.options).some(o => o.selected !== o.defaultSelected) && i.selectedIndex > 0 : i.value !== i.defaultValue)); }
+            function closeTop(el) {
+                if (el.id === 'custom-modal') {
+                    if (typeof modalLocked !== 'undefined' && modalLocked) return false;
+                    if (el.classList.contains('pf-full') && changed(el) && twice(el, 'اضغط رجوع مرة أخرى للإغلاق بدون حفظ')) return true;
+                    const c = document.getElementById('modal-cancel-btn'); if (seen(c)) c.click(); else cancelModalAction(); return true;
+                }
+                if (el.classList.contains('pt-ov')) { const b = q(el, '#pt-x'); if (b) { b.click(); return true; } return false; }
+                if (el.classList.contains('kb-menu-ov') || el.classList.contains('pic-viewer')) { el.remove(); return true; }
+                const ta = q(el, 'textarea,.bp-ta'); if (ta && ta.value.trim() && !el.classList.contains('ai-full') && (el.classList.contains('qn-overlay') || el.classList.contains('bp-ov')) && twice(el, 'اضغط رجوع مرة أخرى لإغلاق النافذة')) return true;
+                const b = q(el, CLOSE) || (el.querySelectorAll('button').length === 1 ? q(el, 'button') : null) || q(el, '.btn-red') || q(el, 'button[data-a="ok"]');
+                if (b) b.click(); else el.click(); return true;
+            }
+            function step() {
+                const w = top(); if (w) return closeTop(w);
+                const view = Array.from(document.querySelectorAll('.view-page')).find(seen), nav = document.querySelectorAll('.nav-item');
+                const panel = document.getElementById('selected-product-panel'); if (seen(panel)) { cancelProductSelection(); return true; }
+                const dd = document.getElementById('product-dropdown'), ps = document.getElementById('pos-search');
+                if (dd && seen(dd) && dd.childElementCount) { dd.innerHTML = ''; if (ps) { ps.value = ''; ps.blur(); } return true; }
+                if (document.body.classList.contains('cs-up')) { csClose(); return true; }
+                if (salesSelectMode) { toggleSalesSelectMode(); return true; } if (qnSelectMode) { toggleNoteSelect(); return true; } if (editsSelectMode) { toggleEditsSelectMode(); return true; } if (invSelectMode) { toggleInvSelectMode(); return true; }
+                if (view && view.contains(q(document, '.more-sec')) && view.id !== 'view-pos') { closeMoreSec(); return true; }
+                const s = view && q(view, 'input[type="search"]'); if (s && s.value) { s.value = ''; s.dispatchEvent(new Event('input', { bubbles: true })); s.blur(); return true; }
+                if (view && nav[0] && !nav[0].classList.contains('active')) { showTab('pos', nav[0]); return true; }
+                return false;
+            }
+            document.addEventListener('click', arm, true);
+            window.addEventListener('popstate', e => {
+                depth = (e.state && e.state.posBack) || 0;
+                if (leaving) { leaving = false; return; }
+                let did = true; try { did = step(); } catch (x) { console.error('Back button', x); }
+                if (did) { if (!depth) arm(); return; }
+                say('اضغط رجوع مرة أخرى للخروج من التطبيق');   /* the next press really leaves */
+                if (depth > 0) { leaving = true; history.go(-depth); }
+            });
+            window.posBackStep = step;
         })();
     </script>
 </body>

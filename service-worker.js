@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pos-app-cache-v96';
+const CACHE_NAME = 'pos-app-cache-v99';
 
 const APP_FILES = [
   './',
