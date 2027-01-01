@@ -1046,6 +1046,25 @@
         .ai-lt { font-weight: 700; margin: 16px 0 6px; color: var(--navy); }
         .ai-lr { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--border-color); font-size: 14px; }
         .ai-lr small { color: var(--muted); } .ai-lr button { border: none; background: none; color: #d32f2f; font-size: 16px; padding: 6px 10px; }
+        /* v100: the waiting number sits under the cloud circle, inside its own width, so it never reaches the buttons beside it */
+        .cloud-dot .cd-n { right: auto; left: 50%; bottom: -10px; transform: translateX(-50%); }
+        /* v100: X and the filter button side by side in the search box */
+        .flt-row:focus-within .search-x, .flt-row.has .search-x, .flt-row.txt .search-x { left: 48px; }
+        .flt-row.txt input { padding-left: 88px !important; }
+        .flt-row .flt-b { width: 40px; }
+        #sales-filter-row { display: flex; } #sales-filter-row .chip-btn { flex: 1; padding: 7px 4px; font-size: 13px; min-height: 0; border-radius: 10px; white-space: nowrap; }
+        .stats-debt-alert { cursor: pointer; } .stats-debt-alert:active { opacity: .7; }
+        #selected-product-panel.fit { overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+        #selected-product-panel.fit #sel-head { position: sticky; top: 0; z-index: 3; background: inherit; margin: 0 -14px 6px !important; padding: 10px 14px 6px; }
+        #selected-product-panel.fit #sel-total-row { position: sticky; bottom: 0; z-index: 3; background: inherit; margin: 8px -14px 0 !important; padding: 8px 14px 12px; }
+        #sel-product-name { min-width: 0; overflow-wrap: anywhere; } #sel-head button { flex: none; }
+        .flt-sh .sh-in { padding: 14px 0 0; } .flt-sh .sh-h { display: flex; padding: 0 16px; margin-bottom: 4px; } .flt-sh .sh-b { padding: 0 16px 8px; }
+        .flt-s { padding: 12px 0 14px; border-bottom: 1px solid var(--border-color); } .flt-s:last-child { border-bottom: none; } .flt-s h4 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--navy); }
+        .flt-x { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .flt-x button { min-height: 44px; border: 1.5px solid #dbe5e9; border-radius: 11px; background: var(--card-bg); color: #43545f; font-family: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.35; padding: 6px 4px; overflow-wrap: anywhere; } .flt-x button.on { border-color: var(--teal-primary); background: #e3f3f3; color: #0d5a5d; font-weight: 700; }
+        .flt-sh .flt-d { margin: 10px 0 0; } .flt-hr { display: flex; align-items: center; justify-content: space-between; width: 100%; border: none; background: none; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--navy); padding: 13px 0 0; text-align: right; }
+        .flt-hr i { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; background: #c9d5da; transition: background .15s; } .flt-hr i::after { content: ''; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; } .flt-hr[aria-checked="true"] i { background: var(--teal-primary); } .flt-hr[aria-checked="true"] i::after { transform: translateX(-18px); }
+        .flt-ft { display: flex; gap: 10px; padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border-color); } .flt-ft .flt-go { flex: 1; margin: 0; padding: 14px 8px; font-size: 16px; } .flt-ft .flt-clr { flex: none; padding: 0 16px; border: 1.5px solid #dbe5e9; border-radius: 12px; color: #c62828; font-size: 15px; } .flt-ft .flt-clr:disabled { color: #a9b6bd; }
+        html[data-theme="dark"] .flt-x button { border-color: #2f4556; color: #c4d3de; } html[data-theme="dark"] .flt-x button.on { background: #1d4a4d; border-color: #3aa5a8; color: #c9f0f0; } html[data-theme="dark"] .flt-hr i { background: #3a5063; } html[data-theme="dark"] .flt-hr[aria-checked="true"] i { background: #2f9a9e; } html[data-theme="dark"] .flt-ft .flt-clr { border-color: #2f4556; color: #ff8a80; } html[data-theme="dark"] .flt-ft .flt-clr:disabled { color: #5d7183; }
         body.pos-active { padding-bottom: 250px; }
         body.pos-active.panel-open { padding-bottom: 12px; }
 
@@ -2103,14 +2122,14 @@
         <div class="card" style="position: relative;">
             <h3 class="card-title"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.4l2.1 11h10.2l1.8-8H6.2"/></svg></span>بيع جديد</h3>
             
-            <input type="text" id="pos-search" placeholder="اضغط للبحث عن منتج..." onfocus="showSearchDropdown()" oninput="filterProducts()" onclick="event.stopPropagation()">
+            <input type="text" id="pos-search" placeholder="اضغط للبحث عن منتج..." onfocus="showSearchDropdown()" oninput="srchSoon('pos-search', filterProducts)" onclick="event.stopPropagation()">
             <div id="pos-multi-bar" class="pos-mbar" style="display:none;" onclick="event.stopPropagation()"><button type="button" class="btn btn-teal" onclick="posSelOpen()"><span>فتح المحدد (<span id="pos-mbar-n">0</span>)</span></button><button type="button" class="btn btn-red" onclick="posSelClear()">إلغاء التحديد</button></div>
             <div id="product-dropdown" style="max-height: 200px; overflow-y: auto; margin-bottom: 10px;" onclick="event.stopPropagation()"></div>
 
             <!-- PRE-CART PRODUCT CONFIGURATION BOX -->
             <div id="selected-product-panel" class="selection-box" style="display: none;">
                 <div id="sel-queue-step" style="display:none;"></div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                <div id="sel-head" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom: 8px;">
                     <strong id="sel-product-name" style="color:var(--orange-accent); font-size:15px;"></strong>
                     <button class="btn btn-red" style="padding:2px 8px; font-size:12px;" onclick="cancelProductSelection()">✕ إلغاء</button>
                 </div>
@@ -2308,7 +2327,7 @@
             <button type="button" class="kebab-btn" onclick="openSalesMenu(this)" aria-label="خيارات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
             <h3 class="card-title"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20V10M20 20V15"/></svg></span>سجل المبيعات التفصيلي</h3>
             <div id="sales-search-area">
-            <input type="search" id="sales-search" placeholder="ابحث: مشتري، مدين، ملاحظة، خصم، منتج" oninput="renderSales()" onfocus="showSalesFilters()" style="margin-bottom:8px;">
+            <input type="search" id="sales-search" placeholder="ابحث: مشتري، مدين، ملاحظة، خصم، منتج" oninput="srchSoon('sales-search', renderSalesTyped)" onfocus="showSalesFilters(); salesWarm()" style="margin-bottom:8px;">
             <div id="sales-filter-row" style="display:none; gap:6px; margin-bottom:8px;">
                 <button class="chip-btn active" id="sales-filter-all" onclick="setSalesFilter('all')">الكل</button>
                 <button class="chip-btn" id="sales-filter-unpaid" onclick="setSalesFilter('unpaid')">ديون غير مسددة</button>
@@ -2332,7 +2351,7 @@
                 <h3 class="card-title" style="margin-bottom:0;"><span class="title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>المخزون<span id="inv-n"></span></h3>
                 <div class="inv-head-r"><button type="button" id="inv-s" onclick="invFind()" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="kebab-btn kebab-inline" onclick="openInvMenu(this)" aria-label="خيارات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
             </div>
-            <input id="inventory-search" type="search" placeholder="ابحث عن منتج في المخزون..." oninput="renderInventory()" style="margin-bottom:8px;">
+            <input id="inventory-search" type="search" placeholder="ابحث عن منتج في المخزون..." oninput="srchSoon('inventory-search', renderInventory)" style="margin-bottom:8px;">
             <div id="inventory-count" style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px;"></div>
             <div id="inv-chips" class="iv-chips" style="display:none;"></div>
             <div id="inventory-list"></div>
@@ -2410,8 +2429,8 @@
                     <div id="stats-bars" class="stats-bars"></div>
                     <div id="stats-bar-days" class="stats-bar-days"></div>
                 </div>
-                <div class="stats-debt-alert">
-                    <div><b>ديون غير مسددة</b><br><span style="font-size:12px;">إجمالي المستحق الآن</span></div>
+                <div class="stats-debt-alert" role="button" tabindex="0" onclick="openUnpaidDebts()">
+                    <div><b>ديون غير مسددة</b><br><span style="font-size:12px;">إجمالي المستحق الآن — اضغط لعرضها</span></div>
                     <b class="stats-debt-value"><span id="stat-debt-owed">0</span> د.ل</b>
                 </div>
                 <div class="stats-grid">
@@ -2431,7 +2450,7 @@
             <div id="more-list">
                 <div class="ml-group-t">المظهر والاستخدام</div>
                 <div class="ml-group">
-                    <label class="ml-row ml-switch-row"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml-t">الوضع الداكن</span><span class="ml-switch"><input type="checkbox" id="ml-dark" onchange="setTheme(this.checked ? 'dark' : 'light')"><i></i></span></label>
+                    <label class="ml-row ml-switch-row"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ml-t">الوضع الداكن</span><span class="ml-switch"><input type="checkbox" id="ml-dark" onchange="mlDarkTap(this)"><i></i></span></label>
                     <button type="button" class="ml-row" onclick="openMoreSec('ui')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="ml-t">شكل الصفحات</span><span class="ml-val" id="ml-v-ui"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('bright')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></span><span class="ml-t">سطوع التطبيق</span><span class="ml-val" id="ml-v-bright"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('vibe')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="3.5" width="9" height="17" rx="2"/><path d="M4 8.5v7M20 8.5v7M1.8 10.5v3M22.2 10.5v3"/></svg></span><span class="ml-t">قوة الاهتزاز عند الضغط</span><span class="ml-val" id="ml-v-vibe"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -2455,7 +2474,7 @@
                 <div class="ml-group">
                     <button type="button" class="ml-row" onclick="openMoreSec('ai')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="ml-t">المساعد الصوتي</span><span class="ml-val" id="ml-v-ai"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('diffs')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.6"/><rect x="14" y="5" width="7" height="14" rx="1.6"/><path d="M11 9.5h2M11 14.5h2"/></svg></span><span class="ml-t">الفروق بين الأجهزة</span><span class="ml-val" id="ml-v-diffs"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                    <button type="button" class="ml-row" onclick="appUpdateRowTap()"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.5 3.5L20 15"/><path d="M20 19.5V15h-4.5"/></svg></span><span class="ml-t">تحديث التطبيق</span><span class="ml-val" id="ml-v-upd"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="ml-row" onclick="moreGate('upd', () => appUpdateRowTap())"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.5 3.5L20 15"/><path d="M20 19.5V15h-4.5"/></svg></span><span class="ml-t">تحديث التطبيق</span><span class="ml-val" id="ml-v-upd"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                 </div>
             </div>
             <div style="display:none;"><div class="theme-choice">
@@ -3184,8 +3203,23 @@
            chased the keyboard while it was still animating and produced the up/down wobble. Now the panel SNAPS straight
            to its final spot just above the keyboard in one step, and snaps once more after the keyboard height settles.
            One clean placement, no motion to wobble. */
+        /* v100: the panel is never taller than the space above the keyboard. Its first line (name and Cancel) and its last line (add to cart)
+           stay in sight, and only the part between them scrolls if there is no room for everything */
+        let panelRest = window.innerHeight;
+        function panelFit() {
+            const panel = document.getElementById('selected-product-panel'); if (!panel) return;
+            const vv = window.visualViewport, vis = Math.min(window.innerHeight, vv ? vv.height : window.innerHeight);
+            panelRest = Math.max(panelRest, window.innerHeight);
+            const kb = panel.style.display !== 'none' && (document.body.classList.contains('kb-open') || panelRest - vis > 150);
+            panel.classList.toggle('fit', kb);
+            const h = kb ? Math.floor(vis - 20) + 'px' : ''; if (panel.style.maxHeight !== h) panel.style.maxHeight = h;
+            if (kb && IS_IOS) { const r = panel.getBoundingClientRect(), t = vv ? vv.offsetTop : 0; if (r.top < t + 4) window.scrollBy({ top: r.top - t - 8, behavior: 'instant' }); }
+        }
+        window.addEventListener('orientationchange', () => { panelRest = 0; });
+        if (window.visualViewport) window.visualViewport.addEventListener('resize', () => requestAnimationFrame(panelFit));
         let panelSnapTimer = 0;
         function panelSnapAboveKeyboard() {
+            panelFit();
             const panel = document.getElementById('selected-product-panel');
             if (!panel || panel.style.display === 'none' || !document.body.classList.contains('kb-open')) return;
             const delta = panelRectNow(panel).bottom - (window.innerHeight - 12);
@@ -3200,6 +3234,7 @@
         function panelNearestNow() {
             const panel = document.getElementById('selected-product-panel');
             if (!panel || panel.style.display === 'none') return;
+            panelFit();
             const r = panelRectNow(panel);
             const vis = window.visualViewport ? window.visualViewport.height : window.innerHeight;
             if (r.bottom > vis - 12) window.scrollBy({ top: r.bottom - (vis - 12), behavior: 'instant' });
@@ -3404,6 +3439,13 @@
                 .trim();
         }
 
+        /* v100: the letter appears first. The list is drawn a moment after the last letter, never between two letters */
+        const srchT = {};
+        function srchSoon(id, run) {
+            clearTimeout(srchT[id]);
+            const el = document.getElementById(id), empty = !el || !el.value;
+            srchT[id] = setTimeout(() => requestAnimationFrame(() => setTimeout(run, 0)), empty ? 0 : id === 'sales-search' ? 220 : 150);
+        }
         function matchesSearch(text, query) {
             const tokens = normalizeSearchText(query).split(' ').filter(Boolean);
             if (!tokens.length) return true;
@@ -5425,7 +5467,7 @@
 
         function closeModalOnOutsideClick(event) {
             if (event.target.id === 'custom-modal') {
-                if (modalLocked || modalNoOutside) return;
+                if (modalLocked) return;   /* v100: every popup closes with a tap outside it, the same as its Cancel button */
                 const handler = modalCancelHandler;
                 closeModal();
                 if (handler) handler();
@@ -5514,8 +5556,8 @@
         function ptBioCircle(action) {
             const b = ptCircle('pt-bio', 'الدخول بالبصمة', PT_IC_BIO), go = () => runManagerBiometric(() => { const o = document.getElementById('pt-ov'); if (o) o.remove(); action(); });
             prepareBiometricOptions();
-            /* v66: fire the moment the finger touches the button (pointerdown), not when it is lifted */
-            b.addEventListener('pointerdown', e => { if (e.button === 0 || e.pointerType === 'touch') { e.preventDefault(); go(); } }); b.onclick = go; return b;
+            /* v100: on the complete tap. The phone only opens its fingerprint window for a real, finished tap */
+            b.onclick = e => { e.stopPropagation(); go(); }; return b;
         }
         /* the circles under the PIN box: back to the pattern, or the fingerprint */
         function ptRow(pattern, bio) {
@@ -5529,11 +5571,11 @@
             }, { bio: bio ? action : null });
         }
         /* starting a shift: the pattern itself says whose account it is */
-        function ptLogin(login) {
+        function ptLogin(login, bio) {
             const ov = ptBox('تسجيل الشفت', 'ارسم نمط حسابك', async (dots, say) => {
                 const w = await ptWho(dots); if (!w) return ptMiss(say);
                 ov.remove(); closeModal(); login({ pt: w }); return true;
-            }, { locked: modalLocked });
+            }, { locked: modalLocked, bio: bio || null });
         }
         function ptSetup(k) {
             const acc = () => k === 'm' ? null : cashiers.find(c => String(c.name) === k), label = k === 'm' ? managerLabel() : k;
@@ -5854,26 +5896,41 @@
             } catch (e) { bioOptions = null; }
         }
 
+        /* v100: every tap starts a new request (an old one that is still waiting is stopped first, so it can never block the next tap),
+           and when the phone does not open its window the reason is written on the screen instead of nothing happening */
+        let bioAt = 0, bioSeq = 0, bioCtl = null, bioLast = null;
+        function bioSay(t) {
+            const h = document.querySelector('#pt-ov .pt-h') || document.getElementById('modal-body');
+            if (h) h.textContent = t;
+        }
         async function runManagerBiometric(action, silent) {
-            if (bioBusy || !bioOptions) { if (!bioOptions && !bioBusy && isManagerBiometricEnabled()) prepareBiometricOptions(); if (bioBusy || !bioOptions) return; }
-            bioBusy = true;
-            const opts = bioOptions;
-            bioOptions = null;
+            const native = !!(window.posNative && window.posNative.on);
+            if (bioBusy && Date.now() - bioAt < (native ? 1500 : 500)) return;
+            const my = ++bioSeq, old = bioBusy ? bioLast : null;
+            bioBusy = true; bioAt = Date.now();
             try {
-                const request = (opts && opts.native) ? window.posNative.bioVerify() : navigator.credentials.get(opts);
+                if (old && !native) { try { if (bioCtl) bioCtl.abort(); } catch (e) {} await old; }
+                if (!bioOptions) prepareBiometricOptions();
+                const opts = bioOptions; bioOptions = null;
+                if (!opts) throw new Error('not ready');
+                bioCtl = typeof AbortController === 'function' ? new AbortController() : null;
+                const request = native ? window.posNative.bioVerify() : navigator.credentials.get(bioCtl ? Object.assign({ signal: bioCtl.signal }, opts) : opts);
+                bioLast = request.then(() => {}, () => {});
                 try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
                 prepareBiometricOptions();
                 await request;
+                if (my !== bioSeq) return;
                 bioBusy = false;
                 if (isManagerRole) managerUnlocked = true;
                 closeModal();
                 action();
             } catch (e) {
+                if (my !== bioSeq) return;
                 bioBusy = false;
-                if (!silent && !(e && (e.name === 'NotAllowedError' || e.name === 'AbortError'))) {
-                    const hint = document.getElementById('modal-body');
-                    if (hint) hint.innerHTML = 'تعذّر التحقق بالبصمة، أدخل الرقم السري:';
-                }
+                if (silent) return;
+                const n = (e && e.name) || '';
+                if (n === 'NotAllowedError' || n === 'AbortError') bioSay(Date.now() - bioAt < 900 ? 'لم يفتح الهاتف نافذة البصمة. اضغط دائرة البصمة مرة أخرى. إذا تكرر ذلك أوقف البصمة ثم فعّلها من صفحة المزيد' : 'لم يتم التحقق بالبصمة. اضغط دائرة البصمة للمحاولة مرة أخرى');
+                else { console.error('Fingerprint', e); bioSay('تعذّر التحقق بالبصمة (' + (n || 'خطأ') + '). استخدم النمط أو الرقم السري'); }
             }
         }
 
@@ -5995,8 +6052,27 @@
                 ['restore', 'استعادة نسخة احتياطية', false],
                 ['backupPass', 'كلمة سر تشفير النسخ الاحتياطي', false],
                 ['cloud', 'إعداد / إدارة المزامنة السحابية', false],
-                ['bkCancel', 'إلغاء آخر استيراد', true] ] }
+                ['bkCancel', 'إلغاء آخر استيراد', true] ] },
+            /* v100: everything in the More page has its own switch */
+            { g: 'داخل صفحة المزيد', items: [
+                ['m_dark', 'الوضع الداكن', false],
+                ['m_ui', 'شكل الصفحات', false],
+                ['m_bright', 'سطوع التطبيق', false],
+                ['m_vibe', 'قوة الاهتزاز', false],
+                ['m_bio', 'البصمة لكلمة سر المدير', false],
+                ['m_pt', 'النمط لفتح الحسابات', false],
+                ['m_pw', 'كلمات السر وحسابات الكاشيرين', false],
+                ['m_cat', 'تصنيفات المنتجات', false],
+                ['m_storage', 'مساحة التخزين', false],
+                ['m_bk', 'النسخ الاحتياطي والاستعادة', false],
+                ['m_cloud', 'المزامنة السحابية', false],
+                ['m_ai', 'المساعد الصوتي', false],
+                ['m_diffs', 'الفروق بين الأجهزة', false],
+                ['m_upd', 'تحديث التطبيق', false] ] }
         ];
+        /* whoever is in the More page already passed its own password (cashiers are always asked for it); this asks once more only for what is switched on */
+        function moreGate(k, action) { const key = 'm_' + k; if (key in mgrPass && mgrPass[key] === true) promptManagerPassword(action); else action(); }
+        function mlDarkTap(el) { const on = el.checked; if (mgrPass.m_dark !== true) { setTheme(on ? 'dark' : 'light'); return; } el.checked = !on; promptManagerPassword(() => setTheme(on ? 'dark' : 'light')); }
         const MGR_PASS_KEY = 'pos_mgr_pass';
         function mgrPassDefaults() { const o = {}; MGR_PASS_ITEMS.forEach(g => g.items.forEach(it => { o[it[0]] = it[2]; })); return o; }
         function mgrPassNormalize(src) {
@@ -6020,6 +6096,7 @@
         function applyRemoteMgrPass(src) {
             if (!src || typeof src !== 'object') return;
             const n = mgrPassNormalize(src);
+            Object.keys(n).forEach(k => { if (typeof src[k] !== 'boolean' && typeof mgrPass[k] === 'boolean') n[k] = mgrPass[k]; });   /* v100: a phone that is not updated yet does not know the new switches */
             if (JSON.stringify(n) === JSON.stringify(mgrPass)) return;
             mgrPass = n; saveMgrPassLocal(); renderMgrPassSec();
         }
@@ -6031,7 +6108,7 @@
                     (mgrPassOn(it[0]) ? ' checked' : '') + ' onchange="setMgrPass(\'' + it[0] + '\', this.checked)"><i></i></span></label>').join('') + '</div>').join('');
         }
         function openMgrPassSec() {
-            promptManagerPassword(() => { renderMgrPassSec(); openMoreSec('mp'); });
+            promptManagerPassword(() => { renderMgrPassSec(); openMoreSecNow('mp'); });
         }
 
         /* v79: no two accounts (cashiers or the manager) may use the same password */
@@ -6288,7 +6365,9 @@
             };
             if (mustRegister) onLogin.nonDismissible = true;
             showModal('تسجيل الشفت', 'أدخل الرقم السري الخاص بالكاشير:', 'password', onLogin);
-            if (ptOn('any') && ptFails() < 5) { ptRow(() => ptLogin(onLogin), null); ptLogin(onLogin); }   /* v98: pattern first */
+            /* v98: pattern first. v100: the manager's fingerprint works here too */
+            const ptGo = ptOn('any') && ptFails() < 5, bioGo = isManagerBiometricEnabled() ? () => onLogin({ pt: 'm' }) : null;
+            ptRow(ptGo ? () => ptLogin(onLogin, bioGo) : null, bioGo); if (ptGo) ptLogin(onLogin, bioGo);
         }
 
         function switchTab(tab, element) {
@@ -6308,6 +6387,7 @@
         function showTab(tab, element) {
             document.querySelectorAll('.view-page').forEach(el => { if (el.style.display !== 'none') tabScrollY[el.id] = window.scrollY; });
             document.querySelectorAll('.view-page').forEach(el => el.style.display = 'none');
+            hideSalesFiltersIfIdle();   /* v100 */
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             /* v69: the sales list is normally already drawn in the background, so the page just appears complete (no delay, no flash);
                only if something changed a moment ago (not drawn yet) it is drawn here, before the page appears */
@@ -7135,7 +7215,8 @@
         }
 
         /* v70: More page as a settings list: each row opens its own page, Back returns to the list */
-        function openMoreSec(k) {
+        function openMoreSec(k) { moreGate(k, () => openMoreSecNow(k)); }   /* v100 */
+        function openMoreSecNow(k) {
             const list = document.getElementById('more-list');
             const sec = document.getElementById('more-sec-' + k);
             if (!list || !sec) return;
@@ -7867,7 +7948,25 @@
 
         /* The history is only drawn while its page is open (it is drawn when you open it). */
         let salesListFresh = false, salesListDay = '', salesPrerenderTimer = 0;
+        /* v100: the searchable text of every sale is kept while typing (made in small pieces when the box is tapped), and thrown away
+           whenever the sales are drawn for any other reason, so a changed sale is never searched by its old text */
+        let salesHay = new WeakMap(), salesTyped = false, salesRestT = 0;
+        function saleHay(s) { let h = salesHay.get(s); if (h === undefined) { h = normalizeSearchText(saleSearchText(s)); salesHay.set(s, h); } return h; }
+        function salesWarm() {
+            const list = sales, map = salesHay; let i = 0;
+            const go = () => { if (map !== salesHay || list !== sales) return; const t = performance.now(); while (i < list.length && performance.now() - t < 7) saleHay(list[i++]); if (i < list.length) setTimeout(go, 12); };
+            setTimeout(go, 60);
+        }
+        function renderSalesTyped() {
+            salesTyped = true; try { renderSalesNow(); } finally { salesTyped = false; }
+        }
+        let salesShort = false;
+        /* the rest of the results are added when the list is scrolled or the search box is left, so they never get in the way of typing */
+        function salesRest() { if (!salesShort) return; const v = document.getElementById('view-sales'); if (!v || v.style.display === 'none') return; salesShort = false; renderSalesNow(); }
+        window.addEventListener('scroll', () => { if (salesShort) { clearTimeout(salesRestT); salesRestT = setTimeout(salesRest, 60); } }, { passive: true });
+        document.addEventListener('focusout', e => { if (e.target && e.target.id === 'sales-search' && salesShort) { clearTimeout(salesRestT); salesRestT = setTimeout(salesRest, 250); } });
         function renderSales() {
+            salesHay = new WeakMap();
             const view = document.getElementById('view-sales');
             if (view && view.style.display === 'none') {
                 /* v69: while the page is closed, draw the list quietly in the background when the phone is idle */
@@ -7959,6 +8058,7 @@
             const totalMatches = sortedSales.length;
             if (searching && sortedSales.length > SALES_SEARCH_CAP) sortedSales = sortedSales.slice(0, SALES_SEARCH_CAP);
             updateSalesSearchInfo(searching, totalMatches, sortedSales.length, noteList.length);
+            salesShort = searching && salesTyped && sortedSales.length > 25; if (salesShort) sortedSales = sortedSales.slice(0, 25);   /* v100: the first ones at once, the rest when typing stops */
             if (searching) scheduleOlderSearch(searchQuery); else olderSearchDone = '';
             if (searching && sortedSales.length === 0 && noteList.length === 0) {
                 container.innerHTML = '<p style="color:#888; text-align:center;">لا توجد نتائج مطابقة</p>';
@@ -8111,12 +8211,14 @@
             salesDayToggled.set(key, willOpen);
         }
 
+        const dayTextMemo = new Map();
+        function dayTextAr(ts) { const d = new Date(ts), k = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(); let t = dayTextMemo.get(k); if (t === undefined) { t = d.toLocaleDateString('ar-LY'); dayTextMemo.set(k, t); } return t; }
         /* Everything searchable about a sale, as one text. */
         function saleSearchText(sale) {
             const parts = [];
             const bd = getSaleBreakdown(sale);
             parts.push(sale.customerName, sale.cartNote, sale.debtorName, getSaleDebtorNames(sale), sale.cashier, cashierDisplay(sale.cashier), sale.note, sale.dayName,
-                new Date(sale.timestamp).toLocaleDateString('ar-LY'), SALES_MONTHS_AR[new Date(saleTimeMs(sale)).getMonth()] + ' ' + new Date(saleTimeMs(sale)).getFullYear(), formatNum(sale.total));
+                dayTextAr(sale.timestamp), SALES_MONTHS_AR[new Date(saleTimeMs(sale)).getMonth()] + ' ' + new Date(saleTimeMs(sale)).getFullYear(), formatNum(sale.total));
             if (Number(sale.globalDiscount || 0) > 0) parts.push('خصم', 'خصم على الفاتورة', formatNum(sale.globalDiscount));
             (sale.items || []).forEach(i => {
                 parts.push(i.name, i.note, i.debtorName);
@@ -8147,33 +8249,37 @@
                 const t = new Date(saleTimeMs(sale));
                 return t.getDate() === dq.d && t.getMonth() + 1 === dq.m && (!dq.y || t.getFullYear() === dq.y);
             }
-            return matchesSearch(saleSearchText(sale), query);
+            const qs = normalizeSearchText(query).split(' ').filter(Boolean), hay = saleHay(sale);
+            return qs.every(x => hay.includes(x));
         }
 
-        /* The debt filter buttons appear only after tapping the search box (v35). */
+        /* v100: all / unpaid debt / paid debt are back under the search box, smaller. They are the same choice as in the filter window,
+           so the two always agree. They appear when the box is tapped and stay while something is searched or chosen. */
+        function paintSalesQuick() {
+            const t = salesFlt.t || 'all';
+            ['all', 'unpaid', 'paid'].forEach(m => { const b = document.getElementById('sales-filter-' + m); if (b) { b.classList.toggle('active', m === t); b.setAttribute('aria-pressed', String(m === t)); } });
+            if (t === 'unpaid' || t === 'paid') showSalesFilters();
+        }
         function showSalesFilters() {
             const row = document.getElementById('sales-filter-row');
-            if (row) row.style.display = 'none';   /* v96: the debt choices moved into the filter button */
+            if (row) row.style.display = 'flex';
         }
         function hideSalesFiltersIfIdle() {
-            const row = document.getElementById('sales-filter-row');
-            const box = document.getElementById('sales-search');
-            if (!row || row.style.display === 'none') return;
-            if (salesDebtFilter !== 'all' || (box && box.value.trim() !== '')) return;
-            row.style.display = 'none';
+            const row = document.getElementById('sales-filter-row'), box = document.getElementById('sales-search');
+            if (row && !fltOn(salesFlt) && !(box && box.value.trim())) row.style.display = 'none';
         }
-        document.addEventListener('pointerdown', (e) => {
-            const area = document.getElementById('sales-search-area');
-            if (area && !area.contains(e.target)) hideSalesFiltersIfIdle();
-        }, true);
-
         function setSalesFilter(mode) {
-            salesDebtFilter = mode;
-            ['all', 'unpaid', 'paid'].forEach(m => {
-                const btn = document.getElementById('sales-filter-' + m);
-                if (btn) btn.classList.toggle('active', m === mode);
-            });
-            renderSales();
+            salesFlt = Object.assign({}, salesFlt);
+            if (mode === 'all') delete salesFlt.t; else salesFlt.t = mode;
+            fltPaint('sales-search'); paintSalesQuick(); renderSales();
+        }
+        /* from the statistics page: every unpaid debt, whatever was searched before */
+        function openUnpaidDebts() {
+            const box = document.getElementById('sales-search'); if (box) { box.value = ''; box.dispatchEvent(new Event('blur')); }
+            salesFlt = { t: 'unpaid' }; fltPaint('sales-search'); paintSalesQuick();
+            tabScrollY['view-sales'] = 0;
+            showTab('sales', document.querySelector(".nav-item[onclick*=\"'sales'\"]"));
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         function updateSalesSearchInfo(searching, count, shown, noteCount) {
@@ -9046,27 +9152,31 @@
         }
         function fltDay(s) { return s.split('-').reverse().map(Number).join('/'); }
         function fltPText(f) { return f.p === 'custom' ? (!f.d1 && !f.d2 ? 'تاريخ محدد' : f.d1 === f.d2 || !f.d2 ? fltDay(f.d1) : (f.d1 ? 'من ' + fltDay(f.d1) : '') + ' إلى ' + fltDay(f.d2)) : ''; }
-        /* v98: one short row for each kind of filter with its present choice; a tap opens only that one */
+        /* v100: everything in sight at once: a title, then equal boxes in straight columns, «الكل» always first. Clear and Show stay at the bottom */
         function fltOpen(kind, f, done) {
-            const S = Object.assign({}, f), ov = sheetOpen('تصفية'), G = FLT_G[kind](); let open = (G.find(g => S[g[0]]) || G[0])[0], hrs = !!(S.h1 || S.h2);
-            ov.el.classList.add('flt-sh'); const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'flt-clr'; clr.textContent = 'مسح'; ov.el.querySelector('.sh-h').appendChild(clr);
-            const val = g => { const o = g[2].find(x => x[0] === S[g[0]]); let t = g[0] === 'p' && S.p === 'custom' ? fltPText(S) : o ? o[1] : ''; if (g[0] === 'p' && (S.h1 || S.h2)) t = (t ? t + '، ' : '') + (S.h1 || '00:00') + '–' + (S.h2 || '23:59'); return t; };
+            const S = Object.assign({}, f), ov = sheetOpen('تصفية النتائج'), G = FLT_G[kind](); let hrs = !!(S.h1 || S.h2);
+            ov.el.classList.add('flt-sh');
+            const ft = document.createElement('div'); ft.className = 'flt-ft'; ft.innerHTML = '<button type="button" class="btn btn-teal flt-go"></button><button type="button" class="flt-clr">مسح الكل</button>'; ov.el.querySelector('.sh-in').appendChild(ft);
+            const go = ft.querySelector('.flt-go'), clr = ft.querySelector('.flt-clr');
             const clean = () => { const o = Object.assign({}, S); if (o.p !== 'custom') { delete o.d1; delete o.d2; } else { if (o.d1 && o.d2 && o.d1 > o.d2) { const x = o.d1; o.d1 = o.d2; o.d2 = x; } if (o.d1 && !o.d2) o.d2 = o.d1; if (!o.d1 && !o.d2) delete o.p; } Object.keys(o).forEach(k => { if (!o[k]) delete o[k]; }); return o; };
-            const foot = () => { const o = clean(), n = fltCount(kind, o); ov.body.querySelector('[data-go]').textContent = n < 0 || !fltOn(o) ? 'عرض النتائج' : n ? 'عرض النتائج (' + n + ')' : 'لا توجد نتائج'; clr.style.visibility = fltOn(o) ? '' : 'hidden'; G.forEach(g => { const e = ov.body.querySelector('[data-r="' + g[0] + '"] .flt-v'), t = val(g); if (e) { e.textContent = t || 'الكل'; e.classList.toggle('on', !!t); } }); };
+            const foot = () => { const o = clean(), n = fltCount(kind, o); go.textContent = n < 0 || !fltOn(o) ? 'عرض النتائج' : n ? 'عرض النتائج (' + n + ')' : 'لا توجد نتائج'; clr.disabled = !fltOn(o); };
+            const box = (k, v, t) => { const on = (S[k] || '') === v; return '<button type="button" data-k="' + k + '" data-v="' + escapeHtml(v) + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + escapeHtml(t) + '</button>'; };
             const draw = () => {
-                ov.body.innerHTML = '<div class="flt-l">' + G.map(g => '<div class="flt-g' + (open === g[0] ? ' open' : '') + '"><button type="button" class="flt-r" data-r="' + g[0] + '" aria-expanded="' + (open === g[0]) + '"><span>' + g[1] + '</span><span class="flt-v"></span><i aria-hidden="true"></i></button>' + (open !== g[0] ? '' : '<div class="flt-c">' + g[2].map(o => '<button type="button" data-k="' + g[0] + '" data-v="' + escapeHtml(o[0]) + '" class="' + (S[g[0]] === o[0] ? 'on' : '') + '" aria-pressed="' + (S[g[0]] === o[0]) + '">' + escapeHtml(o[1]) + '</button>').join('') + (g[0] === 'p' ? '<button type="button" data-h="1" class="' + (hrs ? 'on' : '') + '" aria-pressed="' + hrs + '">ساعات محددة</button>' : '') + '</div>' +
-                    (g[0] !== 'p' ? '' : (S.p === 'custom' ? '<div class="flt-d"><label>من يوم<input type="date" data-i="d1" value="' + (S.d1 || '') + '"></label><label>إلى يوم<input type="date" data-i="d2" value="' + (S.d2 || '') + '"></label></div>' : '') + (hrs ? '<div class="flt-d"><label>من الساعة<input type="time" data-i="h1" value="' + (S.h1 || '') + '"></label><label>إلى الساعة<input type="time" data-i="h2" value="' + (S.h2 || '') + '"></label></div>' : ''))) + '</div>').join('') + '</div><button type="button" class="btn btn-teal flt-go" data-go="1"></button>';
-                foot();
+                const y = ov.body.scrollTop;
+                ov.body.innerHTML = G.map(g => '<section class="flt-s"><h4>' + g[1] + '</h4><div class="flt-x">' + box(g[0], '', 'الكل') + g[2].map(o => box(g[0], o[0], o[1])).join('') + '</div>' +
+                    (g[0] !== 'p' ? '' : (S.p === 'custom' ? '<div class="flt-d"><label>من يوم<input type="date" data-i="d1" value="' + (S.d1 || '') + '"></label><label>إلى يوم<input type="date" data-i="d2" value="' + (S.d2 || '') + '"></label></div>' : '') +
+                        '<button type="button" class="flt-hr" data-h="1" role="switch" aria-checked="' + hrs + '"><span>ساعات محددة من اليوم</span><i></i></button>' +
+                        (hrs ? '<div class="flt-d"><label>من الساعة<input type="time" data-i="h1" value="' + (S.h1 || '') + '"></label><label>إلى الساعة<input type="time" data-i="h2" value="' + (S.h2 || '') + '"></label></div>' : '')) + '</section>').join('');
+                ov.body.scrollTop = y; foot();
             };
             draw();
             clr.addEventListener('click', e => { e.stopPropagation(); ov.close(); done({}); });
+            go.addEventListener('click', e => { e.stopPropagation(); ov.close(); done(clean()); });
             ov.body.addEventListener('input', e => { const k = e.target.dataset.i; if (k) { S[k] = e.target.value; foot(); } });
             ov.body.addEventListener('click', e => {
                 const b = e.target.closest('button'); if (!b) return;
-                if (b.dataset.r) { open = open === b.dataset.r ? '' : b.dataset.r; draw(); return; }
                 if (b.dataset.h) { hrs = !hrs; if (!hrs) { S.h1 = ''; S.h2 = ''; } draw(); return; }
-                if (b.dataset.k) { S[b.dataset.k] = S[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; draw(); return; }
-                if (b.dataset.go) { ov.close(); done(clean()); }
+                if (b.dataset.k) { S[b.dataset.k] = b.dataset.v; draw(); }
             });
         }
         const FLT_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8.5M17.5 8H20M4 16h2.5M11.5 16H20"/><circle cx="15" cy="8" r="2.5"/><circle cx="9" cy="16" r="2.5"/></svg>';
@@ -9079,9 +9189,9 @@
             const paint = () => {
                 const f = get(), t = [];
                 const bar99 = k => kind === 'inv' && (uiInv === 'I1' ? k === 'cat' || (k === 'st' && f.st === 'need') : uiInv === 'I2' && k === 'st' && f.st === 'need');   /* v99: already shown by the page itself */
-                FLT_G[kind]().forEach(g => { if (f[g[0]] && !bar99(g[0])) { const o = g[2].find(x => x[0] === f[g[0]]), d = s => s.split('-').reverse().map(Number).join('/'); t.push([g[0], g[0] === 'p' && f.p === 'custom' ? (f.d1 === f.d2 ? d(f.d1) : (f.d1 ? 'من ' + d(f.d1) : '') + (f.d2 ? ' إلى ' + d(f.d2) : '')) : o ? o[1] : f[g[0]]]); } });
+                FLT_G[kind]().forEach(g => { if (f[g[0]] && !bar99(g[0]) && !(kind === 'sales' && g[0] === 't' && /^(un)?paid$/.test(f.t))) { const o = g[2].find(x => x[0] === f[g[0]]), d = s => s.split('-').reverse().map(Number).join('/'); t.push([g[0], g[0] === 'p' && f.p === 'custom' ? (f.d1 === f.d2 ? d(f.d1) : (f.d1 ? 'من ' + d(f.d1) : '') + (f.d2 ? ' إلى ' + d(f.d2) : '')) : o ? o[1] : f[g[0]]]); } });
                 if (f.h1 || f.h2) t.push(['h', (f.h1 || '00:00') + ' – ' + (f.h2 || '23:59')]);
-                b.classList.toggle('on', t.length > 0); row.classList.toggle('has', t.length > 0); bar.style.display = t.length ? 'flex' : 'none';
+                b.classList.toggle('on', t.length > 0); row.classList.toggle('has', t.length > 0 || (kind === 'sales' && fltOn(f))); bar.style.display = t.length ? 'flex' : 'none';
                 bar.innerHTML = t.map(x => '<button type="button" data-k="' + x[0] + '">' + escapeHtml(x[1]) + ' <span aria-hidden="true">✕</span></button>').join('') + (t.length > 1 ? '<button type="button" class="all" data-k="*">مسح الكل</button>' : '');
             };
             b.addEventListener('mousedown', e => e.preventDefault());
@@ -9197,7 +9307,7 @@
             const re = () => csLayout(); window.addEventListener('resize', re); if (window.visualViewport) window.visualViewport.addEventListener('resize', re);
             if (typeof ResizeObserver !== 'undefined') new ResizeObserver(re).observe(document.querySelector('.fixed-checkout-bar'));
             document.body.classList.toggle('home4', homeOn());
-            fltAttach(document.getElementById('sales-search'), 'sales', () => salesFlt, f => { salesFlt = f; renderSales(); });
+            fltAttach(document.getElementById('sales-search'), 'sales', () => salesFlt, f => { salesFlt = f; paintSalesQuick(); renderSales(); });
             fltAttach(document.getElementById('inventory-search'), 'inv', () => invFlt, f => { invFlt = f; renderInventory(); });
             fltAttach(document.getElementById('pos-search'), 'pos', () => posFlt, f => { posFlt = f; if (homeOn()) homeRefresh(); else if (fltOn(f)) setTimeout(showSearchDropdown, 0); else document.getElementById('product-dropdown').innerHTML = ''; });
             homeRefresh(); csLayout();
@@ -10455,6 +10565,7 @@
             /* v88: standard-app rows (icon, label, arrow); Delete in its own group in red; a red Cancel button at the bottom */
             const act = (kind) => `onclick='prodSheetAct(${JSON.stringify(kind)}, ${sid})'`;
             const btns = '<div class="ps-grp">' + psRow('', 'edit', 'تعديل', false, act('edit')) + psRow('', 'tag', 'تغيير التصنيف', false, act('cat')) +
+                psRow('', 'select', 'تحديد', false, act('select')) + psRow('', p.inactive ? 'eye' : 'eyeOff', p.inactive ? 'تفعيل المنتج (نشط)' : 'جعل المنتج غير نشط', false, act('active')) +   /* v100 */
                 (isW ? psRow('', 'bag', 'فتح شكارة', false, act('open')) + psRow('', 'plus', 'إضافة جزء', false, act('part')) : (canSellUnitByKg(p) ? psRow('', 'bag', 'فتح كيس', false, act('uopen')) : '')) +
                 (whN > 0 ? psRow('', 'truck', 'نقل من المخزن', false, act('whmove')) : '') + '</div>' +
                 '<div class="ps-grp">' + psRow('', 'trash', 'حذف المنتج', true, act('del')) + '</div>' +
@@ -10499,8 +10610,14 @@
 
         /* ---------- v70: long press on an inventory product: make inactive / active, or delete ---------- */
         let invLongPressAt = 0;
+        /* v100: Android itself vibrates on a long press, and the app added its own right after it: two vibrations. Now the phone's own one is
+           enough, and the menu opens in the same moment. The app vibrates by itself only on a phone that does not. */
+        let lpCtxAt = 0, lpSys = false;
+        try { lpSys = localStorage.getItem('pos_lp_sys') === '1'; } catch (e) {}
+        document.addEventListener('contextmenu', e => { if (e.pointerType === 'mouse' || !/Android/i.test(navigator.userAgent)) return; lpCtxAt = Date.now(); if (!lpSys) { lpSys = true; try { localStorage.setItem('pos_lp_sys', '1'); } catch (x) {} } }, true);
+        function lpVibe() { if (lpSys || Date.now() - lpCtxAt < 800) return; try { const ms = window.getVibrationMs(); if (ms && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
         (function () {
-            let timer = 0, sx = 0, sy = 0, cell = null;
+            let timer = 0, sx = 0, sy = 0, cell = null, fire = null;
             const cancel = () => { clearTimeout(timer); timer = 0; if (cell) cell.classList.remove('pg-press'); cell = null; };
             document.addEventListener('pointerdown', e => {
                 const c = e.target.closest && e.target.closest('#pg-inv .pg-cell');
@@ -10508,24 +10625,25 @@
                 cancel();
                 cell = c; sx = e.clientX; sy = e.clientY;
                 c.classList.add('pg-press');
-                timer = setTimeout(() => {
+                fire = () => {
                     const id = c.getAttribute('data-id');
                     cancel();
                     invLongPressAt = Date.now();
-                    try { if (navigator.vibrate && getVibrationLevel() > 0) navigator.vibrate(VIBRATION_MS[getVibrationLevel()] || 30); } catch (er) {}
+                    lpVibe();
                     /* v87: while selecting, a long press just ticks / unticks the product (no menu) */
                     if (invSelectMode) { toggleProductSel(id, !selProductIds.has(String(id))); renderInventory(); return; }
                     openInvLongMenu(id);
-                }, 550);
+                };
+                timer = setTimeout(fire, lpSys ? 750 : 550);
             }, true);
             document.addEventListener('pointermove', e => { if (timer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel(); }, true);
             document.addEventListener('pointerup', () => { if (timer) cancel(); }, true);
             document.addEventListener('pointercancel', cancel, true);
-            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-inv .pg-cell')) e.preventDefault(); }, true);
+            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-inv .pg-cell')) { e.preventDefault(); if (timer) fire(); } }, true);
         })();
         /* ---------- v88: long press on a product in the main search box selects it ---------- */
         (function () {
-            let timer = 0, sx = 0, sy = 0, fired = false;
+            let timer = 0, sx = 0, sy = 0, fired = false, fire = null;
             const cancel = () => { clearTimeout(timer); timer = 0; };
             document.addEventListener('pointerdown', e => {
                 const c = e.target.closest && e.target.closest('#pg-dd .pg-cell, #pg-home .pg-cell');
@@ -10533,18 +10651,19 @@
                 if (!c || (e.pointerType === 'mouse' && e.button !== 0)) return;
                 cancel();
                 sx = e.clientX; sy = e.clientY;
-                timer = setTimeout(() => {
-                    timer = 0;
+                fire = () => {
+                    cancel();
                     fired = true;
                     posLongAt = Date.now();
-                    try { if (navigator.vibrate && getVibrationLevel() > 0) navigator.vibrate(VIBRATION_MS[getVibrationLevel()] || 30); } catch (er) {}
+                    lpVibe();
                     posSelToggle(c.getAttribute('data-id'));
-                }, 500);
+                };
+                timer = setTimeout(fire, lpSys ? 750 : 500);
             }, true);
             document.addEventListener('pointermove', e => { if (timer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel(); }, true);
             document.addEventListener('pointerup', () => { cancel(); if (fired) { posLongAt = Date.now(); fired = false; } }, true);
             document.addEventListener('pointercancel', () => { cancel(); if (fired) { posLongAt = Date.now(); fired = false; } }, true);
-            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-dd .pg-cell, #pg-home .pg-cell')) e.preventDefault(); }, true);
+            document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#pg-dd .pg-cell, #pg-home .pg-cell')) { e.preventDefault(); if (timer) fire(); } }, true);
         })();
         /* ---------- v88: the product panel's Cancel button goes through userCancelProductPanel (skip / stop in the queue) ---------- */
         document.addEventListener('click', function (e) {
@@ -10629,9 +10748,10 @@
                 '<div class="ps-grp">' + psRow('select', 'select', 'تحديد') + psRow('toggle', p.inactive ? 'eye' : 'eyeOff', p.inactive ? 'تفعيل المنتج (نشط)' : 'جعل المنتج غير نشط') + '</div>' +
                 '<div class="ps-grp">' + psRow('del', 'trash', 'حذف المنتج', true) + '</div>' +
                 '<button type="button" class="ps-cancel" data-a="x">إلغاء</button></div>';
+            let dn = false; ov.addEventListener('pointerdown', () => { dn = true; }, true);   /* v100: lifting the finger of the long press itself never closes or presses anything */
             ov.addEventListener('click', e => {
                 const b = e.target.closest('[data-a]');
-                if (e.target !== ov && !b) return;
+                if (!dn || (e.target !== ov && !b)) return;
                 ov.remove();
                 const a = b ? b.getAttribute('data-a') : 'x';
                 if (a === 'select') { invSelectMode = true; selProductIds.add(String(id)); updateInvSelectUI(); renderInventory(); }
@@ -10648,7 +10768,7 @@
             const stockTxt = isW ? `${p.bagsCount || 0} شكارة و ${formatNum(p.openBagKg || 0)} كجم مفتوح` : `${formatNum(p.qty || 0)} قطعة`;
             const msg = makeActive
                 ? `سيعود المنتج "${p.name}" نشطاً: يرجع إلى مكانه في المخزون ويظهر في البحث في الصفحة الرئيسية.`
-                : `سيصبح المنتج "${p.name}" غير نشط: ينتقل إلى أسفل المخزون ولا يظهر في البحث في الصفحة الرئيسية. يمكنك تفعيله لاحقاً بضغطة مطولة عليه.` + (has ? `\n\nتنبيه: ما زال في المخزون ${stockTxt}.` : '');
+                : `سيصبح المنتج "${p.name}" غير نشط: ينتقل إلى أسفل المخزون ولا يظهر في البحث في الصفحة الرئيسية. يمكنك تفعيله لاحقاً بالضغط عليه في المخزون.` + (has ? `\n\nتنبيه: ما زال في المخزون ${stockTxt}.` : '');
             showModal(makeActive ? 'تفعيل المنتج' : 'جعل المنتج غير نشط', msg, false, () => setProductActive(id, makeActive));
         }
         function setProductActive(id, active) {
@@ -10668,6 +10788,8 @@
             else if (kind === 'uopen') openUnitBag(id);
             else if (kind === 'part') managerGate('prodPart', () => addPartialBagProduct(id));
             else if (kind === 'cat') catAsk([id]);   /* v96 */
+            else if (kind === 'select') { invSelectMode = true; selProductIds.add(String(id)); updateInvSelectUI(); renderInventory(); }   /* v100: the same two as in the long press */
+            else if (kind === 'active') { const p = products.find(x => String(x.id) === String(id)); if (p) managerGate('prodActive', () => confirmProductActive(id, !!p.inactive)); }
             else if (kind === 'whmove') warehouseMoveDialog(id);   /* v84: move stock from warehouse to the shop floor */
             else if (kind === 'del') managerGate('prodDel', () => deleteProduct(id));
         }
@@ -13448,6 +13570,7 @@
                     }
                 } else {
                     document.body.style.removeProperty('padding-bottom');
+                    if (typeof panelFit === 'function') panelFit();
                     const dd = document.getElementById('product-dropdown');
                     if (dd) { dd.style.maxHeight = '200px'; if (typeof ddApplyTwoRows === 'function') ddApplyTwoRows(); }
                     /* v68: a product was just picked: go to the default place in the same moment the keyboard goes, not a moment later */
@@ -13518,7 +13641,7 @@
     </script>
     <script>
         /* v91: a new version is downloaded in the background; then a message offers to open it, and it stays in More → «تحديث التطبيق» */
-        var APP_VERSION = 99;   /* always the same number as CACHE_NAME in service-worker.js */
+        var APP_VERSION = 100;   /* always the same number as CACHE_NAME in service-worker.js */
         var appUpdateReady = 0;
         (function () {
             const native = !!(window.posNative && window.posNative.on);   /* the installed APK is updated by a new APK, not by the website */
@@ -16717,7 +16840,8 @@
                 '2. A new item starts at each quantity: "5 المراعي 7 حقة قطط بروستار ملون" is 2 items. Numbers may be words (خمسة، خمستاشر، زوز = 2، نص = 0.5، ربع = 0.25).\n' +
                 '3. product = the number of the product that is meant. Match by sound and meaning, the names are often shortened or mispronounced. If nothing fits, product = 0. Never guess a product that does not fit. If other products fit almost as well, put them in others and add ? to the extras.\n' +
                 '4. heard = the exact words said for the product, without the quantity and unit.\n' +
-                '5. kind: pieces (حبة، علبة، حقة، حكة، ظرف، كيس، قطعة), dinars (دينار، جنيه، جني), kilos, grams, bag (شكارة، شوال), halfbag (نص شكارة). unit_said = 1 only if the unit or the currency was really said. A number without a unit: pieces for type P and PK, dinars for type W.\n' +
+                '5. kind: pieces (حبة، علبة، حقة، حكة، ظرف، كيس، قطعة), dinars (دينار، جنيه، جني), kilos, grams, bag (شكارة، شوال), halfbag (نص شكارة). unit_said = 1 only if the unit or the currency was really said.\n' +
+                '   VERY IMPORTANT: a number followed directly by a product name is an amount of money: kind = dinars, unit_said = 0, for EVERY type (P, PK and W). "5 دحي المراعي 5 قطعة رويال ملون" = 5 dinars of the first and 5 dinars of the second. kilos or grams ONLY if the word كيلو or جرام was really said for that item; never because the product is sold by weight. A word such as قطعة or علبة that is part of the product\'s own name is not a unit.\n' +
                 '6. quantity = the number for that kind. 0 if no number was said.\n' +
                 '7. total = only when both a quantity and a price in dinars were said for the same item.\n' +
                 '8. free = given for nothing (بلاش، هدية). discount = dinars taken off that item (سامحته في، خصم). debt = دين، سلف. extra = extra given on top (زيادة), in gurush; 100 gurush = 1 dinar. A discount, debt, bank transfer (تحويل) or buyer said about the whole sale goes in the C line.\n' +
@@ -16732,11 +16856,41 @@
                 'C|extras of the whole sale        (only if there are any)\n' +
                 'END        (always the last line)\n' +
                 'others: product numbers separated by commas, or empty. extras of an item, separated by ; : ? (not sure), total=N, free, discount=N, debt=NAME (the name may be empty), part=N (the amount of a partial debt), extra=N. extras of the whole sale: discount=N, debt=NAME, transfer (all of it), transfer=N (a part), buyer=NAME, unused=WORDS.\n' +
-                'Example:\nT|5 المراعي 7 حقة قطط بروستار فاتورة جديدة 3 زبادي دين على سالم\nN|5 المراعي 7 حقة قطط بروستار\nI|المراعي|7|pieces|5|0||\nI|قطط بروستار|14|pieces|7|1|15|?\nN|3 زبادي دين على سالم\nI|زبادي|21|pieces|3|0||debt=سالم\nEND\n' +
+                'Example:\nT|5 المراعي 7 حقة قطط بروستار فاتورة جديدة 3 زبادي دين على سالم\nN|5 المراعي 7 حقة قطط بروستار\nI|المراعي|7|dinars|5|0||\nI|قطط بروستار|14|pieces|7|1|15|?\nN|3 زبادي دين على سالم\nI|زبادي|21|dinars|3|0||debt=سالم\nEND\n' +
                 (learned.length ? '\nTHIS SELLER\'S WORDS, confirmed before. They are always right:\n' + learned.join('\n') + '\n' : '') +
                 (ex.length ? '\nEARLIER CORRECTIONS BY THE SELLER. Learn the pattern:\n' + ex.join('\n') + '\n' : '') +
                 (typed ? '\nTHE SELLER WROTE:\n' + typed : '\nThe speech is in the audio.');
             return { text, ids: list.map(p => String(p.id)) };
+        }
+        /* v100: a number and then a product name is always dinars. What the AI answers is checked against the words that were really said:
+           kilos or grams count only when the seller said them for that product, pieces only when a unit was said */
+        const AI_WT = /^(و|ال|ب|بال)?(كيلو|كيلوات|كيلوهات|كيلوا|كيلوجرام|كيلوغرام|كجم|كغ|كغم|كج|kg|kilo|kilos|جرام|غرام|قرام|جرامات|غرامات|جم|غم|g|gram|grams)$/;
+        const AI_NUM = /^و?(\d+(\.\d+)?|نص|نصف|ربع|واحد|وحده|اثنين|اتنين|زوز|ثلاثه|تلاته|اربعه|خمسه|سته|سبعه|ثمانيه|تمنيه|تسعه|عشره|عشرين|ثلاثين|تلاتين|اربعين|خمسين|ستين|سبعين|ثمانين|تسعين|ميه|ميتين|مئه|مائه|[\u0621-\u064A]+(طاش|عطش|اشر|عشر|تاشر|طاشر))$/;
+        const AI_PC = /^(حبه|حبات|حبتين|علبه|علب|حقه|حقق|حكه|حكك|ظرف|ظروف|كيس|اكياس|قطعه|قطع|باكو|باكيت|كرتونه|بوكس)$/;
+        function aiBareMoney(i, said, name) {
+            if (!(i.qty > 0)) return i;
+            const T = normalizeSearchText(said).replace(/[،,.؛;:!؟?"«»()]/g, ' ').replace(/(\d)([^\d\s.])/g, '$1 $2').split(' ').filter(Boolean), H = normalizeSearchText(i.heard).split(' ').filter(Boolean);
+            const num = w => /^\d+(\.\d+)?$/.test(w), at = []; T.forEach((w, n) => { if (H.length && w === H[0] && H.every((x, k) => T[n + k] === x)) at.push(n); });
+            const bare = () => Object.assign({}, i, { kind: 'dinars', unitSaid: false });
+            if (i.kind === 'kilos' || i.kind === 'grams') {
+                if (!T.length) return i.unitSaid ? i : bare();
+                if (H.some(w => AI_WT.test(w))) return i;
+                if (!at.length) return T.some(w => AI_WT.test(w)) ? i : bare();
+                const near = at.some(n => {
+                    let b = n - 1; while (b >= 0 && /^(من|متع|متاع|بتاع|ونص|ونصف|وربع|وثلث|الا|ربع|نص)$/.test(T[b])) b--;
+                    if (b >= 0 && AI_WT.test(T[b])) return true;
+                    const e = n + H.length;   /* "دحي المراعي 5 كيلو" */
+                    if (AI_NUM.test(T[n - 1] || '')) return false;   /* it already has its number: a weight after it belongs to the next product */
+                    return AI_WT.test(T[e] || '') || (AI_WT.test(T[e + 1] || '') && (!num(T[e]) || Number(T[e]) === i.qty));
+                });
+                return near ? i : bare();
+            }
+            if (i.kind === 'pieces') {
+                if (!i.unitSaid) return bare();
+                const own = normalizeSearchText(name).split(' ').filter(w => AI_PC.test(w));   /* "قطعة رويال": the word belongs to the name */
+                if (own.length && at.some(n => (own.includes(H[0]) && num(T[n - 1] || '')) || (own.includes(T[n - 1]) && num(T[n - 2] || '')))) return bare();
+            }
+            return i;
         }
         /* checks the answer strictly: anything strange becomes empty or red, never a silent sale */
         function aiParse(text, ids) {
@@ -16749,7 +16903,7 @@
                 said: str(s && s.said).slice(0, 400), items: (Array.isArray(s && s.items) ? s.items : []).filter(Boolean).slice(0, 60).map(i => ({
                     heard: str(i.heard), pid: id(i.product), alts: (Array.isArray(i.other_products) ? i.other_products : []).map(id).filter(Boolean).slice(0, 4),
                     kind: ['pieces', 'dinars', 'kilos', 'grams', 'bag', 'halfbag'].includes(i.kind) ? i.kind : 'pieces', qty: num(i.quantity), unitSaid: !!i.unit_said, saidTotal: num(i.said_total),
-                    free: !!i.free, discount: num(i.discount), debt: !!i.debt, partialDebt: num(i.partial_debt), debtor: str(i.debtor), extraGurush: num(i.extra_gurush), unsure: !!i.unsure })),
+                    free: !!i.free, discount: num(i.discount), debt: !!i.debt, partialDebt: num(i.partial_debt), debtor: str(i.debtor), extraGurush: num(i.extra_gurush), unsure: !!i.unsure })).map(i => aiBareMoney(i, str(s && s.said) || String(j.transcript || ''), (products.find(p => String(p.id) === i.pid) || {}).name || '')),
                 cart: { discount: num(s && s.whole_discount), debtAll: !!(s && s.whole_debt), debtor: str(s && s.debtor), transferAll: !!(s && s.transfer_all), transferAmount: num(s && s.transfer_amount), buyer: str(s && s.buyer), unused: str(s && s.unused) }
             })).filter(s => s.items.length);
             return { transcript: str(j.transcript).slice(0, 2000) || sales.map(s => s.said).join(' — '), sales };
@@ -18191,7 +18345,6 @@
            It closes what is on top (popup, window, product panel, a section, a page) one step at a time. On the main page with nothing
            open it takes two presses to leave the app. A few empty steps are kept in the browser's history for this; they hold no data. */
         (function () {
-            if (typeof IS_IOS !== 'undefined' && IS_IOS) return;   /* the iPhone has no back button */
             const DEPTH = 5; let depth = (history.state && history.state.posBack) || 0, leaving = false, warned = null, noteT = 0;
             const arm = () => { if (leaving) return; while (depth < DEPTH) { depth++; try { history.pushState({ posBack: depth }, ''); } catch (e) { return; } } };
             const seen = el => { if (!el) return false; const c = getComputedStyle(el); return c.display !== 'none' && c.visibility !== 'hidden' && el.getClientRects().length > 0; };
@@ -18203,7 +18356,8 @@
             const CLOSE = '#pt-x,.sh-x,[data-a="x"],[data-a="close"],#pc-close,#ai-close,#bk-back,#bk-pick-close,#bk-rp-close,#bk-close,#qn-close,#rs-cancel,#sync-cf-ok,.pfc-fix,#nb-close-btn,.ps-cancel,.act-b.cancel,[onclick="bpClose()"],[onclick="closeCloudCheck()"]';
             function top() { let best = null, z = -1; document.querySelectorAll(WIN).forEach(el => { if (!seen(el)) return; const n = parseInt(getComputedStyle(el).zIndex, 10) || 0; if (n >= z) { z = n; best = el; } }); return best; }
             function changed(root) { return Array.from(root.querySelectorAll('input:not([type=hidden]):not([type=file]),textarea,select')).some(i => seen(i) && (/checkbox|radio/.test(i.type) ? i.checked !== i.defaultChecked : i.tagName === 'SELECT' ? Array.from(i.options).some(o => o.selected !== o.defaultSelected) && i.selectedIndex > 0 : i.value !== i.defaultValue)); }
-            function closeTop(el) {
+            function closeTop(el, tap) {
+                const again = tap ? 'اضغط خارج النافذة مرة أخرى للإغلاق' : 'اضغط رجوع مرة أخرى لإغلاق النافذة';
                 if (el.id === 'custom-modal') {
                     if (typeof modalLocked !== 'undefined' && modalLocked) return false;
                     if (el.classList.contains('pf-full') && changed(el) && twice(el, 'اضغط رجوع مرة أخرى للإغلاق بدون حفظ')) return true;
@@ -18211,7 +18365,7 @@
                 }
                 if (el.classList.contains('pt-ov')) { const b = q(el, '#pt-x'); if (b) { b.click(); return true; } return false; }
                 if (el.classList.contains('kb-menu-ov') || el.classList.contains('pic-viewer')) { el.remove(); return true; }
-                const ta = q(el, 'textarea,.bp-ta'); if (ta && ta.value.trim() && !el.classList.contains('ai-full') && (el.classList.contains('qn-overlay') || el.classList.contains('bp-ov')) && twice(el, 'اضغط رجوع مرة أخرى لإغلاق النافذة')) return true;
+                const ta = q(el, 'textarea,.bp-ta'); if (ta && ta.value.trim() && !el.classList.contains('ai-full') && (el.classList.contains('qn-overlay') || el.classList.contains('bp-ov')) && twice(el, again)) return true;
                 const b = q(el, CLOSE) || (el.querySelectorAll('button').length === 1 ? q(el, 'button') : null) || q(el, '.btn-red') || q(el, 'button[data-a="ok"]');
                 if (b) b.click(); else el.click(); return true;
             }
@@ -18228,7 +18382,18 @@
                 if (view && nav[0] && !nav[0].classList.contains('active')) { showTab('pos', nav[0]); return true; }
                 return false;
             }
-            document.addEventListener('click', arm, true);
+            /* v100: a tap on the dark area around any popup closes it. Full pages (product form, microphone, review) have no outside. */
+            (function () {
+                let down = null;
+                const back = t => t && t.nodeType === 1 && t.matches(WIN) && !t.matches('#custom-modal,.ai-full,.bk-review,.sh-ov') ? t : null;
+                document.addEventListener('pointerdown', e => { down = back(e.target); }, true);
+                document.addEventListener('click', e => {
+                    const el = back(e.target), ok = el && el === down; down = null; if (!ok) return;
+                    setTimeout(() => { if (el.isConnected && seen(el)) closeTop(el, true); }, 0);   /* after the window's own rule, if it has one */
+                }, true);
+            })();
+            if (typeof IS_IOS !== 'undefined' && IS_IOS) return;   /* the iPhone has no back button */
+            document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('#pt-bio'))) arm(); }, true);
             window.addEventListener('popstate', e => {
                 depth = (e.state && e.state.posBack) || 0;
                 if (leaving) { leaving = false; return; }
