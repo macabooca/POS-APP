@@ -1048,6 +1048,12 @@
         .ai-lr small { color: var(--muted); } .ai-lr button { border: none; background: none; color: #d32f2f; font-size: 16px; padding: 6px 10px; }
         /* v100: the waiting number sits under the cloud circle, inside its own width, so it never reaches the buttons beside it */
         .cloud-dot .cd-n { right: auto; left: 50%; bottom: -10px; transform: translateX(-50%); }
+        /* v101: alignment */
+        .modal-box.modal-pf #modal-input-container .pf-u > input { margin: 0 !important; } .pf-u { margin-bottom: 14px; } .modal-pf .pf-tt { margin-bottom: 14px; }
+        #custom-modal.pf-full { padding: 0 !important; }
+        #custom-modal .modal-box:not(.modal-pf) #modal-input-container { padding-left: 0; padding-right: 0; } #modal-field { width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+        .bk-card-h { flex-wrap: wrap; } .bk-card-t, .bk-card-tot, .bk-card-h button { white-space: nowrap; } .bk-card-t { margin-inline-end: auto; } .bk-card-btns { flex: 1 1 100%; flex-wrap: wrap; }
+        .pc-ranges { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .pc-ranges::-webkit-scrollbar { display: none; } .pc-ranges .chip-btn { flex: none; white-space: nowrap; padding: 9px 13px; }
         /* v100: X and the filter button side by side in the search box */
         .flt-row:focus-within .search-x, .flt-row.has .search-x, .flt-row.txt .search-x { left: 48px; }
         .flt-row.txt input { padding-left: 88px !important; }
@@ -2041,8 +2047,35 @@
         .bk-acts button[data-act="cart-undo"], .bk-card-h button[data-act="cart-note-undo"], .bk-note-row button[data-act="line-note-undo"],
         html[data-theme="dark"] .bk-acts button[data-act="cart-undo"], html[data-theme="dark"] .bk-card-h button[data-act="cart-note-undo"], html[data-theme="dark"] .bk-note-row button[data-act="line-note-undo"] { background: var(--red-alert); border-color: var(--red-alert); color: #ffffff; }
     </style>
+<style>
+/* v101: the app's own opening: the logo's cash register works for a moment (about one second), while the app is loading behind it */
+#sp { position: fixed; inset: 0; z-index: 2147483600; background: radial-gradient(circle at 50% 46%, #2f9a8c 0, #14786e 48%, #0c665e 100%); display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .22s ease-out; animation: spEnd .2s 6s forwards; }
+#sp.off { opacity: 0; pointer-events: none; }
+.sp-b { position: relative; width: 512px; height: 512px; flex: none; transform: scale(.62); direction: ltr; } .sp-b i, .sp-b b { position: absolute; display: block; }
+.sp-pw { left: 180px; top: 60px; width: 152px; height: 90px; overflow: hidden; } .sp-p { left: 6px; top: 22px; width: 140px; height: 76px; background: #f0fdfa; animation: spPaper .62s .62s cubic-bezier(.3,.8,.4,1) both; will-change: transform; } .sp-p::before, .sp-p::after { content: ''; position: absolute; left: 11px; height: 8px; border-radius: 4px; background: #99f6e4; } .sp-p::before { top: 14px; width: 81px; } .sp-p::after { top: 32px; width: 54px; }
+.sp-t { left: 137px; top: 144px; width: 238px; height: 110px; border-radius: 26px 26px 0 0; background: #fff; } .sp-m { left: 110px; top: 238px; width: 292px; height: 140px; border-radius: 30px; background: #fff; }
+.sp-s { left: 159px; top: 166px; width: 194px; height: 65px; border-radius: 16px; background: #0f766e; } .sp-l { height: 10px; border-radius: 5px; background: #5eead4; transform-origin: 0 50%; } .sp-l1 { left: 175px; top: 182px; width: 76px; animation: spLine .25s .3s both; } .sp-l2 { left: 175px; top: 206px; width: 81px; opacity: .6; animation: spLine .25s .48s both; } .sp-l3 { left: 277px; top: 181px; width: 60px; height: 13px; border-radius: 7px; background: #f59e0b; animation: spPop .3s .78s cubic-bezier(.3,1.6,.5,1) both; }
+.sp-k { width: 28px; height: 28px; border-radius: 50%; background: #ccfbf1; animation: spKey .16s both; will-change: transform; }
+.sp-bar { left: 159px; top: 336px; width: 194px; height: 13px; border-radius: 7px; background: #0f766e; }
+.sp-d { left: 126px; top: 372px; width: 260px; height: 32px; border-radius: 0 0 12px 12px; background: #0b5f58; animation: spDrawer .5s .82s cubic-bezier(.3,1.5,.5,1) both; will-change: transform; } .sp-d::after { content: ''; position: absolute; left: 96px; top: 13px; width: 68px; height: 8px; border-radius: 4px; background: #5eead4; }
+@keyframes spPaper { from { transform: translateY(76px); } } @keyframes spLine { from { transform: scaleX(0); } } @keyframes spPop { from { transform: scale(0); } } @keyframes spKey { 50% { transform: scale(.68); } } @keyframes spDrawer { from { transform: translateY(-24px); } } @keyframes spEnd { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .sp-b i { animation: none !important; } }
+</style>
 </head>
 <body onclick="handleGlobalClick(event)">
+<div id="sp" aria-hidden="true"><div class="sp-b"><b class="sp-pw"><i class="sp-p"></i></b><i class="sp-d"></i><i class="sp-t"></i><i class="sp-m"></i><i class="sp-s"></i><i class="sp-l sp-l1"></i><i class="sp-l sp-l2"></i><i class="sp-l sp-l3"></i><i class="sp-k" style="left:154px;top:251px;animation-delay:0.30s"></i><i class="sp-k" style="left:213px;top:292px;animation-delay:0.40s"></i><i class="sp-k" style="left:271px;top:251px;animation-delay:0.50s"></i><i class="sp-k" style="left:329px;top:251px;animation-delay:0.60s"></i><i class="sp-k" style="left:213px;top:251px;animation:none"></i><i class="sp-k" style="left:154px;top:292px;animation:none"></i><i class="sp-k" style="left:271px;top:292px;animation:none"></i><i class="sp-k" style="left:329px;top:292px;background:#f59e0b;animation-delay:0.74s"></i><i class="sp-bar"></i></div></div>
+<script>
+/* only when the app is really opened, not on a refresh after an update; a tap skips it */
+(function () {
+    var sp = document.getElementById('sp'), t0 = performance.now(), gone = false, seen = false;
+    try { seen = sessionStorage.getItem('pos_opened') === '1'; sessionStorage.setItem('pos_opened', '1'); } catch (e) {}
+    if (seen) { sp.remove(); return; }
+    function end() { if (gone) return; gone = true; sp.classList.add('off'); setTimeout(function () { sp.remove(); }, 260); }
+    sp.addEventListener('pointerdown', function (e) { e.stopPropagation(); end(); });
+    sp.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(end, Math.max(0, 1350 - (performance.now() - t0))); });
+})();
+</script>
 
     <div id="price-notices" aria-live="polite"></div>
 
@@ -2474,6 +2507,7 @@
                 <div class="ml-group">
                     <button type="button" class="ml-row" onclick="openMoreSec('ai')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span class="ml-t">المساعد الصوتي</span><span class="ml-val" id="ml-v-ai"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                     <button type="button" class="ml-row" onclick="openMoreSec('diffs')"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.6"/><rect x="14" y="5" width="7" height="14" rx="1.6"/><path d="M11 9.5h2M11 14.5h2"/></svg></span><span class="ml-t">الفروق بين الأجهزة</span><span class="ml-val" id="ml-v-diffs"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="ml-row" id="ml-install" style="display:none;" onclick="appInstall()"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg></span><span class="ml-t">تثبيت التطبيق على الهاتف</span></button>
                     <button type="button" class="ml-row" onclick="moreGate('upd', () => appUpdateRowTap())"><span class="ml-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 13a8 8 0 0 0 14.5 3.5L20 15"/><path d="M20 19.5V15h-4.5"/></svg></span><span class="ml-t">تحديث التطبيق</span><span class="ml-val" id="ml-v-upd"></span><svg class="ml-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
                 </div>
             </div>
@@ -3897,6 +3931,7 @@
         function syncKiloButton(p) {
             const b = document.getElementById('mode-btn-kilo');
             if (b) b.style.display = canSellUnitByKg(p) ? 'block' : 'none';
+            const rb = document.getElementById('mode-btn-retail'); if (rb) rb.textContent = p && p.unitType !== 'weight' ? 'بالقطعة' : 'قطاعي / وزن';   /* v101: a piece product is not sold «by weight» on this button */
         }
         /* v73: stock for a unit product sold by the kilo: from the open weight first, then one unit (bag) opened at a time */
         function unitKiloDeduct(prod, item) {
@@ -9719,7 +9754,7 @@
                 ov.innerHTML = '<div class="bp-box"><div class="bp-head">إضافة عدة منتجات</div>' +
                     '<div class="bp-help">اكتب اسم المنتج في السطر الأول، وتحته تفاصيله: اسم كل معلومة ثم رقمها (في نفس السطر أو السطر الذي تحته)، بأي ترتيب. اترك سطراً فارغاً بين كل منتج والذي بعده.<br>مثال:<br><span class="bp-ex">رمل قطط ليمون<br>الكمية 12<br>التكلفة 15<br>سعر البيع 20<br><br>رويال كات بالوزن<br>عدد الشكائر 4<br>وزن الشكارة 10<br>تكلفة الشكارة 250<br>سعر الكيلو 30<br>سعر الشكارة 280</span></div>' +
                     '<textarea id="bp-text" class="bp-text" placeholder="اكتب أو الصق المنتجات هنا..."></textarea>' +
-                    '<div class="bp-btns"><button type="button" class="btn btn-red" onclick="bpClose()">إلغاء</button><button type="button" class="btn btn-teal" onclick="bpReview()">مراجعة</button></div></div>';
+                    '<div class="bp-btns"><button type="button" class="btn btn-teal" onclick="bpReview()">مراجعة</button><button type="button" class="btn btn-red" onclick="bpClose()">إلغاء</button></div></div>';
                 const ta = document.getElementById('bp-text');
                 ta.value = bpState.text;
                 ta.addEventListener('input', () => { bpState.text = ta.value; try { localStorage.setItem(BP_DRAFT_KEY, ta.value); } catch (e) {} });
@@ -13641,7 +13676,12 @@
     </script>
     <script>
         /* v91: a new version is downloaded in the background; then a message offers to open it, and it stays in More → «تحديث التطبيق» */
-        var APP_VERSION = 100;   /* always the same number as CACHE_NAME in service-worker.js */
+        var APP_VERSION = 101;   /* always the same number as CACHE_NAME in service-worker.js */
+        /* v101: the real installation (own icon, no Chrome icon at opening) instead of a plain shortcut */
+        var appInstallAsk = null;
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); appInstallAsk = e; const r = document.getElementById('ml-install'); if (r) r.style.display = ''; });
+        window.addEventListener('appinstalled', () => { appInstallAsk = null; const r = document.getElementById('ml-install'); if (r) r.style.display = 'none'; });
+        function appInstall() { const a = appInstallAsk; if (!a) return; appInstallAsk = null; document.getElementById('ml-install').style.display = 'none'; a.prompt(); }
         var appUpdateReady = 0;
         (function () {
             const native = !!(window.posNative && window.posNative.on);   /* the installed APK is updated by a new APK, not by the website */
@@ -14462,7 +14502,7 @@
 
         /* ----- reading the text ----- */
         const QN_U = {
-            dinar: /^(دينار|دنانير|دينارين|دل|د\.ل|د\.ل\.|dinar|lyd)$/,
+            dinar: /^(دينار|دنانير|دينارين|د|دل|د\.ل|د\.ل\.|dinar|lyd)$/,
             gurush: /^(قرش|قروش|غرش|غروش|قرشا)$/,
             gram: /^(جرام|جرامات|غرام|غرامات|جم|غ|g|gr)$/,
             kilo: /^(كيلو|كيلوات|كجم|كغ|كغم|كيلوجرام|كيلوغرام|kg)$/,
@@ -14495,13 +14535,15 @@
                     continue;
                 }
                 if (QN_U.extra.test(t) || QN_U.fill.test(t)) continue;
+                if (BK_BYKG.test(t)) { r.kiloWord = true; continue; }   /* v101 */
+                if (QN_U.kilo.test(t)) { r.loneKilo = true; continue; }
                 if (QN_U.half.test(t)) { r.half = true; continue; }
                 if (QN_U.bag.test(t)) { r.bagWord = true; continue; }
                 if (QN_U.full.test(t)) { r.full = true; continue; }
                 if (QN_U.dinar.test(t) || QN_U.gurush.test(t) || QN_U.gram.test(t) || QN_U.kilo.test(t) || QN_U.count.test(t)) continue;
                 r.name.push(t);
             }
-            grams.forEach(g => { if (hasExtraWord || r.amount > 0 || r.kg > 0) r.extraGrams += g; else r.gramsMain += g; });
+            grams.forEach(g => { if (!hasExtraWord && r.kg > 0 && !(r.amount > 0)) r.kg = Math.round((r.kg + g / 1000) * 1e6) / 1e6; /* v101: "2 كيلو و 200 جرام" = 2.2 كيلو */ else if (hasExtraWord || r.amount > 0 || r.kg > 0) r.extraGrams += g; else r.gramsMain += g; });
             return r;
         }
         function qnFindProduct(nameTokens) {
@@ -14522,6 +14564,30 @@
         function qnBlankItem(p, over) {
             return Object.assign({ id: p.id, name: p.name, unitType: 'unit', sellMode: 'retail', price: 0, cost: 0, qty: 0, bagWeight: 0, halfKg: 0, halfSource: '', extraKg: 0, discount: 0, isFree: false, isDebt: false, debtorName: '', isNegativeSale: false, total: 0, note: '' }, over);
         }
+        /* v101: is this line a kilo sale of a product sold by piece and by kilo? r.byKg (true / false) = chosen by hand in the review */
+        function qnWhole(amount, price) { const n = amount / price; return price > 0 && n > 0.999 && Math.abs(n - Math.round(n)) < 1e-6; }
+        function qnByKilo(p, r) {
+            if (!canSellUnitByKg(p) || r.byKg === false) return false;
+            if (r.byKg === true) return true;
+            if (r.count > 0) return false;
+            const price = Number(p.price) || 0, w = Number(p.unitKgWeight) || 0;
+            /* "45 دينار ... 5 كيلو": the price and the weight of a whole bag */
+            if (r.amount > 0 && r.kg > 0 && qnWhole(r.amount, price) && (Math.abs(r.kg - w) < 1e-6 || Math.abs(r.kg - w * r.amount / price) < 1e-6)) return false;
+            if (r.kg > 0 || r.gramsMain > 0 || r.kiloWord || (r.loneKilo && r.amount > 0)) return true;
+            return r.amount > 0 && (!qnWhole(r.amount, price) || r.extraGurush > 0 || r.extraGrams > 0);
+        }
+        function qnKiloItem(p, r, issues) {
+            const price = Number(p.unitKgPrice), w = Number(p.unitKgWeight) || 0, kg = r.kg > 0 ? r.kg : r.gramsMain / 1000;
+            let qty = 0, total = 0;
+            if (r.amount > 0) { qty = r.amount / price; total = r.amount; if (kg > 0 && Math.abs(kg * price - total) > 0.011) issues.push(qnKgClash(kg, r.amount, price)); }
+            else if (kg > 0) { qty = kg; total = kg * price; }
+            else if (r.bare > 0) { qty = r.bare / price; total = r.bare; }
+            else if (r.count > 0) { qty = r.count; total = qty * price; issues.push('العدد ' + formatNum(r.count) + ' اعتُبر كيلو'); }
+            if (!(qty > 0)) { issues.push('«' + p.name + '»: لا يوجد مبلغ ولا وزن'); return null; }
+            if (r.amount > 0 && qnWhole(r.amount, Number(p.price) || 0) && !r.kiloWord && !(kg > 0) && r.byKg !== true) issues.push('«' + p.name + '» يُباع بالقطعة وبالكيلو، اعتبرت هذا السطر بالكيلو. تأكد');
+            return qnBlankItem(p, { name: p.name + ' (بالكيلو)', unitType: 'weight', sellMode: 'retail', kiloOfUnit: true, price, cost: (w > 0 && Number(p.cost) > 0) ? Math.round(Number(p.cost) / w * 10000) / 10000 : 0, qty, extraKg: (r.extraGurush / 100) / price + (r.extraGrams || 0) / 1000, total });
+        }
+        function qnKgClash(kg, amount, price) { return 'الوزن ' + formatNum(kg) + ' كجم سعره ' + formatNum(kg * price) + ' د.ل، والمكتوب ' + formatNum(amount) + ' د.ل. سجّلت ' + formatNum(amount / price) + ' كجم حسب الدينار'; }
         function qnBuildItems(p, r, issues) {
             const out = [];
             if (p.unitType === 'weight') {
@@ -14542,7 +14608,7 @@
                 const price = Number(p.kgPrice || 0);
                 if (!(price > 0)) { issues.push('«' + p.name + '» ليس له سعر كيلو'); return out; }
                 let qty = 0, total = 0;
-                if (r.amount > 0) { qty = r.amount / price; total = r.amount; }
+                if (r.amount > 0) { qty = r.amount / price; total = r.amount; if (r.kg > 0 && Math.abs(r.kg * price - total) > 0.011) issues.push(qnKgClash(r.kg, r.amount, price)); }   /* v101 */
                 else if (r.kg > 0) { qty = r.kg; total = qty * price; }
                 else if (r.gramsMain > 0) { qty = r.gramsMain / 1000; total = qty * price; }
                 else if (r.bare > 0) { qty = r.bare / price; total = r.bare; issues.push('«' + p.name + '»: الرقم بدون وحدة اعتُبر مبلغاً بالدينار (' + formatNum(r.bare) + ' د.ل)'); }
@@ -14552,6 +14618,11 @@
                 return out;
             }
             const price = Number(p.price || 0);
+            /* v101: a weight was written. Sold by the kilo too: a kilo sale. Sold only by piece: never turned into a piece without a word */
+            const kgSaid = r.kg > 0 || r.gramsMain > 0;
+            if (kgSaid && !(r.count > 0) && !canSellUnitByKg(p)) { issues.push('«' + p.name + '» يُباع بالقطعة فقط، ومكتوب وزن (' + formatNum(r.kg > 0 ? r.kg : r.gramsMain / 1000) + ' كجم)'); return out; }
+            if (qnByKilo(p, r)) { const k = qnKiloItem(p, r, issues); if (k) out.push(k); return out; }
+            if (kgSaid && r.count > 0) issues.push('«' + p.name + '»: مكتوب عدد ووزن معاً، اعتمدت العدد');
             if (!(price > 0)) { issues.push('«' + p.name + '» ليس له سعر'); return out; }
             let qty = 1;
             if (r.count > 0) qty = r.count;
@@ -14908,7 +14979,7 @@
         }
         function bkIgnoreReason(raw) {
             const n = normalizeSearchText(raw);
-            if (/^(لعند|لحد|الي|الى|عند)?\s*(س|ساعه)\s*\d+([:.]\d+)?\s*$/.test(n)) return 'علامة وقت';
+            if (/^(لعند|لحد|الي|الى|عند)?\s*(س|ساعه|الساعه)\s*\d+([:.]\d+)?\s*$/.test(n)) return 'علامة وقت';
             if (/^(فتحت|صكرت|جيت|وجيت|طلعت|وطلعت)(?=\s|$)/.test(n) && /\d/.test(n)) return 'ملاحظة وقت الدوام';
             if (/^مجموع بيع ساجد/.test(n) || /^بيع ساجد\s*$/.test(n)) return 'ملخص ساجد';
             const days = '(السبت|الاحد|الاثنين|الاتنين|الثلاثاء|التلاتاء|الاربعاء|الخميس|الجمعه)';
@@ -14939,7 +15010,39 @@
                 if (BK_PLURAL[w]) { out.push(BK_PLURAL[w]); continue; }
                 out.push(BK.bag.test(w) ? 'شكاره' : w);
             }
-            return out.filter(w => !BK.drop.test(w));
+            return bkQuantities(out.filter(w => !BK.drop.test(w)));
+        }
+        /* v101: quantities written in words become numbers: "نص كيلو" = 0.5، "كيلو ونص" = 1.5، "5 دينار ونص" = 5.5، "دينارين" = 2، "خمسة دينار" = 5.
+           A unit that stands alone ("كيلو دحي") means one of it, only when the line has no other amount */
+        const BK_NUMW = { 'زوز': 2, 'اثنين': 2, 'اتنين': 2, 'ثلاثه': 3, 'تلاته': 3, 'ثلاث': 3, 'تلات': 3, 'اربعه': 4, 'اربع': 4, 'خمسه': 5, 'خمس': 5, 'سته': 6, 'ست': 6, 'سبعه': 7, 'سبع': 7, 'ثمانيه': 8, 'تمنيه': 8, 'ثمان': 8, 'تسعه': 9, 'تسع': 9, 'عشره': 10, 'عشر': 10, 'خمستاشر': 15, 'خمسطاش': 15, 'عشرين': 20, 'ثلاثين': 30, 'تلاتين': 30, 'اربعين': 40, 'خمسين': 50, 'ميه': 100, 'ميتين': 200 };
+        const BK_TWO = { 'كيلوين': 'كيلو', 'دينارين': 'دينار', 'قرشين': 'قرش', 'شكارتين': 'شكاره', 'شكارتان': 'شكاره' };
+        const BK_BYKG = /^(بالكيلو|بالكيلوات|بالوزن|بالميزان)$/;
+        function bkQuantities(t) {
+            const K = w => !!w && QN_U.kilo.test(w), D = w => bkIsMoney(w), B = w => !!w && QN_U.bag.test(w), F = { 'نص': 0.5, 'نصف': 0.5, 'ربع': 0.25, 'ونص': 0.5, 'ونصف': 0.5, 'وربع': 0.25 };
+            const S = n => String(Math.round(n * 1000) / 1000), unit = w => K(w) || D(w) || B(w) || bkIsGurush(w) || (!!w && (QN_U.gram.test(w) || QN_U.count.test(w)));
+            let a = [];
+            t.forEach((w, i) => { if (BK_TWO[w]) a.push('2', BK_TWO[w]); else if (BK_NUMW[w] && unit(t[i + 1])) a.push(String(BK_NUMW[w])); else a.push(w); });
+            /* the half or quarter after a unit or a number; never when it starts a new quantity ("5 دينار و نص شكارة") */
+            const frac = i => { let j = i, v = a[j]; if (v === 'و' && F[a[j + 1]] && !/^و/.test(a[j + 1])) { v = a[j + 1]; j++; } else if (!/^و/.test(v || '') || !F[v]) return null; return unit(a[j + 1]) ? null : { v: F[v], end: j + 1 }; };
+            const out = [];
+            for (let i = 0; i < a.length; i++) {
+                const w = a[i], prev = out[out.length - 1];
+                if (F[w] && !/^و/.test(w) && (K(a[i + 1]) || D(a[i + 1])) && !bkIsNum(prev)) { out.push(S(F[w])); continue; }
+                if (bkIsNum(w)) {
+                    let j = i + 1, v = a[j] === 'و' ? a[j + 1] : a[j];   /* "2 ونص كيلو" */
+                    if (F[v] && (a[j] === 'و' || /^و/.test(v))) { const e = a[j] === 'و' ? j + 2 : j + 1; if (K(a[e]) || D(a[e])) { out.push(S(parseFloat(w) + F[v]), a[e]); i = e; continue; } }
+                }
+                if (K(w) || D(w)) {
+                    const f = frac(i + 1);
+                    if (a[i + 1] === 'الا' && a[i + 2] === 'ربع') { if (bkIsNum(prev)) out[out.length - 1] = S(parseFloat(prev) - 0.25); else out.push('0.75'); out.push(w); i += 2; continue; }
+                    if (f) { if (bkIsNum(prev)) out[out.length - 1] = S(parseFloat(prev) + f.v); else out.push(S(1 + f.v)); out.push(w); i = f.end - 1; continue; }
+                }
+                out.push(w);
+            }
+            const loose = out.some((w, i) => bkIsNum(w) && !unit(out[i + 1])), money = out.some((w, i) => bkIsNum(w) && D(out[i + 1]));
+            const one = test => { if (loose || money) return; const i = out.findIndex((w, k) => test(w) && !bkIsNum(out[k - 1] || '') && !/^(نص|نصف)$/.test(out[k - 1] || '')); if (i >= 0 && !out.some((w, k) => k !== i && test(w))) { out.splice(i, 0, '1'); out.lone = out[i + 1]; } };
+            if (!out.some(w => BK.debt.test(w) || BK.disc.test(w) || BK.transfer.test(w)) || out.some(K)) { one(K); if (!out.lone) one(B); if (!out.lone) one(D); }
+            return out;
         }
         function bkParseLine(raw, ws, tok) {
             const t = tok || bkTokens(raw, ws);
@@ -14979,7 +15082,10 @@
                 const cStart = Math.min.apply(null, span), cEnd = Math.max.apply(null, span);
                 for (let i = 0; i < cStart; i++) if (!used.has(i) && bkIsWord(t[i])) { dd.beforeHas = true; break; }
                 for (let i = 0; i < t.length; i++) if (i !== d && !dd.amtIdx.includes(i) && !used.has(i) && bkIsNum(t[i]) && bkIsMoney(t[i + 1])) dd.otherMoney++;
-                for (let i = cEnd + 1; i < t.length && !used.has(i) && bkIsWord(t[i]); i++) dd.afterIdx.push(i);
+                /* v101: "دين على محمد" and the name علي itself (the two are written the same after normalizing) */
+                const ali = k => t[k] === 'علي', on = k => k < t.length && !used.has(k) && (bkIsWord(t[k]) || ali(k));
+                let a0 = cEnd + 1; if (/^(علي|ل|له|لي|من|عند)$/.test(t[a0] || '') && on(a0 + 1)) { dd.amtIdx.push(a0); a0++; }
+                for (let i = a0; on(i); i++) dd.afterIdx.push(i);
                 p.debt = dd;
                 break;
             }
@@ -15004,6 +15110,16 @@
         function bkTransferOnly(p) {
             if (!p || !p.transfer) return false;
             return !p.t.some((w, i) => !p.used.has(i) && !BK.fill.test(w) && !BK.whole.test(w) && w !== 'و');
+        }
+        /* v101: "10 دينار دحي و 7 دينار بوني" = two products. Only when every part has its own amount and its own product */
+        function bkTwoProducts(t, ws, line) {
+            const num = i => bkIsNum(t[i]) && (bkIsMoney(t[i + 1]) || (QN_U.kilo.test(t[i + 1] || '') && t[i - 1] === 'و')), name = w => bkIsWord(w) && w.length > 1 && !BK.debt.test(w) && !BK.disc.test(w) && !BK.free.test(w) && !BK.transfer.test(w) && !BK.whole.test(w) && !QN_U.extra.test(w);
+            const at = []; for (let i = 0; i < t.length - 2; i++) if (num(i) && name(t[i + 2])) at.push(i);
+            if (at.length < 2 || t.slice(0, at[0]).some(w => w !== 'و')) return null;
+            const seg = at.map((a, k) => { const x = t.slice(a, at[k + 1]); while (x[x.length - 1] === 'و') x.pop(); return x; });
+            const ps = seg.map(x => bkFindProduct(x.filter(name), null));
+            if (ps.some(m => !m) || new Set(ps.map(m => String(m.prod.id))).size !== ps.length) return null;
+            return seg.map(x => bkParseLine(line, ws, x));
         }
         function bkParseText(text) {
             const carts = [];
@@ -15031,6 +15147,10 @@
                         cur.lines.push({ raw: line, p: bkParseLine(line, ws, before), ov: {}, ignored: '', partLabel: 'الجزء المدفوع من السطر' });
                         cur.lines.push({ raw: line, p: bkParseLine(line, ws, after), ov: {}, ignored: '', partLabel: 'الجزء المجاني من السطر' });
                     }
+                }
+                if (!split && !ignored) {
+                    const parts = bkTwoProducts(t, ws, line);
+                    if (parts) { split = true; parts.forEach((x, i) => cur.lines.push({ raw: line, p: x, ov: {}, ignored: '', partLabel: 'المنتج ' + (i + 1) + ' من السطر' })); }
                 }
                 if (!split) cur.lines.push({ raw: line, p, ov: {}, ignored });
             });
@@ -15085,6 +15205,7 @@
             const words = idxs => idxs.map(i => p.t[i]).join(' ');
             out.remove.add(dd.d);
             if (dd.amount === null) {
+                dd.amtIdx.forEach(i => out.remove.add(i));
                 out.whole = true;
                 if (dd.beforeHas && dd.afterIdx.length) { out.debtor = words(dd.afterIdx); dd.afterIdx.forEach(i => out.remove.add(i)); }
                 return out;
@@ -15311,9 +15432,13 @@
                 return finish();
             }
             /* a line with no number at all and not a gift is never turned into a sale */
-            if (!(r.amount > 0 || r.count > 0 || r.kg > 0 || r.gramsMain > 0 || r.bagCount > 0 || r.bare !== null || mods.free)) {
+            if (!(r.amount > 0 || r.count > 0 || r.kg > 0 || r.gramsMain > 0 || r.bagCount > 0 || r.bare !== null || mods.free || (r.bagWord && r.half))) {
                 bkMsg(lv, 'bad', 'لا يوجد مبلغ ولا كمية في هذا السطر، لم أسجّله كبيع' + (dres.whole ? ' (سطر دين بدون مبلغ: سجّله يدوياً)' : ''));
                 return finish();
+            }
+            /* v101: "شكارة ونص" is two different sales */
+            if (core.some((w, i) => QN_U.bag.test(w) && (/^(ونص|ونصف)$/.test(core[i + 1] || '') || (core[i + 1] === 'و' && QN_U.half.test(core[i + 2] || '') && !core.some((x, k) => k > i + 2 && QN_U.bag.test(x)))))) {
+                lv.pickable = false; bkMsg(lv, 'bad', 'شكارة ونصف في سطر واحد: اكتبها في سطرين، سطر للشكارة وسطر لنصف الشكارة'); return finish();
             }
             const sp = bkTrySplit(core);
             if (sp) {
@@ -15361,8 +15486,10 @@
             lv.match = m;
             const pr = m.prod;
             (m.hit || []).forEach(v => {
+                if (QN_U.kilo.test(v)) r.loneKilo = false;   /* v101: part of the product's own name */
                 if (/^\d/.test(v)) { if (r.bare !== null && String(r.bare) === v) r.bare = null; else if (r.kg > 0 && String(r.kg) === v) r.kg = 0; }
             });
+            r.notes = r.notes.filter(x => !(m.hit || []).includes(String(x).split(': ').pop()));   /* v101: a number of the product's own name */
             if (ov.panelItem && String(ov.panelItem.id) === String(pr.id)) {
                 const pi = Object.assign({}, ov.panelItem);
                 lv.items = [pi];
@@ -15376,12 +15503,27 @@
                 return finish();
             }
             const isBagLine = pr.unitType === 'weight' && (r.bagWord || r.full || r.half);
+            const byKgOk = pr.unitType !== 'weight' && canSellUnitByKg(pr);
+            if (byKgOk && (ov.byKg === true || ov.byKg === false)) r.byKg = ov.byKg;
+            if (p.t.lone && ((QN_U.kilo.test(p.t.lone) && r.kg >= 1 && r.kg < 2) || (QN_U.bag.test(p.t.lone) && r.bagCount === 1) || (bkIsMoney(p.t.lone) && r.amount === 1))) bkMsg(lv, 'warn', '«' + p.t.lone + '» بدون رقم: اعتبرتها 1');
             if (pr.unitType !== 'weight') {
+                /* v101: "3 حكة ...": a number in front of a piece word is a count, no question needed */
+                if (r.bare !== null && !(r.count > 0)) { const bi = core.findIndex(w => bkIsNum(w) && parseFloat(w) === r.bare); if (bi >= 0 && /^(حكه|حقه|ظرف|طرف|علبه|علب|بونيه|باله|شرابه|كرتونه|باكو|باكيت)$/.test(core[bi + 1] || '')) { r.count = r.bare; r.bare = null; } }
+                if (byKgOk && r.byKg !== false && r.amount > 0 && r.bare !== null && !(r.count > 0) && Math.abs(r.bare * Number(pr.price || 0) - r.amount) > 0.011 && !qnWhole(r.amount, Number(pr.price || 0))) {
+                    if (Number.isInteger(r.bare) && r.bare >= 1 && r.bare <= 99 && core[core.length - 1] === String(r.bare)) { r.extraGurush += r.bare; bkMsg(lv, 'warn', 'الرقم ' + r.bare + ' في آخر السطر بدون كلمة: اعتُبر ' + r.bare + ' قرش زيادة (تأكد)'); }
+                    else left.push(String(r.bare));
+                    r.bare = null;
+                }
+                if (byKgOk && r.byKg !== false && r.bare !== null && !(r.amount > 0) && !(r.count > 0) && !(r.kg > 0) && !(r.gramsMain > 0) && (r.kiloWord || r.byKg === true)) {
+                    const kgN = ov.bareMode === 'qty'; lv.ambiguous = true; lv.bareChoice = kgN ? 'qty' : 'money';
+                    bkMsg(lv, 'warn', 'الرقم ' + formatNum(r.bare) + ' بدون وحدة: اعتُبر ' + (kgN ? 'وزناً بالكيلو' : 'مبلغاً بالدينار') + ' (يمكنك تغييره)');
+                    if (kgN) r.kg = r.bare; else r.amount = r.bare; r.bare = null; r.kiloWord = true;
+                }
                 if (r.amount > 0 && r.bare !== null) {
                     if (r.count > 0) { left.push(String(r.bare)); r.bare = null; }
                     else { r.count = r.bare; r.bare = null; }
                 }
-                else if (r.bare !== null && !(r.amount > 0) && !(r.count > 0)) {
+                else if (r.bare !== null && !(r.amount > 0) && !(r.count > 0) && !(byKgOk && (r.kg > 0 || r.gramsMain > 0))) {
                     lv.ambiguous = true;
                     const pp = Number(pr.price || 0);
                     const looksLikeMoney = pp > 0 && r.bare >= 20 && Math.abs(r.bare / pp - Math.round(r.bare / pp)) < 1e-9;
@@ -15411,11 +15553,12 @@
             }
             r.notes.forEach(x => left.push(String(x).replace('رقم زائد بدون وحدة: ', '')));
             const issues = [];
-            if (pr.unitType !== 'weight' && r.amount > 0 && r.count > 0) {
+            if (pr.unitType !== 'weight' && r.amount > 0 && r.count > 0 && r.byKg !== true) {
                 const exp = r.count * Number(pr.price || 0);
                 if (Math.abs(exp - r.amount) > 0.011) issues.push('المبلغ ' + formatNum(r.amount) + ' لا يساوي ' + formatNum(r.count) + ' × ' + formatNum(pr.price) + ' = ' + formatNum(exp) + '، اعتُمدت الكمية وسعر المخزون');
             }
             const items = qnBuildItems(pr, r, issues);
+            if (byKgOk) { lv.kgSwitch = items.length && items[0].kiloOfUnit ? 'kg' : 'unit'; if (lv.kgSwitch === 'kg') for (let i = left.length - 1; i >= 0; i--) if (QN_U.kilo.test(left[i])) left.splice(i, 1); }   /* v101 */
             issues.forEach(x => (/المبلغ /.test(x) ? moneyMsg(x) : bkMsg(lv, 'warn', x)));
             if (!items.length) { if (!lv.msgs.length) bkMsg(lv, 'bad', 'تعذّر بناء هذا السطر'); else lv.msgs.forEach(x => { x.kind = 'bad'; }); return finish(); }
             lv.items = items;
@@ -15715,6 +15858,7 @@
             if (lv.pickable && !lv.slots) h += '<button type="button" data-act="pick"' + d + '>' + (lv.items.length ? 'تغيير المنتج' : 'اختيار المنتج') + '</button>';
             if (lv.pickable && !lv.slots) h += '<button type="button" data-act="panel"' + d + (lv.match ? '' : ' class="dis"') + '>لوحة المنتج</button>';
             if (lv.moneyBad) h += '<button type="button" data-act="accept"' + d + '>اقبل سعر المخزون</button>';
+            if (lv.kgSwitch) h += '<button type="button" data-act="bykg" data-to="' + (lv.kgSwitch === 'kg' ? 'unit' : 'kg') + '"' + d + '>' + (lv.kgSwitch === 'kg' ? 'سجّله بالقطعة' : 'سجّله بالكيلو') + '</button>';   /* v101 */
             if (lv.ambiguous) h += '<button type="button" data-act="bare"' + d + '>' + (lv.bareChoice === 'money' ? 'اعتبره كمية' : 'اعتبره مبلغاً بالدينار') + '</button>';
             if (!(lv.attached && !lv.targetName)) h += '<button type="button" data-act="line-note"' + d + '>ملاحظة سريعة</button>';
             if (lv.ln.ai && lv.li > 0) h += '<button type="button" data-act="ai-split"' + d + '>فاتورة جديدة من هنا</button>';   /* v94 */
@@ -15748,6 +15892,7 @@
             if (act === 'repay-not') { ln.ov.notRepay = true; bkRender(); return; }
             if (act === 'accept') { ln.ov.accept = true; bkRender(); return; }
             if (act === 'del-line') { ln.ov.deleted = true; bkRender(); }
+            else if (act === 'bykg') { ln.ov.byKg = b.getAttribute('data-to') === 'kg'; delete ln.ov.panelItem; delete ln.ov.accept; bkRender(); }   /* v101 */
             else if (act === 'bare') { ln.ov.bareMode = ln.ov.bareMode === 'money' ? 'qty' : 'money'; bkRender(); }
             else if (act === 'pick') bkOpenPicker(ln, b.hasAttribute('data-k') ? parseInt(b.getAttribute('data-k'), 10) : undefined);
             else if (act === 'panel') bkOpenPanel(c, l, b.hasAttribute('data-k') ? parseInt(b.getAttribute('data-k'), 10) : undefined);
@@ -15891,7 +16036,7 @@
                 let tgt = ln.ov;
                 if (slotK !== undefined) { ln.ov.slots = ln.ov.slots || {}; ln.ov.slots[slotK] = ln.ov.slots[slotK] || {}; tgt = ln.ov.slots[slotK]; }
                 tgt.prodId = it.getAttribute('data-id');
-                tgt.panelItem = null;
+                tgt.panelItem = null; delete tgt.byKg;
                 close();
                 bkRender();
             });
@@ -16632,9 +16777,11 @@
                 const kg = kind === 'grams' ? q / 1000 : q, w = Number(pr.unitKgWeight) || 0, price = Number(pr.unitKgPrice) || 0;
                 lv.items = [qnBlankItem(pr, { name: pr.name + ' (بالكيلو)', unitType: 'weight', sellMode: 'retail', kiloOfUnit: true, price, cost: (w > 0 && Number(pr.cost) > 0) ? Math.round(Number(pr.cost) / w * 10000) / 10000 : 0, qty: kg, extraKg: r.extraGurush > 0 ? (r.extraGurush / 100) / price : 0, total: kg * price })];
             } else {
+                if (byKg && (ov.byKg === true || ov.byKg === false)) r.byKg = ov.byKg;
                 if (kind === 'dinars') r.amount = q; else r.count = q;
                 if (kind === 'halfbag') bkMsg(lv, 'warn', 'سمعت «نصف»، وهذا المنتج يُباع بالقطعة');
                 lv.items = qnBuildItems(pr, r, issues);
+                if (byKg) lv.kgSwitch = lv.items.length && lv.items[0].kiloOfUnit ? 'kg' : 'unit';   /* v101 */
             }
             const money = (text) => {
                 if (ov.accept) { lv.tags.push({ k: 'edit', t: 'قبلتَ سعر المخزون' }); return; }
