@@ -1061,8 +1061,10 @@
         #sales-filter-row { display: flex; } #sales-filter-row .chip-btn { flex: 1; padding: 7px 4px; font-size: 13px; min-height: 0; border-radius: 10px; white-space: nowrap; }
         .stats-debt-alert { cursor: pointer; } .stats-debt-alert:active { opacity: .7; }
         #selected-product-panel.fit { overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
-        #selected-product-panel.fit #sel-head { position: sticky; top: 0; z-index: 3; background: inherit; margin: 0 -14px 6px !important; padding: 10px 14px 6px; }
-        #selected-product-panel.fit #sel-total-row { position: sticky; bottom: 0; z-index: 3; background: inherit; margin: 8px -14px 0 !important; padding: 8px 14px 12px; }
+        /* v102: the strip with the name stays on top; a box that is being typed in now stops below it instead of hiding behind it */
+        #selected-product-panel.fit { scroll-padding: 84px 0 76px; }
+        #selected-product-panel.fit #sel-head { position: sticky; top: -2px; z-index: 3; background: inherit; margin: 0 -14px 6px !important; padding: 10px 14px 6px; }
+        #selected-product-panel.fit #sel-total-row { position: sticky; bottom: -2px; z-index: 3; background: inherit; margin: 8px -14px 0 !important; padding: 8px 14px 12px; }
         #sel-product-name { min-width: 0; overflow-wrap: anywhere; } #sel-head button { flex: none; }
         .flt-sh .sh-in { padding: 14px 0 0; } .flt-sh .sh-h { display: flex; padding: 0 16px; margin-bottom: 4px; } .flt-sh .sh-b { padding: 0 16px 8px; }
         .flt-s { padding: 12px 0 14px; border-bottom: 1px solid var(--border-color); } .flt-s:last-child { border-bottom: none; } .flt-s h4 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--navy); }
@@ -1843,6 +1845,24 @@
         .bk-note-row small { color: var(--muted); font-weight: 600; flex: none; }
         .bk-note-row button { flex: none; border: 1px solid #f3c5c5; background: #fff; color: #d32f2f; border-radius: 9px; padding: 3px 9px; font-size: 12px; font-weight: 700; font-family: inherit; }
         html[data-theme="dark"] .bk-note-body, html[data-theme="dark"] .bk-note-row { background: #3a3220; color: #f1e7cc; }
+        /* v103: in the dark mode these stayed white / cream under pale text, so the text could not be read */
+        html[data-theme="dark"] .bp-card { background: #1c2d3b; border-color: #2d4457; border-right-color: #2e9b4f; } html[data-theme="dark"] .bp-card.st-warn { border-right-color: #e08a1e; } html[data-theme="dark"] .bp-card.st-bad { background: #3a2224; border-right-color: #d64545; } html[data-theme="dark"] .bp-msg { color: #ffb15c; } html[data-theme="dark"] .bp-card.st-bad .bp-msg { color: #ff9d95; } html[data-theme="dark"] .bp-ex { background: #1c2d3b; color: #c4d3de; }
+        html[data-theme="dark"] #edit-sale-banner { background: #3a2c1a !important; border-color: #8a5a22 !important; }
+        @media (max-width: 380px) { body.home4 .ai-pend { padding: 2px 6px; font-size: 11.5px; } }   /* v103: room for the longer word */
+        /* v102: the smart sales page */
+        body.pos-active { touch-action: pan-y pinch-zoom; }
+        #st-page { position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 10040; display: none; flex-direction: column; background: var(--bg-color); touch-action: pan-y; box-shadow: -8px 0 26px rgba(18,40,58,.18); will-change: transform; }
+        .st-hd { flex: none; display: flex; align-items: center; gap: 8px; padding: calc(9px + env(safe-area-inset-top, 0px)) 10px 9px; background: var(--card-bg); border-bottom: 1px solid var(--border-color); } .st-tt { flex: 1; min-width: 0; text-align: center; } .st-tt b { display: block; font-size: 17px; color: var(--navy); line-height: 1.35; } .st-tt small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.3; } .st-ic { flex: none; width: 42px; height: 42px; border: none; border-radius: 13px; background: var(--teal-soft); color: var(--teal-primary); display: flex; align-items: center; justify-content: center; padding: 0; } .st-ic svg { width: 22px; height: 22px; }
+        .st-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 20px; display: flex; flex-direction: column; } .st-body > * { flex: none; }
+        #st-page .st-ta { display: block; width: 100%; margin: 0; padding: 4px 2px; border: none; outline: none; box-shadow: none; border-radius: 0; resize: none; overflow: hidden; background: transparent; color: var(--text-color); font-size: 18px; line-height: 1.75; min-height: 40px; field-sizing: content; touch-action: pan-y; } #st-page .st-ta:last-child { min-height: 50%; flex: 1 0 auto; }
+        .st-done { background: #e4f3e6; border-right: 4px solid #2e7d32; border-radius: 12px; padding: 9px 12px; margin: 4px 0 12px; } .st-dl { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: #22692a; } .st-dl i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #2e7d32; color: #fff; font-style: normal; font-size: 12px; display: flex; align-items: center; justify-content: center; } .st-dt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.75; color: #58705c; margin-top: 4px; } .st-dt s { color: #98a69a; } .st-dt em { font-style: normal; font-size: 12px; font-weight: 700; color: #b45f06; }
+        .st-sug { flex: none; display: none; gap: 8px; align-items: center; height: 52px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; background: var(--card-bg); border-top: 1px solid var(--border-color); touch-action: pan-x; } .st-sug::-webkit-scrollbar { display: none; } #st-page.typing .st-sug { display: flex; } .st-sug button { flex: none; border: none; border-radius: 99px; background: #eaf1f3; color: var(--navy); font-family: inherit; font-size: 15.5px; font-weight: 600; padding: 8px 15px; white-space: nowrap; } .st-sug button:first-child { background: #d7ecec; color: #0d5a5d; font-weight: 700; } .st-sug button:active { background: var(--teal-primary); color: #fff; }
+        .st-ft { flex: none; display: flex; gap: 9px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--card-bg); border-top: 1px solid var(--border-color); } .st-ft:empty, #st-page.kb .st-ft { display: none; } .st-ft .btn { flex: 1; padding: 14px 10px; font-size: 16.5px; border-radius: 13px; } .st-ft .btn-teal { flex: 2; } .st-ft .st-save { background: var(--teal-soft); color: #0d5a5d; }
+        .st-hint { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0 2px 10px; } .st-l { display: flex; align-items: flex-start; gap: 10px; width: 100%; border: none; background: none; text-align: right; font-family: inherit; font-size: 17px; line-height: 1.6; color: var(--muted); padding: 7px 8px; } .st-l span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .st-l i { flex: none; width: 20px; height: 20px; margin-top: 4px; border-radius: 50%; border: 2px solid #b9c7ce; } .st-l.on { background: #dcefef; color: var(--text-color); font-weight: 600; } .st-l.on i { border-color: var(--teal-primary); background: radial-gradient(circle, var(--teal-primary) 45%, transparent 52%); } .st-gap { height: 14px; }
+        .st-item { display: block; width: 100%; text-align: right; border: 1px solid var(--border-color); border-radius: 15px; background: var(--card-bg); padding: 12px 14px; margin-bottom: 10px; font-family: inherit; color: var(--text-color); } .st-ih { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; } .st-ih b { font-size: 16px; color: var(--teal-primary); } .st-ih small { font-size: 12.5px; color: var(--muted); } .st-ip { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.65; margin: 5px 0 7px; } .st-tag { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 2px 10px; background: #e3f3e4; color: #2e7d32; } .st-tag.w { background: #fdeedd; color: #a85300; } .st-rt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 17px; line-height: 1.75; margin: 2px 2px 12px; user-select: text; -webkit-user-select: text; } .st-none { text-align: center; color: var(--muted); line-height: 1.9; padding: 60px 16px; }
+        .st-dw { flex: none; position: relative; height: 0; z-index: 2; } .st-down { position: absolute; left: 14px; bottom: 14px; width: 46px; height: 46px; border: 1px solid var(--border-color); border-radius: 50%; background: var(--card-bg); color: var(--teal-primary); box-shadow: 0 3px 12px rgba(18,40,58,.18); display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s, transform .18s; } .st-down.on { opacity: 1; transform: none; pointer-events: auto; } .st-down svg { width: 22px; height: 22px; }
+        #st-say { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: max-content; max-width: 88%; background: rgba(20,30,32,.94); color: #fff; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 700; z-index: 3; pointer-events: none; }
+        html[data-theme="dark"] .st-done { background: #1c3524; } html[data-theme="dark"] .st-dl { color: #8fd896; } html[data-theme="dark"] .st-dt { color: #9fb8a5; } html[data-theme="dark"] .st-sug button { background: #243749; color: #d5e0e8; } html[data-theme="dark"] .st-sug button:first-child, html[data-theme="dark"] .st-l.on { background: #1d4a4d; color: #c9f0f0; } html[data-theme="dark"] .st-ic, html[data-theme="dark"] .st-ft .st-save { background: #1d3a3e; color: #9fdcdc; } html[data-theme="dark"] .st-tag { background: #1f3d25; color: #8fd896; } html[data-theme="dark"] .st-tag.w { background: #46311b; color: #ffc27d; }
         .sync-cf-ov { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 10200; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .sync-cf-box { background: var(--card-bg, #fff); color: var(--text-color, #12283a); border-radius: 20px; width: 100%; max-width: 420px; max-height: 85vh; display: flex; flex-direction: column; padding: 14px; direction: rtl; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
         .sync-cf-head { font-weight: 800; font-size: 17px; text-align: center; color: #d32f2f; margin-bottom: 10px; }
@@ -2048,32 +2068,37 @@
         html[data-theme="dark"] .bk-acts button[data-act="cart-undo"], html[data-theme="dark"] .bk-card-h button[data-act="cart-note-undo"], html[data-theme="dark"] .bk-note-row button[data-act="line-note-undo"] { background: var(--red-alert); border-color: var(--red-alert); color: #ffffff; }
     </style>
 <style>
-/* v101: the app's own opening: the logo's cash register works for a moment (about one second), while the app is loading behind it */
-#sp { position: fixed; inset: 0; z-index: 2147483600; background: radial-gradient(circle at 50% 46%, #2f9a8c 0, #14786e 48%, #0c665e 100%); display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .22s ease-out; animation: spEnd .2s 6s forwards; }
+/* v101: the app's own opening: the logo's cash register works for a moment (about one second), while the app is loading behind it.
+   v102: its first moment is the same picture Android shows while opening (same flat colour, same size, same place, the whole logo), and that picture itself starts to move */
+#sp { position: fixed; inset: 0; z-index: 2147483600; background: #14786e; display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .22s ease-out; animation: spEnd .2s 6s forwards; }
 #sp.off { opacity: 0; pointer-events: none; }
-.sp-b { position: relative; width: 512px; height: 512px; flex: none; transform: scale(.62); direction: ltr; } .sp-b i, .sp-b b { position: absolute; display: block; }
-.sp-pw { left: 180px; top: 60px; width: 152px; height: 90px; overflow: hidden; } .sp-p { left: 6px; top: 22px; width: 140px; height: 76px; background: #f0fdfa; animation: spPaper .62s .62s cubic-bezier(.3,.8,.4,1) both; will-change: transform; } .sp-p::before, .sp-p::after { content: ''; position: absolute; left: 11px; height: 8px; border-radius: 4px; background: #99f6e4; } .sp-p::before { top: 14px; width: 81px; } .sp-p::after { top: 32px; width: 54px; }
+#sp::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #2f9a8c 0, #14786e 48%, #0c665e 100%); opacity: 0; animation: spIn .45s .35s both; }
+.sp-b .sp-g { left: 85px; top: 85px; width: 342px; height: 342px; border-radius: 42%; background: radial-gradient(circle 362px at 50% 50%, #2f9a8c 0, #24998d 43%, #1c9386 49%, #178b7f 54%, #12857a 60%, #0e7a70 71%); animation: spOut .45s .35s both; }
+.sp-b { position: relative; width: 512px; height: 512px; flex: none; transform: translateY(var(--sp-y, 0px)) scale(.5625); direction: ltr; } .sp-b i, .sp-b b { position: absolute; display: block; }
+.sp-pw { left: 180px; top: 60px; width: 152px; height: 90px; overflow: hidden; } .sp-p { left: 6px; top: 22px; width: 140px; height: 76px; background: #f0fdfa; animation: spPaper 1.05s .35s both; will-change: transform; } .sp-p::before, .sp-p::after { content: ''; position: absolute; left: 11px; height: 8px; border-radius: 4px; background: #99f6e4; } .sp-p::before { top: 14px; width: 81px; } .sp-p::after { top: 32px; width: 54px; }
 .sp-t { left: 137px; top: 144px; width: 238px; height: 110px; border-radius: 26px 26px 0 0; background: #fff; } .sp-m { left: 110px; top: 238px; width: 292px; height: 140px; border-radius: 30px; background: #fff; }
-.sp-s { left: 159px; top: 166px; width: 194px; height: 65px; border-radius: 16px; background: #0f766e; } .sp-l { height: 10px; border-radius: 5px; background: #5eead4; transform-origin: 0 50%; } .sp-l1 { left: 175px; top: 182px; width: 76px; animation: spLine .25s .3s both; } .sp-l2 { left: 175px; top: 206px; width: 81px; opacity: .6; animation: spLine .25s .48s both; } .sp-l3 { left: 277px; top: 181px; width: 60px; height: 13px; border-radius: 7px; background: #f59e0b; animation: spPop .3s .78s cubic-bezier(.3,1.6,.5,1) both; }
+.sp-s { left: 159px; top: 166px; width: 194px; height: 65px; border-radius: 16px; background: #0f766e; } .sp-l { height: 10px; border-radius: 5px; background: #5eead4; transform-origin: 0 50%; } .sp-l1 { left: 175px; top: 182px; width: 76px; animation: spLine .5s .35s both; } .sp-l2 { left: 175px; top: 206px; width: 81px; opacity: .6; animation: spLine .68s .35s both; } .sp-l3 { left: 277px; top: 181px; width: 60px; height: 13px; border-radius: 7px; background: #f59e0b; animation: spPop .9s .35s both; }
 .sp-k { width: 28px; height: 28px; border-radius: 50%; background: #ccfbf1; animation: spKey .16s both; will-change: transform; }
 .sp-bar { left: 159px; top: 336px; width: 194px; height: 13px; border-radius: 7px; background: #0f766e; }
-.sp-d { left: 126px; top: 372px; width: 260px; height: 32px; border-radius: 0 0 12px 12px; background: #0b5f58; animation: spDrawer .5s .82s cubic-bezier(.3,1.5,.5,1) both; will-change: transform; } .sp-d::after { content: ''; position: absolute; left: 96px; top: 13px; width: 68px; height: 8px; border-radius: 4px; background: #5eead4; }
-@keyframes spPaper { from { transform: translateY(76px); } } @keyframes spLine { from { transform: scaleX(0); } } @keyframes spPop { from { transform: scale(0); } } @keyframes spKey { 50% { transform: scale(.68); } } @keyframes spDrawer { from { transform: translateY(-24px); } } @keyframes spEnd { to { opacity: 0; visibility: hidden; } }
+.sp-d { left: 126px; top: 372px; width: 260px; height: 32px; border-radius: 0 0 12px 12px; background: #0f766e; animation: spDrawer 1.1s .35s both; will-change: transform; } .sp-d::after { content: ''; position: absolute; left: 96px; top: 13px; width: 68px; height: 8px; border-radius: 4px; background: #5eead4; }
+@keyframes spIn { to { opacity: 1; } } @keyframes spOut { to { opacity: 0; } } @keyframes spPaper { 0%, 100% { transform: none; } 18%, 42% { transform: translateY(76px); animation-timing-function: cubic-bezier(.3,.8,.4,1); } } @keyframes spLine { 0%, 100% { transform: none; } 30%, 50% { transform: scaleX(0); } } @keyframes spPop { 0%, 100% { transform: none; } 18%, 65% { transform: scale(0); animation-timing-function: cubic-bezier(.3,1.6,.5,1); } } @keyframes spKey { 50% { transform: scale(.68); } } @keyframes spDrawer { 0%, 100% { transform: none; } 16%, 58% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.3,1.5,.5,1); } } @keyframes spEnd { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .sp-b i { animation: none !important; } }
 </style>
 </head>
-<body onclick="handleGlobalClick(event)">
-<div id="sp" aria-hidden="true"><div class="sp-b"><b class="sp-pw"><i class="sp-p"></i></b><i class="sp-d"></i><i class="sp-t"></i><i class="sp-m"></i><i class="sp-s"></i><i class="sp-l sp-l1"></i><i class="sp-l sp-l2"></i><i class="sp-l sp-l3"></i><i class="sp-k" style="left:154px;top:251px;animation-delay:0.30s"></i><i class="sp-k" style="left:213px;top:292px;animation-delay:0.40s"></i><i class="sp-k" style="left:271px;top:251px;animation-delay:0.50s"></i><i class="sp-k" style="left:329px;top:251px;animation-delay:0.60s"></i><i class="sp-k" style="left:213px;top:251px;animation:none"></i><i class="sp-k" style="left:154px;top:292px;animation:none"></i><i class="sp-k" style="left:271px;top:292px;animation:none"></i><i class="sp-k" style="left:329px;top:292px;background:#f59e0b;animation-delay:0.74s"></i><i class="sp-bar"></i></div></div>
+<body class="pos-active" onclick="handleGlobalClick(event)">
+<div id="sp" aria-hidden="true"><div class="sp-b"><i class="sp-g"></i><b class="sp-pw"><i class="sp-p"></i></b><i class="sp-d"></i><i class="sp-t"></i><i class="sp-m"></i><i class="sp-s"></i><i class="sp-l sp-l1"></i><i class="sp-l sp-l2"></i><i class="sp-l sp-l3"></i><i class="sp-k" style="left:154px;top:251px;animation-delay:0.55s"></i><i class="sp-k" style="left:213px;top:292px;animation-delay:0.65s"></i><i class="sp-k" style="left:271px;top:251px;animation-delay:0.75s"></i><i class="sp-k" style="left:329px;top:251px;animation-delay:0.85s"></i><i class="sp-k" style="left:213px;top:251px;animation:none"></i><i class="sp-k" style="left:154px;top:292px;animation:none"></i><i class="sp-k" style="left:271px;top:292px;animation:none"></i><i class="sp-k" style="left:329px;top:292px;background:#f59e0b;animation-delay:1.00s"></i><i class="sp-bar"></i></div></div>
 <script>
 /* only when the app is really opened, not on a refresh after an update; a tap skips it */
 (function () {
     var sp = document.getElementById('sp'), t0 = performance.now(), gone = false, seen = false;
     try { seen = sessionStorage.getItem('pos_opened') === '1'; sessionStorage.setItem('pos_opened', '1'); } catch (e) {}
     if (seen) { sp.remove(); return; }
+    /* Android puts its picture in the middle of the whole screen; the page starts under the status bar, so the logo is moved by that small difference */
+    try { var d = screen.height - innerHeight; if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches && d >= 24 && d <= 120) sp.style.setProperty('--sp-y', Math.max(-14, Math.min(14, Math.round((d - 64) / 2))) + 'px'); } catch (e) {}
     function end() { if (gone) return; gone = true; sp.classList.add('off'); setTimeout(function () { sp.remove(); }, 260); }
     sp.addEventListener('pointerdown', function (e) { e.stopPropagation(); end(); });
     sp.addEventListener('click', function (e) { e.stopPropagation(); });
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(end, Math.max(0, 1350 - (performance.now() - t0))); });
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(end, Math.max(0, 1600 - (performance.now() - t0))); });
 })();
 </script>
 
@@ -6442,6 +6467,7 @@
             if (tab === 'sales' || tab === 'inventory') {
                 const y = tabScrollY['view-' + tab] || 0;
                 window.scrollTo(0, y);
+                if (tab === 'inventory') invCatchUp(0);   /* v103: the page opens with what its place needs; the rest follows */
                 requestAnimationFrame(() => { if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y); });
             }
         }
@@ -7936,7 +7962,7 @@
                         </div>
                         ${s.customerName ? `<div class="hist-dim" style="font-size:13px; color:var(--navy); font-weight:700; margin-top:3px;">👤 المشتري: ${escapeHtml(s.customerName)}</div>` : ''}
                         ${s.fromNote ? `<div class="hist-dim" style="font-size:12.5px; color:var(--teal-primary); font-weight:700; margin-top:3px;">📝 محوّلة من ملاحظة سريعة${s.convertedAt && new Date(s.convertedAt).toDateString() !== new Date(s.timestamp).toDateString() ? ' — حُوّلت في ' + new Date(s.convertedAt).toLocaleString('ar-LY') : ''}<span style="display:block; font-weight:400; color:var(--muted); white-space:pre-wrap;">${escapeHtml(s.fromNote.text || '')}</span></div>` : ''}
-                        ${s.importBatchId ? `<div class="hist-dim" style="font-size:12.5px; color:var(--teal-primary); font-weight:700; margin-top:3px;">${s.voice ? (s.fromPhoto ? '📷 مُدخلة من صورة' : '🎤 مُدخلة بالصوت') + (s.voiceText ? `<span style="display:block; font-weight:400; color:var(--muted);">«${escapeHtml(s.voiceText)}»</span>` : '') : '📋 مُدخلة من نص ملصوق (مبيعات متعددة)'}</div>` : ''}
+                        ${s.importBatchId ? `<div class="hist-dim" style="font-size:12.5px; color:var(--teal-primary); font-weight:700; margin-top:3px;">${s.voice ? (s.fromPhoto ? '📷 مُدخلة من صورة' : '🎤 مُدخلة بالصوت') + (s.voiceText ? `<span style="display:block; font-weight:400; color:var(--muted);">«${escapeHtml(s.voiceText)}»</span>` : '') : s.smart ? '✍️ مُدخلة من الدفتر الذكي' : '📋 مُدخلة من نص ملصوق (مبيعات متعددة)'}</div>` : ''}
                         ${s.cartNote ? `<div class="hist-dim" style="font-size:13px; color:#ff8c00; font-weight:700; margin-top:3px;">📝 ملاحظة السلة: ${escapeHtml(s.cartNote)}</div>` : ''}
                         ${(s.transferAll || Number(s.transferAmount) > 0) ? `<div style="font-size:13px; color:#1565c0; font-weight:700; margin-top:3px;">🏦 تحويل مصرفي: ${s.transferAll ? 'الفاتورة كلها' : formatNum(s.transferAmount) + ' د.ل والباقي نقداً'}</div>` : ''}
                         <div style="margin: 8px 0 4px 0;">
@@ -8266,7 +8292,7 @@
             if (sale.transferAll || Number(sale.transferAmount) > 0) parts.push('تحويل مصرفي', 'تحويل');
             if ((sale.items || []).some(i => Number(i.customKg) > 0)) parts.push('وزن مخصص');
             if (sale.returnedAt) parts.push('مرتجع', 'ارجاع');
-            if (sale.importBatchId) parts.push('نص ملصوق', 'مبيعات متعددة');
+            if (sale.importBatchId) parts.push(...(sale.smart ? ['الدفتر الذكي'] : ['نص ملصوق', 'مبيعات متعددة']));
             return parts.filter(p => p !== undefined && p !== null && String(p).trim() !== '').join(' | ');
         }
 
@@ -8989,7 +9015,7 @@
             if (s.transferAll || Number(s.transferAmount) > 0) add('t', s.transferAll ? 'تحويل' : 'تحويل ' + formatNum(s.transferAmount));
             const disc = (Number(s.globalDiscount) || 0) + it.reduce((a, i) => a + (Number(i.discount) || 0), 0); if (disc > 0) add('x', 'خصم ' + formatNum(disc));
             if (it.some(i => i.isFree)) add('x', 'مجاني'); if (it.some(i => Number(i.customPrice) > 0)) add('x', 'سعر مخصص'); if (it.some(i => i.isNegativeSale)) add('r', 'بالسالب');
-            if ((s.amendmentHistory || []).length) add('n', 'معدّلة'); if (s.customerName) add('n', s.customerName);
+            if (s.smart) add('n', 'الدفتر الذكي'); if ((s.amendmentHistory || []).length) add('n', 'معدّلة'); if (s.customerName) add('n', s.customerName);
             if (s.note || s.cartNote || it.some(i => i.note) || (salesAttachedNotes.get(String(s.id)) || []).length) add('n', 'ملاحظة');
             return t.join('');
         }
@@ -9406,10 +9432,12 @@
             const sameKey = query + JSON.stringify(invFlt) + uiInv;
             const sameList = renderInventory._q === sameKey;
             renderInventory._q = sameKey;
-            invShown = Math.min(Math.max(PG_CHUNK, sameList ? invShown : 0), visibleProducts.length);
+            /* v102: while another page is open only as much as its last place needs is drawn (finishing a sale stays fast); the rest comes when the page opens */
+            const need = invOnScreen ? invShown : Math.min(invShown, Math.ceil(((tabScrollY['view-inventory'] || 0) + window.innerHeight * 2) / (invRowH > 5 ? invRowH : 50)));
+            invShown = Math.min(Math.max(PG_CHUNK, sameList ? need : 0), visibleProducts.length);
             container.innerHTML = `<div class="pg-grid ${uiInv === 'now' ? 'g3' : 'iv ' + (uiInv === 'I2' || uiInv === 'I3' ? 'ivB ivN' : 'iv' + uiInv)}" id="pg-inv">${invHtml(0, invShown)}</div><div id="pg-inv-end" style="height:1px;"></div><div id="pg-inv-spacer"></div>`;
             invUpdateSpacer();
-            setupInvMore();
+            setupInvMore(); invFillSoon();
             if (invOnScreen && sameList && Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
         }
 
@@ -10541,6 +10569,31 @@
             if (grid.offsetHeight > 0 && invShown > 0) invRowH = grid.offsetHeight / invShown;   /* v96: average height of one product, headings included */
             sp.style.height = remaining ? Math.round(remaining * (invRowH > 5 ? invRowH : 50)) + 'px' : '0px';
         }
+        /* v103: about five screens are always ready below the one you see, drawn in very small pieces while the phone is free; more is drawn as you
+           scroll. If a very fast scroll still gets close to the end, the next rows are drawn in that same moment */
+        let invFillT = 0;
+        function invOnPage() { const v = document.getElementById('view-inventory'); return !!v && v.style.display !== 'none'; }
+        function invReady() { const g = document.getElementById('pg-inv'); return g ? g.getBoundingClientRect().bottom / window.innerHeight - 1 : 99; }   /* how many screens are ready below */
+        function invGrow(n) {
+            const grid = document.getElementById('pg-inv');
+            if (!grid || invShown >= invItems.length) return false;
+            const next = Math.min(invShown + n, invItems.length);
+            grid.insertAdjacentHTML('beforeend', invHtml(invShown, next));
+            invShown = next; invUpdateSpacer();
+            if (invShown >= invItems.length && invObserver) { invObserver.disconnect(); invObserver = null; }
+            return invShown < invItems.length;
+        }
+        function invFillSoon() {
+            if (invFillT || !invOnPage() || invShown >= invItems.length) return;
+            const go = () => { invFillT = 0; if (invOnPage() && invReady() < 5 && invGrow(6)) invFillSoon(); };
+            invFillT = 1; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 120 }); else setTimeout(go, 16);
+        }
+        function invCatchUp(min) {
+            if (!invOnPage() || invShown >= invItems.length) return;
+            let n = 0; while (n++ < 200 && invReady() < (min === 0 ? 0 : 2) && invGrow(12)) { /* until two screens are ready */ }
+            invFillSoon();
+        }
+        window.addEventListener('scroll', invCatchUp, { passive: true });
         /* while the scroll handle is dragged: draw (a little each frame) as far down as the finger has reached */
         window.fsEnsureRendered = function () {
             const inv = document.getElementById('view-inventory');
@@ -13676,7 +13729,7 @@
     </script>
     <script>
         /* v91: a new version is downloaded in the background; then a message offers to open it, and it stays in More → «تحديث التطبيق» */
-        var APP_VERSION = 101;   /* always the same number as CACHE_NAME in service-worker.js */
+        var APP_VERSION = 104;   /* always the same number as CACHE_NAME in service-worker.js */
         /* v101: the real installation (own icon, no Chrome icon at opening) instead of a plain shortcut */
         var appInstallAsk = null;
         window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); appInstallAsk = e; const r = document.getElementById('ml-install'); if (r) r.style.display = ''; });
@@ -14779,6 +14832,7 @@
             try {
                 if (!bkState) return;
                 if (bkState.ai) { aiSaveDraft(); return; }   /* v92: the assistant keeps its own draft */
+                if (bkState.st) { window.stSaveEdits(); return; }   /* v102 */
                 const carts = bkState.carts.map(c => ({ deleted: !!c.deleted, ov: c.ov || {}, lines: c.lines.map(l => ({ raw: l.raw, ov: l.ov || {} })) }));
                 const any = carts.some(c => c.deleted || Object.keys(c.ov).length || c.lines.some(l => Object.keys(l.ov).length));
                 if (!any) { localStorage.removeItem(BK_EDITS_KEY); return; }
@@ -14898,7 +14952,7 @@
             const q = ov.querySelector('#bk-rp-q');
             let rpFlt = {};
             const draw = function () {
-                const arr = drUnpaidDebts().filter(s => saleFlt(s, rpFlt) && !q.value.trim() || matchesSearch([getSaleDebtorNames(s), s.customerName].filter(Boolean).join(' '), q.value)).slice(0, 40);
+                const arr = drUnpaidDebts().filter(s => saleFlt(s, rpFlt) && (!q.value.trim() || matchesSearch([getSaleDebtorNames(s), s.customerName].filter(Boolean).join(' '), q.value))).slice(0, 40);
                 listEl.innerHTML = arr.map(s => { const l = drLabel(s); return '<div class="bk-pick-item" data-id="' + escapeHtml(l.id) + '">' + escapeHtml(drText(l)) + '</div>'; }).join('') || '<div class="bk-pick-item">لا توجد ديون غير مسددة</div>';
             };
             q.addEventListener('input', draw);
@@ -15607,6 +15661,11 @@
                         if (ln.p.transfer.amount > 0) { cv.transferAmt += ln.p.transfer.amount; lv.tags.push({ k: 'edit', t: 'تحويل مصرفي: ' + formatNum(ln.p.transfer.amount) + ' د.ل' }); }
                         else { cv.transferAll = true; lv.tags.push({ k: 'edit', t: 'تحويل مصرفي: الفاتورة كلها' }); }
                     } else lv = bkBuildLine(ln, prev, cv);
+                    if (ln.taught && lv.items.length) {   /* v102: your own words for a product you taught it are not "unused words" */
+                        lv.msgs = lv.msgs.filter(m => { const u = /لم أستخدم هذه الأجزاء من السطر، راجعها: «(.*)»/.exec(m.text); return !u || !u[1].split('، ').every(w => ln.taught.includes(w)); });
+                        if (lv.status === 'warn' && !lv.msgs.length) lv.status = 'ok';
+                    }
+                    if (ln.ask && !ln.ov.panelItem && lv.items.length) { bkMsg(lv, 'warn', 'اخترت هذا المنتج لأنك اخترته لنفس الكلمات من قبل، تأكد منه'); if (lv.status === 'ok') lv.status = 'warn'; }   /* v102 */
                     lv.ci = ci; lv.li = li;
                     /* v70: a line turned into a quick note (with the lines that only modify it) */
                     if (ln.ov.toNote || (lv.attached && lv.targetName && prev && prev._toNote)) {
@@ -15736,7 +15795,7 @@
             rv.id = 'bk-review';
             rv.className = 'bk-review';
             rv.innerHTML = '<div class="bk-head"><div class="bk-title">مراجعة المبيعات</div><div class="bk-sum" id="bk-sum"></div></div><div class="bk-list" id="bk-list"></div>' +
-                '<div class="bk-foot"><button type="button" class="btn btn-red" id="bk-back">' + (bkState.ai ? 'رجوع' : 'رجوع للنص') + '</button><button type="button" class="btn btn-red" id="bk-closeall">إغلاق</button><button type="button" class="btn btn-teal" id="bk-ok">تأكيد وإنشاء المبيعات</button></div>';
+                '<div class="bk-foot"><button type="button" class="btn btn-red" id="bk-back">' + (bkState.ai ? 'رجوع' : 'رجوع للنص') + '</button><button type="button" class="btn btn-red" id="bk-closeall"' + (bkState.st ? ' style="display:none;"' : '') + '>إغلاق</button><button type="button" class="btn btn-teal" id="bk-ok">تأكيد وإنشاء المبيعات</button></div>';
             document.body.appendChild(rv);
             document.body.classList.add('bk-open');
             rv.querySelector('#bk-back').addEventListener('click', bkCloseReview);
@@ -15760,7 +15819,7 @@
         /* v66: close the review and the text box together; every change stays saved and the next long press continues from here */
         function bkCloseAll() {
             bkSaveEdits();
-            if (!(bkState && bkState.ai)) try { localStorage.setItem(BK_RESUME_KEY, JSON.stringify({ day: new Date().toDateString() })); } catch (e) {}
+            if (!(bkState && (bkState.ai || bkState.st))) try { localStorage.setItem(BK_RESUME_KEY, JSON.stringify({ day: new Date().toDateString() })); } catch (e) {}
             const rv = document.getElementById('bk-review');
             if (rv) rv.remove();
             const ov = document.getElementById('bk-overlay');
@@ -15770,7 +15829,7 @@
         function bkCloseReview() {
             bkWhAsked = false;   /* v85: reopening the review asks about the warehouse again if something is still missing */
             const isAi = !!(bkState && bkState.ai);
-            if (!isAi) try { localStorage.removeItem(BK_RESUME_KEY); } catch (e) {}
+            if (!isAi && !(bkState && bkState.st)) try { localStorage.removeItem(BK_RESUME_KEY); } catch (e) {}
             const rv = document.getElementById('bk-review');
             if (rv) rv.remove();
             if (isAi) { const o = document.getElementById('bk-overlay'); if (o && o._aiDraw) o._aiDraw(); }
@@ -15810,6 +15869,7 @@
                 if (cv.edited ? bkFilter !== 'all' : (!shown.length && !noteHtml)) return '';
                 const sub = [];
                 if (bkState.ai) sub.push(aiCartLabel(bkState.carts[cv.ci]));   /* v93 */
+                if (bkState.st && bkState.carts[cv.ci].at) sub.push('كُتبت ' + new Date(bkState.carts[cv.ci].at).toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }));   /* v102 */
                 if (cv.globalDiscount > 0) sub.push('خصم على الفاتورة: ' + formatNum(cv.globalDiscount) + ' د.ل');
                 if (cv.debt > 0) sub.push('دين: ' + formatNum(cv.debt) + ' د.ل');
                 const cov = (bkState.carts[cv.ci] && bkState.carts[cv.ci].ov) || {};
@@ -15899,7 +15959,7 @@
         }
         /* v60: open the product panel for one review line; saving comes back here with that line updated */
         function bkSetReviewHidden(on) {
-            ['bk-review', 'bk-overlay'].forEach(function (id) {
+            ['bk-review', 'bk-overlay', 'st-page'].forEach(function (id) {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('bk-hide', on);
             });
@@ -16035,7 +16095,7 @@
                 if (!it) return;
                 let tgt = ln.ov;
                 if (slotK !== undefined) { ln.ov.slots = ln.ov.slots || {}; ln.ov.slots[slotK] = ln.ov.slots[slotK] || {}; tgt = ln.ov.slots[slotK]; }
-                tgt.prodId = it.getAttribute('data-id');
+                tgt.prodId = it.getAttribute('data-id'); delete ln.ask;
                 tgt.panelItem = null; delete tgt.byKg;
                 close();
                 bkRender();
@@ -16091,14 +16151,14 @@
             }
             if (v.warn > 0 && !bkReviewed) { bkShowWarnReview(v); return; }
             bkReviewed = false;
-            let msg = v.invoices ? 'سيتم إنشاء ' + v.invoices + ' فاتورة بإجمالي ' + formatNum(v.total) + ' د.ل' + (v.debt > 0 ? ' (منها دين ' + formatNum(v.debt) + ' د.ل)' : '') + '.\n' + (bkState.ai ? aiDaysText(bkState, v) : 'سيُسجَّل كل شيء بتاريخ اليوم.') : '';
+            let msg = v.invoices ? 'سيتم إنشاء ' + v.invoices + ' فاتورة بإجمالي ' + formatNum(v.total) + ' د.ل' + (v.debt > 0 ? ' (منها دين ' + formatNum(v.debt) + ' د.ل)' : '') + '.\n' + (bkState.ai || bkState.st ? aiDaysText(bkState, v) : 'سيُسجَّل كل شيء بتاريخ اليوم.') : '';
             if (v.noteCount) msg += (msg ? '\n' : '') + 'وسيتم حفظ ' + v.noteCount + ' ملاحظة سريعة في أماكنها بين المبيعات.';
             if (repOk.length) msg += (msg ? '\n' : '') + 'سيتم تسجيل ' + repOk.length + ' دين كمسدد بقيمة ' + formatNum(repOk.reduce((a, r) => a + r.chosen.amount, 0)) + ' د.ل (تُضاف إلى مبيعات وأرباح اليوم).';
             const warn = [];
             if (v.warn) warn.push('يوجد ' + v.warn + ' سطر برتقالي، هل راجعتها؟');
             if (v.ignored && v.ignored.length) warn.push('تم تجاهل ' + v.ignored.length + ' سطر (علامات وقت وعناوين وملاحظات)، تأكد أنه لا يوجد بيع بينها.');
             v.stockMsgs.forEach(m => warn.push(m + ' — سيُباع بالسالب'));
-            if (!bkState.ai && bkHashList().includes(bkHash(bkText))) warn.push('تنبيه: نفس هذا النص تم استيراده من قبل اليوم، تأكد أنك لا تكرره.');
+            if (!bkState.ai && !bkState.st && bkHashList().includes(bkHash(bkText))) warn.push('تنبيه: نفس هذا النص تم استيراده من قبل اليوم، تأكد أنك لا تكرره.');
             if (warn.length) msg += '<div class="rc-warn" style="margin-top:8px;"><b>تنبيه قبل التأكيد:</b><br>' + warn.map(x => escapeHtml(x)).join('<br>') + '</div>';
             const bagNeeds = bagsNeededFor(v.carts.reduce((acc, cv) => cv.wholeNote ? acc : acc.concat(cv.items || []), []));
             if (bagNeeds.length) msg += '<div class="rc-warn" style="margin-top:8px;"><b>هذه المبيعات تحتاج فتح شكائر / أكياس جديدة:</b><br>' + bagNeedsText(bagNeeds) + '<br>هل تريد فتحها وإنشاء المبيعات؟</div>';
@@ -16137,7 +16197,7 @@
             v.carts.forEach(cv => {
                 const sc0 = bkState.carts[cv.ci] || {};
                 /* v93: a spoken or photographed sale keeps its own time, even when it is confirmed later or the next day */
-                const slot = (bkState.ai && Number(sc0.at) > 0) ? Math.min(Number(sc0.at), Date.now()) + k * 10 : base + k * 100; k++;
+                const slot = ((bkState.ai || bkState.st) && Number(sc0.at) > 0) ? Math.min(Number(sc0.at), Date.now()) + k * 10 : base + k * 100; k++;
                 if (cv.wholeNote) { if (String(cv.noteText || '').trim()) mkNote(slot, cv.noteText); return; }
                 const saleId = cloudUuid();
                 bkNoteGroups(cv).forEach((txt, j) => mkNote(slot - 1 - j, txt, cv.items.length ? saleId : ''));
@@ -16156,6 +16216,7 @@
                     items, globalDiscount: gd, total: Math.max(0, rawTotal - gd), profit: 0, cartDebt: false,
                     customerName: ((bkState.carts[cv.ci] || {}).ov || {}).customerName || '', cartNote: ((bkState.carts[cv.ci] || {}).ov || {}).cartNote || '', debtorName: '', note: '', inventoryDeltas: [],
                     importBatchId: batchId, importedAt,
+                    ...(bkState.st ? { smart: true } : {}),   /* v102 */
                     ...(bkState.ai ? { voice: true, voiceText: String(sc0.said || '').slice(0, 400), ...(sc0.lines.some(l => l.ai && l.ai.photo) ? { fromPhoto: true } : {}) } : {})
                 };
                 if (cv.transferAll) rec.transferAll = true;
@@ -16187,7 +16248,7 @@
             const paidNow = paidRecs.length;
             try {
                 if (created.length || paidRecs.length || notesMade.length) localStorage.setItem(BK_LAST_KEY, JSON.stringify({ batchId: (created.length || notesMade.length) ? batchId : '', at: importedAt, count: created.length, total: v.total, paid: paidRecs, noteIds: notesMade.map(n => n.id), whPulls: created.length ? bkWhPulls : [] }));
-                if (!bkState.ai) {
+                if (!bkState.ai && !bkState.st) {
                 const hs = bkHashList(); hs.push(bkHash(bkText));
                 localStorage.setItem(BK_HASH_KEY, JSON.stringify({ day: new Date().toDateString(), list: hs }));
                 localStorage.removeItem(BK_DRAFT_KEY);
@@ -16196,6 +16257,7 @@
                 }
             } catch (e) {}
             if (bkState.ai) { aiLearnFrom(bkState, v); aiFinish(bkState); bkState = { ai: true, carts: [] }; }   /* v92 */
+            else if (bkState.st) window.stConverted(bkState, v, importedAt);   /* v102 */
             const total = v.total, count = created.length;
             bkWhPulls = []; bkWhAsked = false;
             bkCloseReview();
@@ -16221,7 +16283,7 @@
                 showModal('تم تسجيل السداد', 'تم تسجيل ' + paidNow + ' دين كمسدد، وأُضيف إلى مبيعات وأرباح اليوم.\nإذا كان هناك خطأ يمكنك إلغاء هذا السداد الآن (يحتاج الرقم السري للمدير).', false, doneP);
                 return;
             }
-            const done = () => { if (bkState && bkState.ai && aiOpenCount(aiPage)) openVoiceSales(true, aiPage); };   /* v93: back to what is still waiting */
+            const done = () => { if (bkState && bkState.ai && (aiMine ? aiMineOpen() : aiOpenCount(aiPage))) openVoiceSales(true, aiPage, aiMine); };   /* v93: back to what is still waiting */
             done.confirmLabel = 'تم';
             done.cancelLabel = 'إلغاء الاستيراد';
             done.onCancel = bkCancelFlow;
@@ -16295,6 +16357,7 @@
                 if (m < n) whNotBack.push(pr.name + ': ' + formatNum(n - m) + ' ' + whUnitWord(w.kind, n - m));
             });
             if (noteIdsLeft.length) removeNotes(noteIdsLeft);
+            if (window.stUndone) window.stUndone(rec.at);   /* v102 */
             const notesGone = noteIdsAll.length - noteIdsLeft.length;
             try { localStorage.removeItem(BK_LAST_KEY); } catch (e) {}
             renderInventory();
@@ -17282,9 +17345,11 @@
         function aiRedraw() { aiBadge(); const o = document.getElementById('bk-overlay'); if (o && o._aiDraw) o._aiDraw(); }
         /* v96: a sale belongs to the photo page or to the voice page */
         let aiPage = 'voice';
+        let aiMine = null;   /* v102: a tap on the microphone shows only what is recorded since that tap; a long press shows everything that is not a sale yet (null = everything) */
         function aiKind(c) { const e = aiLoadDraft().entries.find(x => x.id === c.entryId); return e && e.kind === 'photo' ? 'photo' : 'voice'; }
+        function aiMineOpen() { return !!aiMine && (aiWaiting().some(j => aiMine.has(j.id)) || aiLoadDraft().carts.some(c => !c.deleted && aiMine.has(c.entryId))); }
         function aiOpenCount(k) { return aiWaiting().filter(j => !k || (j.kind === 'photo') === (k === 'photo')).length + (k === 'photo' ? aiJobs.filter(j => j.status === 'tray').length : 0) + aiLoadDraft().carts.filter(c => !c.deleted && (!k || aiKind(c) === k)).length; }
-        function aiBadge() { [['ai-pend', 'voice'], ['ph-pend', 'photo']].forEach(x => { const b = document.getElementById(x[0]); if (!b) return; const n = aiOpenCount(x[1]); b.style.display = n ? '' : 'none'; b.textContent = 'راجع ' + n; }); }
+        function aiBadge() { [['ai-pend', 'voice'], ['ph-pend', 'photo']].forEach(x => { const b = document.getElementById(x[0]); if (!b) return; const n = aiOpenCount(x[1]); b.style.display = n ? '' : 'none'; b.textContent = 'مراجعة ' + n; }); }
         function aiQueueRetry() { aiQWait = 0; aiQErr = null; aiJobs.forEach(j => { if (j.status === 'err') { j.status = 'wait'; j.tries = 0; } }); aiPump(); }
         /* v97: up to three at the same time, so a page that is being read never holds back the other pages or a recording */
         const aiRun = new Map();   /* job -> how it is going */
@@ -17536,12 +17601,14 @@
         /* ---------- the assistant's page ---------- */
         const AI_MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
         const AI_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
-        function openVoiceSales(quiet, page) {
+        function openVoiceSales(quiet, page, mine) {
             const PH = page === 'photo';
             if (document.getElementById('bk-overlay') || document.getElementById('qn-overlay')) return;
             if (editingSaleId || convertingNote) { showModal('تنبيه', 'أنهِ تعديل الفاتورة أو تحويل الملاحظة أولاً.', false, () => {}); return; }
             if (!aiKey() && !aiOpenCount(PH ? 'photo' : 'voice')) { showModal(PH ? 'صور المبيعات' : 'المساعد الصوتي', 'المساعد غير مفعّل بعد على هذا الجهاز.\nيضيف المدير مفتاح Gemini من: المزيد ← المساعد الصوتي.', false, () => {}); return; }
             aiLoadDraft(); aiPage = PH ? 'photo' : 'voice'; aiWarm();
+            aiMine = mine || (!PH && !quiet && aiKey() ? new Set() : null);   /* v102 */
+            const shown = id => !aiMine || aiMine.has(id);
             const ov = document.createElement('div');
             ov.id = 'bk-overlay'; ov.className = 'qn-overlay ai-full' + (PH ? ' ai-photo' : '');
             ov.innerHTML = '<div class="qn-box ai-box"><div class="ai-head"><div class="qn-title">' + (PH ? 'صور المبيعات' : 'البيع بالصوت') + '</div><button type="button" class="btn btn-red ai-close" id="ai-close">إغلاق</button></div>' +
@@ -17591,14 +17658,16 @@
                 try {
                     const wav = await aiToWav(await blobP);
                     if (wav.sec < 0.6 || wav.rms < 0.0015) { say('لم أسمع كلاماً في هذا التسجيل، فلم يُحفظ. تكلم من جديد.', true); return; }
-                    await aiJobAdd({ id: cloudUuid(), kind: 'audio', at: R.t0, by: activeCashier, status: 'wait', sec: Math.round(wav.sec), data: wav.b64 });
+                    const nid = cloudUuid(); if (aiMine) aiMine.add(nid);
+                    await aiJobAdd({ id: nid, kind: 'audio', at: R.t0, by: activeCashier, status: 'wait', sec: Math.round(wav.sec), data: wav.b64 });
                     if (mode === 'idle') say('حُفظ التسجيل ✓ يمكنك تسجيل الزبون التالي');
                     aiPump();
                 } catch (e) { console.error('Recording', e); say('تعذّر حفظ هذا التسجيل على الهاتف! سجّل هذا البيع من جديد أو أدخله يدوياً.', true); }
                 finally { saving--; if (!dead) { draw(); const l = $('ai-list'); l.scrollTop = l.scrollHeight; } }
             }
             async function sendText(text) {
-                try { await aiJobAdd({ id: cloudUuid(), kind: 'text', at: Date.now(), by: activeCashier, status: 'wait', text }); say(''); aiPump(); }
+                const nid = cloudUuid(); if (aiMine) aiMine.add(nid);
+                try { await aiJobAdd({ id: nid, kind: 'text', at: Date.now(), by: activeCashier, status: 'wait', text }); say(''); aiPump(); }
                 catch (e) { say('تعذّر الحفظ على الهاتف. أعد المحاولة.', true); }
             }
             /* v95: X clears the text and the sale made from it; the same button then brings both back, until something new is written */
@@ -17664,11 +17733,11 @@
                 const v = view();
                 const tm = t => new Date(t).toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' });
                 let n = 0, h = '';
-                st.entries.filter(en => (en.kind === 'photo') === PH).forEach(en => {
+                st.entries.filter(en => (en.kind === 'photo') === PH && shown(en.id)).forEach(en => {
                     const cs = v.carts.filter(cv => st.carts[cv.ci].entryId === en.id), first = st.carts.findIndex(c => c.entryId === en.id && !c.deleted), busy = aiJobs.some(j => j.id === en.id && j.status === 'wait');
                     const ph = en.kind === 'photo', job = aiJobs.find(j => j.id === en.id);
                     const sum = cs.reduce((a, cv) => a + cv.total, 0), chk = cs.reduce((a, cv) => a + cv.lines.filter(l => l.status !== 'ok').length, 0);
-                    const canJoin = !ph && first > 0 && st.carts.slice(0, first).some(c => !c.deleted && aiKind(c) === 'voice');
+                    const canJoin = !ph && first > 0 && st.carts.slice(0, first).some(c => !c.deleted && aiKind(c) === 'voice' && shown(c.entryId));
                     h += '<div class="ai-entry" data-e="' + escapeHtml(en.id) + '"><div class="ai-top"><b>' + (ph ? 'صفحة ' + (en.shown || en.page || 1) : cs.length === 1 ? 'زبون ' + (n + 1) : 'تسجيل') + '</b>' + (ph ? '' : '<small>' + tm(en.at) + '</small>') + (en.by && en.by !== activeCashier ? '<small>' + escapeHtml(cashierDisplay(en.by)) + '</small>' : '') + (busy ? '<small data-run="' + escapeHtml(en.id) + '">' + (aiRunText(en.id) || 'بانتظار القراءة من جديد') + '</small>' : job && job.err ? '<small class="bad">لم تنجح إعادة القراءة، بقيت السابقة</small>' : '') + '<span class="ai-sum">' + (cs.length ? (cs.length > 1 || ph ? cs.length + ' فاتورة — ' : '') + formatNum(sum) + ' د.ل' : '') + '</span></div>' +
                         (ph ? (en.ignored && en.ignored.length ? '<div class="ai-ign">سطور ليست بيعاً: ' + escapeHtml(en.ignored.join(' · ')) + '</div>' : '') + (en.drawn === 0 && cs.length > 1 ? '<div class="ai-ign" style="color:#b45f06;">لم أجد خطوطاً تفصل بين الزبائن في هذه الصفحة، فاعتبرت كل سطر فاتورة.</div>' : '') : '<div class="ai-said"><textarea rows="1" class="ai-tx" aria-label="ما سمعته"' + (en.bk !== undefined || en.draft ? ' placeholder="اكتب البيع من جديد"' : '') + '>' + escapeHtml(en.draft || en.text) + '</textarea>' + (busy ? '' : '<button type="button" class="qn-x' + (en.bk !== undefined ? ' undo' : '') + '" data-a="x" aria-label="' + (en.bk !== undefined ? 'تراجع' : 'مسح النص') + '">' + (en.bk !== undefined ? QN_ICON_UNDO : QN_ICON_X) + '</button>') + '</div>' + (en.bk !== undefined ? '<div class="ai-gone">مُسح النص وفاتورته. اضغط زر التراجع لإرجاعهما.</div>' : '')) +
                         '';
@@ -17679,7 +17748,7 @@
                     h += '<div class="ai-ed">' + (cs.length && !busy ? '<button type="button" data-a="rev">' + (ph ? 'راجع الصفحة' : 'تعديل') + '</button>' : '') + (ph ? '' : '<button type="button" data-a="again" style="' + (en.draft ? '' : 'display:none;') + '">أعد الفهم</button>') + (job && job.kind !== 'photo' && job.sec ? '<button type="button" data-a="play">' + (playing === en.id ? 'إيقاف' : 'استمع') + '</button>' : '') + (!ph && en.text ? '<button type="button" data-a="copy">نسخ</button>' : '') + (ph && job ? '<button type="button" data-a="photo">الصورة</button><button type="button" data-a="page">أعد القراءة</button>' : '') + (canJoin ? '<button type="button" data-a="join">ضمّ للسابق</button>' : '') + (chk && !ph ? '<span class="ai-chk">تأكد</span>' : '') + '<button type="button" class="del" data-a="del">حذف</button></div>';
                     h += '</div>';
                 });
-                const wait = aiWaiting().filter(j => (j.kind === 'photo') === PH && !st.entries.some(e => e.id === j.id)), tray = PH ? aiJobs.filter(j => j.status === 'tray') : [];
+                const wait = aiWaiting().filter(j => (j.kind === 'photo') === PH && shown(j.id) && !st.entries.some(e => e.id === j.id)), tray = PH ? aiJobs.filter(j => j.status === 'tray') : [];
                 if (wait.length && aiQErr) h += '<div class="ai-qerr">' + escapeHtml(AI_QERR[aiQErr.kind] || AI_ERR[aiQErr.kind] || AI_ERR.other) + ' <button type="button" data-a="qretry">أعد المحاولة الآن</button></div>';
                 wait.forEach(j => {
                     const bad = j.status === 'err';
@@ -17704,7 +17773,7 @@
                 const none = c.lines.every(x => x.ov && x.ov.deleted); if (none) { c.deleted = true; c.tdel = 1; } else if (c.tdel) { c.deleted = false; delete c.tdel; }
                 aiSaveDraft(); draw();
             }
-            function view() { const st = aiLoadDraft(); if (!st.carts.length) return { carts: [], bad: 0, warn: 0, invoices: 0, total: 0 }; const v = bkCompute(st); v.carts = v.carts.filter(cv => (aiKind(st.carts[cv.ci]) === 'photo') === PH); return v; }
+            function view() { const st = aiLoadDraft(); if (!st.carts.length) return { carts: [], bad: 0, warn: 0, invoices: 0, total: 0 }; const v = bkCompute(st); v.carts = v.carts.filter(cv => (aiKind(st.carts[cv.ci]) === 'photo') === PH && shown(st.carts[cv.ci].entryId)); return v; }
             function busyCart(c) { return aiJobs.some(j => j.id === c.entryId && j.status === 'wait'); }
             function ready(v) { return v.carts.filter(cv => cv.items.length && (cv.edited || cv.lines.every(l => l.status === 'ok'))).map(cv => aiLoadDraft().carts[cv.ci]).filter(c => !busyCart(c)); }
             function badgeFoot() {
@@ -17717,10 +17786,10 @@
                 const ok = ready(v), all = v.carts.filter(cv => !busyCart(aiLoadDraft().carts[cv.ci])).length;
                 if (!all) return;
                 if (ok.length) { const sum = v.carts.filter(cv => ok.includes(aiLoadDraft().carts[cv.ci])).reduce((a, cv) => a + cv.total, 0); btn((ok.length === all ? 'تأكيد' : 'أكّد الجاهزة') + ' (' + ok.length + ') — ' + formatNum(sum) + ' د.ل', 'btn-teal', () => { useState(ok); bkRender(); bkConfirm(); }); }
-                if (ok.length < all) btn('راجع الباقي (' + (all - ok.length) + ')', 'btn-orange', () => { useState(ok.length === all ? null : aiLoadDraft().carts.filter(c => !c.deleted && (aiKind(c) === 'photo') === PH && !busyCart(c) && !ok.includes(c))); bkShowReview(); });
+                if (ok.length < all) btn('راجع الباقي (' + (all - ok.length) + ')', 'btn-orange', () => { useState(ok.length === all ? null : aiLoadDraft().carts.filter(c => !c.deleted && (aiKind(c) === 'photo') === PH && shown(c.entryId) && !busyCart(c) && !ok.includes(c))); bkShowReview(); });
             }
             /* the review works on the chosen sales; the others stay in the list */
-            function useState(list) { hush(); const st = aiLoadDraft(); bkState = { ai: true, carts: (list || st.carts.filter(c => !c.deleted && (aiKind(c) === 'photo') === PH && !busyCart(c))).slice() }; bkText = ''; bkOpenedAt = new Date(); bkFilter = 'all'; bkIgnOpen = false; bkReviewed = false; bkWhAsked = false; }
+            function useState(list) { hush(); const st = aiLoadDraft(); bkState = { ai: true, carts: (list || st.carts.filter(c => !c.deleted && (aiKind(c) === 'photo') === PH && shown(c.entryId) && !busyCart(c))).slice() }; bkText = ''; bkOpenedAt = new Date(); bkFilter = 'all'; bkIgnOpen = false; bkReviewed = false; bkWhAsked = false; }
             async function readPages() {
                 const tray = aiJobs.filter(j => j.status === 'tray');
                 const seen = safeLoad(AI_SEEN_KEY, []) || [], today = aiYmd(Date.now()), day = trayDay && trayDay < today ? trayDay : today;
@@ -17773,6 +17842,17 @@
             if (!PH && !quiet && aiKey()) start();   /* the same tap that opened the page starts listening */
         }
         window.openVoiceSales = openVoiceSales;
+        /* v102: a long press (half a second) on the microphone opens the recordings that are not sales yet; a tap records at once, as before */
+        (function () {
+            const b = document.getElementById('ai-fab'); let timer = 0, x = 0, y = 0, at = 0;
+            const stop = () => { clearTimeout(timer); timer = 0; };
+            const fire = () => { if (!timer) return; stop(); at = Date.now(); lpVibe(); openVoiceSales(true); };
+            b.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; stop(); x = e.clientX; y = e.clientY; timer = setTimeout(fire, lpSys ? 750 : 500); });
+            b.addEventListener('pointermove', e => { if (Math.abs(e.clientX - x) > 12 || Math.abs(e.clientY - y) > 12) stop(); });
+            b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop);
+            b.addEventListener('contextmenu', e => { e.preventDefault(); fire(); });
+            b.addEventListener('click', e => { stop(); if (Date.now() - at < 900) { at = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+        })();
         const AI_QERR = {
             net: 'لا يوجد اتصال بالإنترنت. كل شيء محفوظ على الهاتف وسيُفهم وحده عندما يرجع الاتصال.',
             limit: 'انتهى الحد المجاني حالياً. كل شيء محفوظ على الهاتف وسأعيد المحاولة وحدي.',
@@ -18157,6 +18237,14 @@
                 return true;
             }
             window.nbApplyCloudDoc = nbApplyCloudDoc;
+            /* v102: the smart sales page keeps itself here as a saved note; baseV = the version its writing started from */
+            window.nbPutNote = function (id, cashier, text, ts, baseV) {
+                const all = nbAll(), e = nbFix(all, cashier); let it = e.list.find(x => String(x.id) === String(id));
+                if (!it) { it = { id: String(id), ts }; e.list.push(it); e.list.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0)); }
+                it.text = text; it._v = baseV + 1; it.editedAt = Date.now();
+                nbSaveAll(all);
+                nbQueue({ kind: 'note', id: String(id), cashier, text, ts: Number(it.ts) || Date.now(), baseV });
+            };
             /* after a backup restore: bring back what the cloud has, and upload what the backup added (never deletes anything) */
             window.nbAfterRestore = function () {
                 try {
@@ -18330,6 +18418,8 @@
             }
             function nbRenderList() {
                 const { e } = nbEntry(nbWhoOpen);
+                const open = typeof window.stCurrentId === 'function' ? window.stCurrentId() : [];
+                e.list = e.list.filter(x => !/^stp-/.test(String(x.id)) || (String(x.text || '').trim() && !open.includes(String(x.id))));   /* v102: the smart page that is being written now is not shown here (display only, nothing is saved) */
                 if (!e.list.length) { nbListEl.innerHTML = '<div class="nb-empty">لا توجد ملاحظات محفوظة</div>'; return; }
                 const fmt = (ts) => { try { const d = new Date(ts); return d.toLocaleDateString('ar-LY', { weekday: 'long', day: 'numeric', month: 'numeric' }) + ' — ' + d.toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' }); } catch (x) { return ''; } };
                 nbListEl.innerHTML = e.list.map(it => {
@@ -18359,6 +18449,415 @@
                 if (!same) return;
                 if (nbTa.value === nbOpenedText) { nbTa.value = text; nbOpenedText = text; nbBaseV = v; }
             }
+        })();
+    </script>
+    <script>
+        /* ===== v102: the smart sales page =====
+           Opened from the main page by swiping from right to left. Write the sales as they happen; it offers the product's next words, and a tap writes them.
+           What you write stays there all day. Any part of it (from a line to a line) goes through the same review as the pasted text and becomes sales;
+           that part is then locked and marked, so it cannot be sold twice. «حفظ» files the page with the saved notes and starts a new one.
+           Every account has its own page. A page is kept as a saved note (id starts with stp-), so it is uploaded and backed up like the notebook. */
+        (function () {
+            const KEY = 'pos_smart_pages', LKEY = 'pos_smart_learn', EKEY = 'pos_smart_edits';
+            const QW = { '#': { 'دينار': 2 } };
+            let ov = null, body = null, sug = null, ft = null, mode = 'edit', who = '', cur = null, readItem = null;
+            let sel = null, idx = [], saveT = 0, lastTa = null, fullH = 0, opened = false;
+            const esc = s => escapeHtml(String(s === undefined || s === null ? '' : s));
+            const now = () => Date.now();
+            const clock = t => new Date(t).toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' });
+            const X = (text, tm) => ({ t: 'x', text: text || '', tm: tm || [] });
+
+            /* ---------- the page of the current account ---------- */
+            function load() {
+                who = (typeof activeCashier === 'string' && activeCashier) ? activeCashier : 'غير محدد';
+                const all = safeLoad(KEY, {}) || {}, c = all[who];
+                cur = c && c.id && Array.isArray(c.segs) ? c : { id: 'stp-' + cloudUuid(), ts: now(), v: 0, pushed: '', segs: [X()] };
+                const it = noteOf(cur.id);
+                if (it && it.text !== cur.pushed) { if (toText() === cur.pushed) { cur.segs = fromText(it.text); cur.pushed = it.text; cur.v = Number(it._v) || 0; } }   /* continued on another phone */
+                else if (it) cur.v = Number(it._v) || 0;
+                else if (cur.pushed) { cur.pushed = ''; cur.v = 0; }
+                tidy();
+            }
+            function keep() { clearTimeout(saveT); saveT = 0; if (!cur) return; const all = safeLoad(KEY, {}) || {}; all[who] = cur; safeSave(KEY, all); }
+            function keepSoon() { clearTimeout(saveT); saveT = setTimeout(keep, 250); }
+            function noteOf(id) { const e = (window.nbAll() || {})[who]; return e && Array.isArray(e.list) ? e.list.find(x => String(x.id) === String(id)) : null; }
+            /* to the saved notes (this phone and the cloud), only when something changed */
+            function push() {
+                if (!cur) return;
+                keep();
+                const t = toText();
+                if (t === cur.pushed || (!t.trim() && !cur.pushed)) return;
+                window.nbPutNote(cur.id, who, t, cur.ts, cur.v);
+                cur.v++; cur.pushed = t; keep();
+            }
+            function tidy() {
+                const out = [];
+                cur.segs.forEach(s => {
+                    const p = out[out.length - 1];
+                    if (s.t === 'x' && p && p.t === 'x') {
+                        if (!s.text.trim()) return;
+                        if (!p.text.trim()) { out[out.length - 1] = s; return; }
+                        const a = p.text.replace(/\s+$/, '');
+                        p.tm = p.tm.slice(0, a.split('\n').length).concat([0], s.tm); p.text = a + '\n\n' + s.text; return;
+                    }
+                    out.push(s);
+                });
+                cur.segs = out.filter((s, i) => s.t === 'd' || s.text.trim() || i === out.length - 1);
+                if (!cur.segs.length || cur.segs[cur.segs.length - 1].t !== 'x') cur.segs.push(X());
+            }
+            function toText() { return cur.segs.filter(s => s.t === 'd' || s.text.trim()).map(s => s.t === 'd' ? '✓ ' + s.label + '\n' + s.text + '\n✓✓' : s.text.replace(/\s+$/, '')).join('\n\n'); }
+            function fromText(text) {
+                const out = []; let x = [], d = null;
+                const flush = () => { while (x.length && !x[0].trim()) x.shift(); while (x.length && !x[x.length - 1].trim()) x.pop(); if (x.length) out.push(X(x.join('\n'))); x = []; };
+                String(text || '').split('\n').forEach(l => {
+                    if (d) { if (l.trim() === '✓✓') { d.text = d.a.join('\n'); delete d.a; out.push(d); d = null; } else d.a.push(l); }
+                    else if (/^✓ /.test(l)) { flush(); d = { t: 'd', label: l.slice(2), a: [], tm: [] }; }
+                    else x.push(l);
+                });
+                if (d) { d.text = d.a.join('\n'); delete d.a; out.push(d); }
+                flush();
+                return out.length ? out : [X()];
+            }
+            /* when each line was written: a sale made later still gets the time it was written */
+            function times(old, tm, text) {
+                const a = old.split('\n'), b = text.split('\n'), T = now(); let p = 0, q = 0;
+                while (p < a.length && p < b.length && a[p] === b[p]) p++;
+                while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+                return b.map((l, i) => i < p ? tm[i] || 0 : i >= b.length - q ? tm[i - b.length + a.length] || 0 : !l.trim() ? 0 : (i < a.length - q && a[i].trim() && tm[i]) || T);
+            }
+
+            /* ---------- drawing ---------- */
+            function build() {
+                if (ov) return;
+                ov = document.createElement('div');
+                ov.id = 'st-page'; ov.dir = 'rtl';
+                ov.innerHTML = '<div class="st-hd"><button type="button" class="st-ic" id="st-back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="st-tt"><b id="st-t"></b><small id="st-w"></small></div><button type="button" class="st-ic" id="st-list" aria-label="الصفحات المحفوظة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div><div class="st-body" id="st-body"></div><div class="st-dw"><button type="button" class="st-down" id="st-down" aria-label="إلى الأسفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div><div class="st-sug" id="st-sug"></div><div class="st-ft" id="st-ft"></div>';
+                document.body.appendChild(ov);
+                body = ov.querySelector('#st-body'); sug = ov.querySelector('#st-sug'); ft = ov.querySelector('#st-ft');
+                ov.querySelector('#st-back').onclick = back;
+                ov.querySelector('#st-list').onclick = () => { push(); blurTa(); mode = 'list'; draw(); };
+                body.addEventListener('input', e => { if (e.target.classList.contains('st-ta')) typed(e.target); });
+                body.addEventListener('focusin', e => { if (e.target.classList.contains('st-ta')) { lastTa = e.target; ov.classList.add('typing'); suggest(); } });
+                body.addEventListener('focusout', () => setTimeout(() => { if (!ta()) { ov.classList.remove('typing'); sug.innerHTML = ''; } }, 60));
+                body.addEventListener('click', tap);
+                document.addEventListener('selectionchange', () => { if (ta()) suggest(); });
+                /* a suggestion never takes the keyboard away */
+                sug.addEventListener('pointerdown', e => e.preventDefault()); sug.addEventListener('mousedown', e => e.preventDefault());
+                sug.addEventListener('click', e => { const b = e.target.closest('button'); if (b) take(+b.dataset.n); });
+                down = ov.querySelector('#st-down'); down.addEventListener('pointerdown', e => e.preventDefault()); down.addEventListener('mousedown', e => e.preventDefault()); down.onclick = glide;
+                body.addEventListener('scroll', downSoon, { passive: true }); body.addEventListener('pointerdown', stopGlide, { passive: true }); body.addEventListener('wheel', stopGlide, { passive: true });
+                const vv = window.visualViewport, fit = () => {
+                    const h = vv ? vv.height : window.innerHeight;
+                    ov.style.top = (vv ? vv.offsetTop : 0) + 'px'; ov.style.height = h + 'px';
+                    fullH = Math.max(fullH, h); ov.classList.toggle('kb', fullH - h > 150); downSoon();
+                };
+                fit(); if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => { fullH = 0; });
+                swipe();
+            }
+            function ta() { const a = document.activeElement; return a && a.classList && a.classList.contains('st-ta') ? a : null; }
+            function blurTa() { const t = ta(); if (t) t.blur(); }
+            const AUTO = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+            function grow(t) { if (AUTO) return; const y = body.scrollTop; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; body.scrollTop = y; }
+            function btn(text, cls, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = text; b.onclick = fn; ft.appendChild(b); return b; }
+            function doneHtml(s) { return '<div class="st-done"><div class="st-dl"><i>✓</i><span>' + esc(s.label) + '</span></div><div class="st-dt">' + s.text.split('\n').map(l => /^✗ /.test(l) ? '<s>' + esc(l.slice(2)) + '</s> <em>لم يُسجَّل</em>' : esc(l)).join('\n') + '</div></div>'; }
+            function draw() {
+                const title = ov.querySelector('#st-t'), lb = ov.querySelector('#st-list');
+                ov.querySelector('#st-w').textContent = mode === 'list' ? 'كل الحسابات' : cashierDisplay(mode === 'read' ? readItem.who : who);
+                lb.style.visibility = mode === 'edit' ? '' : 'hidden'; ft.innerHTML = ''; sug.innerHTML = '';
+                ov.dataset.mode = mode; stopGlide(); downSoon();
+                if (mode === 'edit') {
+                    title.textContent = 'الدفتر الذكي';
+                    body.innerHTML = cur.segs.map((s, i) => s.t === 'd' ? doneHtml(s) : '<textarea class="st-ta" rows="1" data-i="' + i + '" dir="rtl" autocomplete="off" spellcheck="false" placeholder="' + (i === cur.segs.length - 1 ? (cur.segs.length > 1 ? 'تابع الكتابة هنا…' : 'اكتب المبيعات هنا، سطر لكل منتج.&#10;اترك سطراً فارغاً بين كل زبون والذي بعده.') : '') + '">' + esc(s.text) + '</textarea>').join('');
+                    body.querySelectorAll('.st-ta').forEach(grow);
+                    const c = btn('تحويل إلى مبيعات', 'btn-teal', pick); c.addEventListener('pointerdown', e => e.preventDefault());
+                    btn('حفظ', 'st-save', save);
+                } else if (mode === 'pick') {
+                    title.textContent = 'ما الذي تحوّله؟';
+                    drawPick();
+                } else if (mode === 'list') {
+                    title.textContent = 'الصفحات المحفوظة'; drawList();
+                } else {
+                    title.textContent = new Date(readItem.ts).toLocaleDateString('ar-LY', { weekday: 'long', day: 'numeric', month: 'numeric' });
+                    body.innerHTML = fromText(readItem.text).map(s => s.t === 'd' ? doneHtml(s) : '<div class="st-rt">' + esc(s.text) + '</div>').join('');
+                    if (readItem.who === who) btn('فتحها للإكمال', 'btn-teal', () => reopen(readItem));
+                    btn('نسخ النص', 'st-save', () => copyText(readItem.text).then(ok => say(ok ? 'تم نسخ النص ✓' : 'تعذّر النسخ')));
+                }
+            }
+            function say(t) { const o = document.getElementById('st-say'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'st-say'; d.textContent = t; ov.appendChild(d); setTimeout(() => d.remove(), 2600); }
+            function toEnd() { const l = body.querySelectorAll('.st-ta'), t = l[l.length - 1]; if (!t) return; try { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); } catch (e) {} body.scrollTop = body.scrollHeight; }
+
+            /* ---------- typing ---------- */
+            function typed(t) {
+                const s = cur.segs[+t.dataset.i], old = s.text; if (!s || s.t !== 'x') return;
+                s.tm = times(old, s.tm || [], t.value); s.text = t.value;
+                if (t.value.length === old.length + 1 && t.value[t.selectionStart - 1] === '\n') learnLine(t.value.slice(0, t.selectionStart - 1).split('\n').pop());
+                grow(t); keepSoon(); suggest(); downSoon();
+            }
+
+            /* ---------- suggestions ---------- */
+            let learn = null;
+            function L() { if (!learn) { learn = safeLoad(LKEY, null); if (!learn || typeof learn !== 'object') learn = {}; learn.w = learn.w || {}; learn.p = learn.p || {}; } return learn; }
+            const word = w => bkStrip(bkSq(w));
+            function index() {
+                const most = getMostSoldProducts(), n = most.length || 1;
+                idx = most.map((p, i) => { const o = String(p.name).trim().split(/\s+/); return { id: String(p.id), o, n: o.map(word), f: o.map(bkSq), r: 2 * (1 - i / n) + Math.log2(1 + (Number(L().p[String(p.id)]) || 0)) }; });
+            }
+            function learnLine(line) {
+                const a = String(line || '').trim().split(/\s+/).filter(Boolean); if (a.length < 2) return;
+                const w = L().w;
+                for (let i = 0; i + 1 < a.length; i++) {
+                    const k = bkIsNum(bkSq(a[i])) ? '#' : bkSq(a[i]), v = a[i + 1]; if (bkIsNum(bkSq(v)) || v.length < 2) continue;
+                    (w[k] = w[k] || {})[v] = (w[k][v] || 0) + 1;
+                }
+                const ks = Object.keys(w); if (ks.length > 600) ks.slice(0, ks.length - 600).forEach(k => delete w[k]);
+                safeSave(LKEY, L());
+            }
+            const isName = w => bkIsWord(w) && !BK.disc.test(w) && !BK.free.test(w) && !BK.debt.test(w) && !BK.transfer.test(w) && !BK.whole.test(w);
+            function at() {
+                const t = ta(); if (!t || t.selectionStart !== t.selectionEnd) return null;
+                const p = t.selectionStart; if (p < t.value.length && !/\s/.test(t.value[p])) return null;   /* in the middle of a word: nothing */
+                const line = t.value.slice(t.value.lastIndexOf('\n', p - 1) + 1, p), part = /\S*$/.exec(line)[0];
+                return { t, p, part, before: line.slice(0, line.length - part.length).trim().split(/\s+/).filter(Boolean) };
+            }
+            /* how well typed letters meet one word of a name: 3 the whole word, 2 its beginning, 1 letters in its middle or end */
+            function hit(x, k, raw) {
+                const w = bkStrip(raw); if (!raw) return 0;
+                if (x.n[k] === w || x.f[k] === raw || bkWordClose(x.n[k], w)) return 3;
+                if (x.n[k].startsWith(w) || x.f[k].startsWith(raw)) return 2;
+                return raw.length > 1 && (x.f[k].includes(raw) || x.n[k].includes(w)) ? 1 : 0;
+            }
+            function place(x, raw, used, last) { let j = -1, b = 0; for (let k = 0; k < x.n.length; k++) { if (used.has(k)) continue; const h = hit(x, k, raw) * 10 + (k === last + 1 ? 2 : k > last ? 1 : 0); if (h >= 10 && h > b) { b = h; j = k; } } return { j, h: Math.floor(b / 10) }; }
+            function fits(x, ctx) {   /* every word already written is somewhere in this name; neat = they are its first words, in order */
+                const used = new Set(); let last = -1, pts = 0, neat = true;
+                for (const c of ctx) { const m = place(x, c, used, last); if (m.j < 0) return null; if (m.h < 3 || m.j !== last + 1) neat = false; pts += m.h - 2; used.add(m.j); last = Math.max(last, m.j); }
+                return { used, last, pts, neat };
+            }
+            let now_ = { p: -1, l: [] };
+            function words() {   /* [{ t: what is written, from: where it starts }] */
+                const a = at(); if (!a) return [];
+                const raw = bkSq(a.part), prev = a.before.map(bkSq), out = [], here = a.p - a.part.length, text = a.t.value, start = text.lastIndexOf('\n', a.p - 1) + 1;
+                const pos = []; { const re = /\S+/g, l = text.slice(start, here); let m; while ((m = re.exec(l))) pos.push(start + m.index); }
+                const add = (t, from) => { t = t.trim(); if (t && t !== text.slice(from, a.p).trim() && !out.some(o => o.t === t) && out.length < 6) out.push({ t, from }); };
+                let ctx = []; for (let i = prev.length - 1; i >= 0 && isName(prev[i]); i--) ctx.unshift(prev[i]);
+                const num = prev.length && bkIsNum(prev[prev.length - 1]), lastKey = prev.length ? (num ? '#' : prev[prev.length - 1]) : '', isNumPart = /^[\d.,٠-٩]+$/.test(a.part);
+                let found = [], full = false;   /* full = a whole name is already written */
+                if (!isNumPart && (raw || ctx.length)) for (let s = 0; s <= ctx.length && !found.length && !full; s++) {
+                    const c = ctx.slice(s); if (!raw && !c.length) break;
+                    const all = pos[pos.length - c.length];   /* where the written part of the name begins */
+                    idx.forEach(x => {
+                        const f = fits(x, c); if (!f) return; if (!raw && f.neat && c.length === x.o.length) full = true; let m = { j: f.last + 1, h: 0 };
+                        if (raw) { m = place(x, raw, f.used, f.last); if (m.j < 0) return; }
+                        /* its first words are already written: only what is missing is offered. Otherwise the whole name takes the place of the letters */
+                        const first = f.neat ? f.last + 1 : 0, rest = x.o.slice(first); if (!rest.length || (!raw && !f.neat && c.length === x.o.length)) return;
+                        found.push({ rest, n: x.n.slice(first), j: m.j - first, neat: f.neat, from: f.neat ? here : all, v: x.r + f.pts + m.h * 1.3 + (m.j === f.last + 1 ? 2 : 0) - x.o.length * 0.05 });
+                    });
+                }
+                found.sort((p, q) => q.v - p.v);
+                if (num || !found.length) seen(lastKey, a.part, num ? 1 : 2).forEach(w => add(w, here));
+                if (found.length > 1 && found[0].neat) {   /* the words all the likely products share come first, then each product */
+                    const top = found.slice(0, 10).filter(f => f.neat), f0 = top[0]; let n = 0;
+                    while (n < f0.rest.length && top.every(f => f.n[n] === f0.n[n])) n++;
+                    if (n > f0.j && n < f0.rest.length) add(f0.rest.slice(0, n).join(' '), f0.from);
+                    else if (!n && f0.j === 0 && found.length > 4 && top.filter(f => f.n[0] === f0.n[0]).length > 1) add(f0.rest[0], f0.from);
+                }
+                found.slice(0, 12).forEach(f => add(f.rest.join(' '), f.from));
+                if (!found.length && !raw && prev.length && !ctx.length) idx.slice().sort((p, q) => q.r - p.r).slice(0, 4).forEach(x => add(x.o.join(' '), here));   /* after the amount: the products sold most */
+                now_ = { p: a.p, l: out };
+                return out;
+            }
+            function seen(k, part, min) {
+                if (!k) return []; const p = bkSq(part), m = Object.assign({}, QW[k] || {});
+                Object.entries(L().w[k] || {}).forEach(([w, n]) => { m[w] = (m[w] || 0) + n; });
+                return Object.keys(m).filter(w => m[w] >= min && (!p || (bkSq(w).startsWith(p) && bkSq(w) !== p))).sort((x, y) => m[y] - m[x]).slice(0, 2);
+            }
+            let sugSig = '';
+            function suggest() {
+                if (mode !== 'edit') return; let w = []; try { w = words(); } catch (e) { console.error('Suggestions', e); }
+                const sig = w.map(x => x.t).join('|'); if (sig === sugSig && sug.childElementCount === w.length) return; sugSig = sig;
+                sug.innerHTML = w.map((x, i) => '<button type="button" data-n="' + i + '">' + esc(x.t) + '</button>').join(''); sug.scrollLeft = 0;
+            }
+            function take(n) {
+                const a = at(), x = now_.l[n]; if (!a || !x || now_.p !== a.p) return;
+                a.t.setRangeText(x.t + ' ', x.from, a.p + (a.t.value[a.p] === ' ' ? 1 : 0), 'end');
+                typed(a.t);
+            }
+
+            /* ---------- down to the end ---------- */
+            let down = null, downRaf = 0, glideRaf = 0;
+            function toggleDown() { downRaf = 0; if (down) down.classList.toggle('on', body.scrollHeight - body.scrollTop - body.clientHeight > 260); }
+            function downSoon() { if (!downRaf) downRaf = requestAnimationFrame(toggleDown); }
+            function stopGlide() { cancelAnimationFrame(glideRaf); glideRaf = 0; }
+            function glide() {
+                stopGlide(); const y0 = body.scrollTop, t0 = performance.now(), D = Math.min(600, 280 + (body.scrollHeight - y0) / 25);
+                const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / D)), y1 = body.scrollHeight - body.clientHeight; body.scrollTop = y0 + (y1 - y0) * (1 - Math.pow(1 - k, 3)); glideRaf = k < 1 ? requestAnimationFrame(step) : 0; };
+                glideRaf = requestAnimationFrame(step);
+            }
+
+            /* ---------- choosing from where to where ---------- */
+            function lines() { const out = []; cur.segs.forEach((s, g) => { if (s.t === 'x') s.text.split('\n').forEach((l, i) => out.push({ g, i, text: l, at: (s.tm || [])[i] || 0 })); else out.push({ g, d: s }); }); return out; }
+            function pick() {
+                const t = ta() || (lastTa && lastTa.isConnected ? lastTa : null), a = t && t.selectionStart !== t.selectionEnd ? [t.selectionStart, t.selectionEnd] : null;
+                const all = lines(), real = all.map((l, k) => l.text && l.text.trim() ? k : -1).filter(k => k >= 0);
+                if (!real.length) { say('لا يوجد نص جديد لتحويله'); return; }
+                let from = real[0], to = real[real.length - 1];
+                if (a) {   /* a part that was already selected in the text */
+                    const g = +t.dataset.i, n = x => t.value.slice(0, x).split('\n').length - 1, hit = real.filter(k => all[k].g === g && all[k].i >= n(a[0]) && all[k].i <= n(a[1]));
+                    if (hit.length) { from = hit[0]; to = hit[hit.length - 1]; }
+                }
+                keep(); blurTa(); sel = { all, real, from, to, one: false }; mode = 'pick'; draw(); const f = body.querySelector('.st-l.on'); if (f) f.scrollIntoView({ block: 'start' }); if (!a && real.length) body.scrollTop = Math.max(0, body.scrollTop - 60);
+            }
+            function drawPick() {
+                let h = '<div class="st-hint">' + (sel.one ? 'الآن اضغط آخر سطر تريده' : sel.from === sel.real[0] && sel.to === sel.real[sel.real.length - 1] ? 'كل النص الجديد محدد. لتحديد جزء منه فقط: اضغط أول سطر، ثم آخر سطر.' : 'هذا الجزء فقط سيُحوَّل. لتغييره: اضغط أول سطر، ثم آخر سطر.') + '</div>';
+                sel.all.forEach((l, k) => {
+                    if (l.d) { h += doneHtml(l.d); return; }
+                    if (!l.text.trim()) { h += '<div class="st-gap"></div>'; return; }
+                    h += '<button type="button" class="st-l' + (k >= sel.from && k <= sel.to ? ' on' : '') + '" data-k="' + k + '"><i></i><span>' + esc(l.text) + '</span></button>';
+                });
+                const y = body.scrollTop; body.innerHTML = h; body.scrollTop = y;
+                ft.innerHTML = ''; const n = sel.real.filter(k => k >= sel.from && k <= sel.to).length;
+                btn('مراجعة ' + (n === 1 ? 'سطر واحد' : n === 2 ? 'سطرين' : n + (n <= 10 ? ' أسطر' : ' سطراً')), 'btn-teal', review);
+                if (n < sel.real.length) btn('الكل', 'st-save', () => { sel.from = sel.real[0]; sel.to = sel.real[sel.real.length - 1]; sel.one = false; drawPick(); });
+            }
+            function tap(e) {
+                const l = e.target.closest('.st-l'), c = e.target.closest('.st-item');
+                if (mode === 'pick' && l) { const k = +l.dataset.k; if (sel.one) { sel.to = Math.max(sel.from, k); sel.from = Math.min(sel.from, k); sel.one = false; } else { sel.from = sel.to = k; sel.one = true; } drawPick(); return; }
+                if (mode === 'list' && c) { readItem = saved()[+c.dataset.n]; mode = 'read'; draw(); body.scrollTop = 0; return; }
+                if (mode === 'edit' && e.target === body) toEnd();
+            }
+
+            /* ---------- the review and the sales ---------- */
+            function phrase(ln) { return ln.p && Array.isArray(ln.p.t) ? ln.p.t.filter(isName).join(' ') : ''; }
+            function review() {
+                const use = []; let g = -1; sel.all.forEach((l, k) => { if (k < sel.from || k > sel.to || l.d) return; if (g >= 0 && l.g !== g) use.push({ text: '', k: -1 }); g = l.g; use.push({ text: l.text, k }); });
+                const st = bkParseText(use.map(l => l.text).join('\n')); if (!st.carts.length) { say('لم أجد أي سطر'); return; }
+                st.st = true;
+                /* every read line remembers the line it came from */
+                const flat = []; st.carts.forEach(c => c.lines.forEach(ln => flat.push([ln, c]))); let f = 0;
+                use.forEach(l => { const key = l.text.replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g, '').trim(); if (!key) return; let n = 0; while (f < flat.length && flat[f][0].raw === key && (!n || flat[f][0].partLabel)) { const [ln, c] = flat[f++]; ln.k = l.k; if (!c.at) { c.at = (sel.all[l.k] || {}).at || 0; c.g = (sel.all[l.k] || {}).g; } n++; if (!ln.partLabel) break; } });
+                /* what you chose before for the same words is used again; until it was confirmed a few times the line asks you to look */
+                flat.forEach(([ln]) => {
+                    if (ln.ignored || ln.repay) return; const w = phrase(ln), e = w && aiLearned(w); if (!e) return;
+                    const m = bkFindProduct(w.split(' '), null); if (m && m.sure) return;
+                    ln.ov.prodId = String(e.p.id); ln.taught = w.split(' '); if (Number(e.e.n) < (aiSameWords(w).length > 1 ? 4 : 2)) ln.ask = 1;
+                });
+                const old = safeLoad(EKEY, null);   /* changes made in this review before and not confirmed yet */
+                if (old && old.id === cur.id) st.carts.forEach(c => { const o = (old.c || {})[c.lines.map(l => l.raw).join('\n')]; if (o) { c.ov = o.ov || {}; c.deleted = !!o.del; } c.lines.forEach((l, i) => { const x = o ? (o.l || [])[i] : null; if (x && Object.keys(x).length) { l.ov = x; delete l.ask; } }); });
+                bkState = st; bkText = ''; bkOpenedAt = new Date(); bkWhAsked = false; bkFilter = 'all';
+                bkShowReview();
+            }
+            window.stSaveEdits = function () {
+                const c = {}; bkState.carts.forEach(x => { const any = x.deleted || Object.keys(x.ov || {}).length || x.lines.some(l => Object.keys(l.ov).length); if (any) c[x.lines.map(l => l.raw).join('\n')] = { ov: x.ov, del: x.deleted, l: x.lines.map(l => l.ask ? {} : l.ov) }; });
+                try { if (Object.keys(c).length) localStorage.setItem(EKEY, JSON.stringify({ id: cur.id, c })); else localStorage.removeItem(EKEY); } catch (e) {}
+            };
+            /* the sales exist now: that part of the page is locked and marked */
+            window.stConverted = function (st, v, key, made) {
+                try {
+                    const dead = new Map(); st.carts.forEach(c => c.lines.forEach(ln => { const gone = !!(c.deleted || ln.ov.deleted); dead.set(ln.k, dead.has(ln.k) ? dead.get(ln.k) && gone : gone); }));
+                    const per = {}; v.carts.forEach(cv => { const g = (st.carts[cv.ci] || {}).g, q = per[g] = per[g] || { n: 0, sum: 0, note: 0 }; if (cv.items.length && !cv.wholeNote) { q.n++; q.sum += cv.total; } else if (cv.wholeNote) q.note++; });
+                    const out = [];
+                    cur.segs.forEach((s, g) => {
+                        const ks = sel.all.map((l, k) => l.g === g && !l.d && k >= sel.from && k <= sel.to ? k : -1).filter(k => k >= 0);
+                        if (s.t === 'd' || !ks.length || !ks.some(k => sel.all[k].text.trim())) { out.push(s); return; }
+                        while (!sel.all[ks[0]].text.trim()) ks.shift(); while (!sel.all[ks[ks.length - 1]].text.trim()) ks.pop();
+                        const ls = s.text.split('\n'), tm = s.tm || [], a = sel.all[ks[0]].i, b = sel.all[ks[ks.length - 1]].i, q = per[g] || { n: 0, sum: 0, note: 0 };
+                        const label = (q.n ? 'سُجّلت: ' + (q.n === 1 ? 'فاتورة واحدة' : q.n === 2 ? 'فاتورتان' : q.n + (q.n <= 10 ? ' فواتير' : ' فاتورة')) + ' — ' + formatNum(q.sum) + ' د.ل — ' : q.note ? 'ملاحظة سريعة — ' : 'سُجّلت — ') + clock(now());
+                        out.push(X(ls.slice(0, a).join('\n').replace(/\s+$/, ''), tm.slice(0, a)));
+                        out.push({ t: 'd', key, label, tm: tm.slice(a, b + 1), text: ks.map(k => (dead.get(k) ? '✗ ' : '') + sel.all[k].text).join('\n') });
+                        let r = b + 1; while (r < ls.length && !ls[r].trim()) r++;
+                        out.push(X(ls.slice(r).join('\n'), tm.slice(r)));
+                    });
+                    cur.segs = out; tidy();
+                    localStorage.setItem('pos_smart_last', JSON.stringify({ key, who, id: cur.id, texts: cur.segs.filter(s => s.key === key).map(s => s.text) }));
+                    /* learning: how often each product is written, and which product your own short words mean */
+                    const p = L().p;
+                    v.carts.forEach(cv => { if (cv.wholeNote || cv.edited) return; cv.lines.forEach(lv => { if (!lv.items.length) return; const id = String(lv.items[0].id), w = phrase(lv.ln); p[id] = (p[id] || 0) + 1; if (w && lv.items.length === 1 && !lv.slots && (lv.ln.ov.prodId || lv.ln.taught || !(lv.match && lv.match.sure))) aiRemember(w, id, !!lv.ln.ov.prodId, ''); }); });
+                    aiSaveLearn(); safeSave(LKEY, L());
+                    localStorage.removeItem(EKEY);
+                } catch (e) { console.error('Smart page', e); }
+                sel = null; mode = 'edit'; push(); index(); draw(); body.scrollTop = body.scrollHeight;
+            };
+            /* the import was cancelled: its text is open again */
+            window.stUndone = function (key) {
+                const last = safeLoad('pos_smart_last', null); if (!last || last.key !== key) return;
+                const open = segs => { let n = 0; const out = segs.map(s => s.t === 'd' && (s.key === key || (!s.key && last.texts.includes(s.text))) ? (n++, X(s.text.replace(/^✗ /gm, ''), s.tm)) : s); return n ? out : null; };
+                try { localStorage.removeItem('pos_smart_last'); } catch (e) {}
+                if (!cur || who !== activeCashier) { if (last.who !== activeCashier) return; build(); load(); }   /* only the account that wrote it */
+                const r = cur.id === last.id ? open(cur.segs) : null;
+                if (r) { cur.segs = r; tidy(); push(); if (opened && mode === 'edit') draw(); return; }
+                const it = noteOf(last.id), q = it ? open(fromText(it.text)) : null; if (!q) return;   /* a page that was saved in the meantime */
+                const mine = cur; cur = { segs: q }; tidy(); const t = toText(); cur = mine;
+                window.nbPutNote(last.id, last.who, t, it.ts, Number(it._v) || 0);
+            };
+
+            /* ---------- saving and the saved pages ---------- */
+            function save() {
+                const left = cur.segs.filter(s => s.t === 'x').reduce((a, s) => a + s.text.split('\n').filter(l => l.trim()).length, 0);
+                if (!left && !cur.segs.some(s => s.t === 'd')) { say('الصفحة فارغة'); return; }
+                const go = () => { push(); cur = { id: 'stp-' + cloudUuid(), ts: now(), v: 0, pushed: '', segs: [X()] }; keep(); mode = 'edit'; draw(); say('حُفظت الصفحة في الملاحظات ✓'); };
+                if (!left) { go(); return; }
+                go.confirmLabel = 'حفظ';
+                showModal('حفظ الصفحة', 'يوجد ' + (left === 1 ? 'سطر واحد' : left === 2 ? 'سطران' : left + (left <= 10 ? ' أسطر' : ' سطراً')) + ' لم تُحوَّل إلى مبيعات بعد.\nإذا حفظت الآن تبقى مكتوبة في الملاحظات، ويمكنك فتح الصفحة لاحقاً وإكمالها.', false, go);
+            }
+            window.stCurrentId = () => { const all = safeLoad(KEY, {}) || {}; return Object.keys(all).map(k => String((all[k] || {}).id || '')); };
+            function saved() {
+                const out = [], all = window.nbAll() || {};
+                Object.keys(all).forEach(k => ((all[k] || {}).list || []).forEach(x => { if (/^stp-/.test(String(x.id)) && String(x.text || '').trim() && !(k === who && String(x.id) === cur.id)) out.push({ id: String(x.id), who: k, text: x.text, ts: Number(x.ts) || 0, v: Number(x._v) || 0 }); }));
+                return out.sort((a, b) => b.ts - a.ts);
+            }
+            function drawList() {
+                const l = saved();
+                body.innerHTML = l.map((x, n) => {
+                    const s = fromText(x.text), left = s.filter(y => y.t === 'x').reduce((a, y) => a + y.text.split('\n').filter(z => z.trim()).length, 0), d = new Date(x.ts);
+                    return '<button type="button" class="st-item" data-n="' + n + '"><div class="st-ih"><b>' + esc(cashierDisplay(x.who)) + '</b><small>' + esc(d.toLocaleDateString('ar-LY', { weekday: 'long', day: 'numeric', month: 'numeric' }) + ' — ' + clock(x.ts)) + '</small></div><div class="st-ip">' + esc(s.map(y => y.text).join('\n').replace(/^✗ /gm, '').split('\n').filter(z => z.trim()).slice(0, 3).join('\n')) + '</div>' + (left ? '<span class="st-tag w">' + left + ' سطر لم يُحوَّل</span>' : '<span class="st-tag">كلها مبيعات ✓</span>') + '</button>';
+                }).join('') || '<div class="st-none">لا توجد صفحات محفوظة بعد.<br>عندما تضغط «حفظ» في آخر اليوم تجد الصفحة هنا.</div>';
+                body.scrollTop = 0;
+            }
+            function reopen(x) {
+                const go = () => { push(); const it = noteOf(x.id) || { text: x.text, _v: x.v }; cur = { id: x.id, ts: x.ts, v: Number(it._v) || 0, pushed: it.text, segs: fromText(it.text) }; tidy(); keep(); mode = 'edit'; draw(); body.scrollTop = body.scrollHeight; };
+                if (toText().trim()) { go.confirmLabel = 'حفظ وفتح'; showModal('فتح صفحة محفوظة', 'الصفحة المفتوحة الآن فيها نص. ستُحفظ أولاً في الملاحظات، ثم تُفتح هذه الصفحة.', false, go); } else go();
+            }
+
+            /* ---------- opening and closing ---------- */
+            function back() { if (mode === 'read') { mode = 'list'; draw(); } else if (mode !== 'edit') { mode = 'edit'; sel = null; draw(); body.scrollTop = body.scrollHeight; } else close(); }
+            function ready() { build(); load(); mode = 'edit'; sel = null; index(); draw(); ov.style.display = 'flex'; }
+            function slide(x, anim) { ov.style.transition = anim ? 'transform .2s cubic-bezier(.2,.8,.3,1)' : 'none'; ov.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : 'none'; }
+            function settle(open) {
+                opened = open; slide(open ? 0 : window.innerWidth, true);
+                if (open) { body.scrollTop = body.scrollHeight; toEnd(); } else { blurTa(); push(); setTimeout(() => { if (!opened) ov.style.display = 'none'; }, 220); }
+            }
+            function close() { settle(false); }
+            window.openSmartPage = function () { if (opened) return; ready(); slide(window.innerWidth); void ov.offsetWidth; settle(true); };
+            function canOpen(t) {
+                if (opened || !document.body.classList.contains('pos-active') || document.body.classList.contains('panel-open') || document.body.classList.contains('kb-open') || editingSaleId || convertingNote || bkCartEdit || bkPanelTarget) return false;
+                const dd = document.getElementById('product-dropdown'); if (dd && dd.childElementCount && dd.getClientRects().length) return false;
+                /* v104: it may start almost anywhere on the main page (also on the search box, the header and the bottom tabs).
+                   Not on things that have a swipe of their own, and not while a window is open */
+                if (!t || !t.closest || (t === document.activeElement && t !== document.body) || t.closest('.fixed-checkout-bar,.quick-sale-btn,#home-chips,#cs-head,#price-notices')) return false;
+                return !!t.closest('#view-pos,.app-header,.bottom-nav') || t === document.body || t === document.documentElement;
+            }
+            /* the page follows the finger; a short flick is enough */
+            function follow(root, dir, can, start, end) {
+                let g = null;
+                root.addEventListener('pointerdown', e => { g = e.isPrimary && (e.pointerType !== 'mouse' || e.button === 0) && can(e.target) ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), on: false } : null; }, true);
+                root.addEventListener('pointermove', e => {
+                    if (!g || e.pointerId !== g.id) return; const dx = (e.clientX - g.x) * dir, dy = Math.abs(e.clientY - g.y);
+                    if (!g.on) { if (dy > 12 && dy > Math.abs(dx)) { g = null; return; } if (dx < 14 || dx < dy * 1.4) return; g.on = true; g.x0 = g.x; g.x = e.clientX; start(); }
+                    const W = window.innerWidth, m = Math.max(0, Math.min(W, (e.clientX - g.x) * dir)); slide(dir < 0 ? W - m : m); g.m = m; g.all = (e.clientX - g.x0) * dir;
+                }, true);
+                const up = e => { if (!g || e.pointerId !== g.id) return; const q = g; g = null; if (!q.on) return; const far = q.all > Math.min(window.innerWidth * 0.2, 90), fast = performance.now() - q.t < 350 && q.all > 40;   /* v104: a short swipe is enough, on a wide screen too */ eat = performance.now(); end(e.type === 'pointerup' && q.m > 0 && (far || fast)); };
+                root.addEventListener('pointerup', up, true); root.addEventListener('pointercancel', up, true);
+            }
+            let eat = 0; document.addEventListener('click', e => { if (eat && performance.now() - eat < 350) { eat = 0; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+            follow(document, -1, canOpen, ready, settle);
+            /* v104: on a computer, two fingers sideways on the touchpad do the same */
+            let wx = 0, wt = 0;
+            document.addEventListener('wheel', e => {
+                if (Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5 || e.ctrlKey) return; const n = performance.now(); if (n - wt > 250) wx = 0; wt = n; if (wx === null) return; wx += e.deltaX;
+                if (wx > 60 && canOpen(e.target)) { wx = null; window.openSmartPage(); } else if (wx < -60 && opened && mode === 'edit' && ov.contains(e.target) && !(e.target.closest && e.target.closest('.st-sug'))) { wx = null; close(); }
+            }, { passive: true });
+            function swipe() { follow(ov, 1, t => opened && !(t.closest && t.closest('.st-sug')), () => {}, yes => settle(!yes)); }
+            window.addEventListener('pagehide', () => { if (cur) push(); });
+            document.addEventListener('visibilitychange', () => { if (document.hidden && cur) push(); });
         })();
     </script>
     <script>
@@ -18499,8 +18998,8 @@
             const say = t => { let d = document.getElementById('back-note'); if (!d) { d = document.createElement('div'); d.id = 'back-note'; document.body.appendChild(d); } d.textContent = t; d.classList.add('on'); clearTimeout(noteT); noteT = setTimeout(() => d.classList.remove('on'), 2400); };
             /* something typed is not thrown away by one press */
             const twice = (el, t) => { if (warned && warned.el === el && Date.now() - warned.t < 2600) { warned = null; return false; } warned = { el, t: Date.now() }; say(t); return true; };
-            const WIN = '#custom-modal,.act-ov,.dp-overlay,.pc-ov,.bp-ov,.kb-menu-ov,.sync-cf-ov,.pfc-ov,.qn-overlay,.bk-review,.sh-ov,.pt-ov,.ai-view,.pic-viewer,#pa-ov.open,#nb-ov';
-            const CLOSE = '#pt-x,.sh-x,[data-a="x"],[data-a="close"],#pc-close,#ai-close,#bk-back,#bk-pick-close,#bk-rp-close,#bk-close,#qn-close,#rs-cancel,#sync-cf-ok,.pfc-fix,#nb-close-btn,.ps-cancel,.act-b.cancel,[onclick="bpClose()"],[onclick="closeCloudCheck()"]';
+            const WIN = '#custom-modal,.act-ov,.dp-overlay,.pc-ov,.bp-ov,.kb-menu-ov,.sync-cf-ov,.pfc-ov,.qn-overlay,.bk-review,.sh-ov,.pt-ov,.ai-view,.pic-viewer,#pa-ov.open,#nb-ov,#st-page';
+            const CLOSE = '#st-back,#pt-x,.sh-x,[data-a="x"],[data-a="close"],#pc-close,#ai-close,#bk-back,#bk-pick-close,#bk-rp-close,#bk-close,#qn-close,#rs-cancel,#sync-cf-ok,.pfc-fix,#nb-close-btn,.ps-cancel,.act-b.cancel,[onclick="bpClose()"],[onclick="closeCloudCheck()"]';
             function top() { let best = null, z = -1; document.querySelectorAll(WIN).forEach(el => { if (!seen(el)) return; const n = parseInt(getComputedStyle(el).zIndex, 10) || 0; if (n >= z) { z = n; best = el; } }); return best; }
             function changed(root) { return Array.from(root.querySelectorAll('input:not([type=hidden]):not([type=file]),textarea,select')).some(i => seen(i) && (/checkbox|radio/.test(i.type) ? i.checked !== i.defaultChecked : i.tagName === 'SELECT' ? Array.from(i.options).some(o => o.selected !== o.defaultSelected) && i.selectedIndex > 0 : i.value !== i.defaultValue)); }
             function closeTop(el, tap) {
@@ -18532,7 +19031,7 @@
             /* v100: a tap on the dark area around any popup closes it. Full pages (product form, microphone, review) have no outside. */
             (function () {
                 let down = null;
-                const back = t => t && t.nodeType === 1 && t.matches(WIN) && !t.matches('#custom-modal,.ai-full,.bk-review,.sh-ov') ? t : null;
+                const back = t => t && t.nodeType === 1 && t.matches(WIN) && !t.matches('#custom-modal,.ai-full,.bk-review,.sh-ov,#st-page') ? t : null;
                 document.addEventListener('pointerdown', e => { down = back(e.target); }, true);
                 document.addEventListener('click', e => {
                     const el = back(e.target), ok = el && el === down; down = null; if (!ok) return;
